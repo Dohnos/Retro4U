@@ -2,7 +2,7 @@
 
 Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami a virtuální sbírkou.
 
-**Verze:** 0.3.0 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
+**Verze:** 0.3.1 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Rozhodnutí
 
@@ -38,6 +38,7 @@ Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami 
 | `src/views/` | Jednotlivé typy stránek |
 | `src/scripts/store.ts` | Data návštěvníka. Rozhraní `DataStore`, dnes `LocalStore`. |
 | `src/assets/` | Fotky předmětů, designérů, výrobců a kategorií |
+| `cloudflare/README.md` | Postup přesunu na Cloudflare a Cloudinary |
 | `cloudflare/schema.sql` | Návrh databáze. Data katalogu do ní připraví `npm run db:seed`. |
 
 ## Příkazy
@@ -72,6 +73,7 @@ Nastavení je popsané v `.env.example`.
 - Veřejná sbírka se sdílí odkazem, ve kterém je celá uložená (bez fotek vlastních kusů). Mezi Sbírkami ji zatím vidí jen její majitel.
 - Prodejci, ceny, hodnocení a poptávky jsou smyšlené.
 - Rozměry předmětů pocházejí z inzerátů prodejců a jsou přibližné. Výrobce servisu Elka uvádějí zdroje různě (Pirkenhammer, Lesov).
+- Publikování z administrace je vyzkoušené jen s napodobeným GitHubem. Editor fotek není vyzkoušený v Safari.
 - VNTG blokuje automatické načítání, kategorie proto pocházejí z veřejných výsledků vyhledávání.
 
 ## Plán
@@ -80,10 +82,12 @@ Nastavení je popsané v `.env.example`.
 - [x] **0.2** První vlastní fotky (H-269, U-452)
 - [x] **0.3** Administrace s editorem fotek, účty, sdílení sbírek, vlaječky, průvodce
 - [ ] Fotky zbývajících 8 předmětů, portréty designérů a loga výrobců
-- [ ] **0.4** Cloudflare: databáze D1, API, přihlášení, `ApiStore` místo `LocalStore`, veřejné sbírky pro všechny
-- [ ] **0.5** Skutečné zprávy s upozorněním e-mailem, hodnocení prodejců, ochrana proti spamu
-- [ ] **0.6** Administrace zapisuje do D1, fotky do Cloudinary
+- [ ] **0.4** Cloudflare: katalog v D1, administrace zapisuje přímo do databáze, fotky v Cloudinary
+- [ ] **0.5** Skutečné účty, nabídky a poptávky, `ApiStore` místo `LocalStore`, veřejné sbírky pro všechny
+- [ ] **0.6** Zprávy s upozorněním e-mailem, hodnocení prodejců, ochrana proti spamu
 - [ ] **1.0** Spuštění na retro4u.eu
+
+Podrobný postup pro 0.4 až 0.6 je v [cloudflare/README.md](cloudflare/README.md).
 
 ### Před spuštěním
 - [ ] Odstranit ukázková data ze `src/data/market.ts` a černou lištu s upozorněním

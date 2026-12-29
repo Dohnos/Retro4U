@@ -2,6 +2,14 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.1] - 2026-12-29
+
+### Přidáno
+- Postup přesunu na Cloudflare a Cloudinary v `cloudflare/README.md`.
+
+### Změněno
+- Pořadí v plánu: nejdřív katalog, administrace a fotky, potom účty.
+
 ## [0.3.0] - 2026-12-29
 
 ### Přidáno
