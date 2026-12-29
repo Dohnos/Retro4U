@@ -7,5 +7,7 @@ export default defineConfig({
   base: process.env.BASE_PATH || '/',
   output: 'static',
   trailingSlash: 'always',
+  // The background removal worker brings its own WebAssembly file
+  vite: { worker: { format: 'es' }, optimizeDeps: { exclude: ['onnxruntime-web'] } },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });

@@ -1,7 +1,8 @@
 import './contact';
 import type { Condition } from '../data/types';
 import { countryName, money } from '../lib/i18n';
-import { $, catalog, formDialog, h, lang, missingProfile, profileFrom, t, toast } from './dom';
+import { requireAccount } from './auth';
+import { $, catalog, flag, formDialog, h, lang, t, toast } from './dom';
 import { store, uid } from './store';
 
 const root = $('#product');
@@ -13,7 +14,7 @@ async function render() {
   root.querySelectorAll('[data-local]').forEach((el) => el.remove());
   const total = Number(root.dataset.seedOffers) + offers.length;
   $('#offers').append(...offers.map((o) => h('li', { 'data-local': true },
-    h('div', {}, h('h3', {}, t.yourOffer), h('p', {}, [profile?.name, profile && countryName(profile.country, lang)].filter(Boolean).join(', ')), h('p', {}, `${t[o.condition]}. ${o.note}`)),
+    h('div', {}, h('h3', {}, t.yourOffer), profile ? h('p', { class: 'with-flag' }, flag(profile.country), `${profile.name}, ${countryName(profile.country, lang)}`) : undefined, h('p', {}, `${t[o.condition]}. ${o.note}`)),
     h('div', { class: 'side' }, h('span', { class: 'price' }, money(o.price, lang)), h('button', { class: 'btn small ghost', type: 'button', click: async () => { await store.removeOffer(o.id); render(); } }, t.remove)))));
   $('#demands').prepend(...demands.map((d) => h('li', { 'data-local': true },
     h('div', {}, h('h3', {}, t.yourDemand), h('p', {}, `${d.maxPrice ? `${t.upTo} ${money(d.maxPrice, lang)}. ` : ''}${d.note}`)),
@@ -27,17 +28,15 @@ async function render() {
 }
 
 $('#add-offer').addEventListener('click', async () => {
-  const profile = await store.profile();
+  if (!(await requireAccount())) return;
   formDialog({
     title: t.addOffer, text: t.demoSaved, submit: t.add,
     fields: [
-      ...missingProfile(profile, true),
       { name: 'price', label: `${t.price} (EUR)`, type: 'number', required: true, min: 1 },
       { name: 'condition', label: t.condition, type: 'select', required: true, options: conditions.map((c) => [c, t[c]]) },
       { name: 'note', label: t.note, type: 'textarea' },
     ],
     onSubmit: async (v) => {
-      await profileFrom(v, profile);
       await store.addOffer({ productId: id, price: Number(v.price), condition: v.condition as Condition, note: v.note });
       await render();
       toast(t.offerAdded);
@@ -46,17 +45,16 @@ $('#add-offer').addEventListener('click', async () => {
 });
 
 $('#add-demand').addEventListener('click', async () => {
-  const profile = await store.profile();
+  const profile = await requireAccount();
+  if (!profile) return;
   formDialog({
     title: t.addDemand, text: t.demoSaved, submit: t.add,
     fields: [
-      ...missingProfile(profile, false),
       { name: 'maxPrice', label: `${t.maxPrice} (EUR)`, type: 'number', min: 1 },
       { name: 'note', label: t.note, type: 'textarea' },
     ],
     onSubmit: async (v) => {
-      const p = await profileFrom(v, profile);
-      await store.addDemand({ productId: id, name: p.name, country: p.country, maxPrice: v.maxPrice ? Number(v.maxPrice) : undefined, note: v.note });
+      await store.addDemand({ productId: id, name: profile.name, country: profile.country, maxPrice: v.maxPrice ? Number(v.maxPrice) : undefined, note: v.note });
       await render();
       toast(t.demandAdded);
     },
@@ -81,4 +79,5 @@ document.querySelectorAll<HTMLButtonElement>('.thumbs button').forEach((b, _, al
   all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
 }));
 
+document.addEventListener('retro4u:account', render);
 render();

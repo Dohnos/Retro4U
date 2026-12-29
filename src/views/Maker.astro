@@ -1,8 +1,10 @@
 ---
 import type { Lang } from '../data/types';
+import Avatar from '../components/Avatar.astro';
 import Card from '../components/Card.astro';
 import Crumbs from '../components/Crumbs.astro';
-import { designerById, manufacturerById, originById } from '../lib/catalog';
+import { designerById, manufacturerById, originById, usedCountries } from '../lib/catalog';
+import { picture } from '../lib/images';
 import { listingProducts } from '../lib/meta';
 import { href } from '../lib/routes';
 import type { Crumb } from '../lib/seo';
@@ -11,13 +13,18 @@ const items = listingProducts(view, id);
 const d = view === 'designer' ? designerById(id) : undefined;
 const m = d ? undefined : manufacturerById(id);
 const country = (d ?? m)!.country;
+const pic = await picture((d ?? m)!.photo);
+const origin = originById(country);
 const facts = d ? (d.born ? `${d.born}–${d.died ?? ''}` : '') : (m?.city ?? '');
 ---
 <div class="wrap">
   <header class="page-head">
-    <Crumbs items={crumbs} /><h1>{heading}</h1>
-    <p>{facts && `${facts}, `}<a href={href(lang, 'country', country)}>{originById(country).name[lang]}</a></p>
-    <p style="color:var(--ink)">{(d ?? m)!.bio[lang]}</p>
+    <Crumbs items={crumbs} />
+    <div class="owner">
+      <Avatar name={heading} pic={pic} flag={origin.flag} size={112} />
+      <div><h1>{heading}</h1><p>{facts && `${facts}, `}{usedCountries.includes(origin) ? <a href={href(lang, 'country', country)}>{origin.name[lang]}</a> : origin.name[lang]}</p></div>
+    </div>
+    {(d ?? m)!.bio?.[lang] && <p style="color:var(--ink)">{(d ?? m)!.bio![lang]}</p>}
   </header>
   <ul class="shelf">{items.map((p) => <Card lang={lang} p={p} eager />)}</ul>
 </div>

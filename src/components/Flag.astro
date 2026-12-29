@@ -1,0 +1,6 @@
+---
+import { asset } from '../lib/routes';
+/** Round flag. "code" is a file in public/flags: ISO code or a historical state. */
+const { code, size = 20, label } = Astro.props as { code: string; size?: number; label?: string };
+---
+<img class="flag" src={asset(`flags/${code.toLowerCase()}.svg`)} alt={label ?? ''} title={label} width={size} height={size} loading="lazy" decoding="async" />

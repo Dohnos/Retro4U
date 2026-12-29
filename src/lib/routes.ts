@@ -1,9 +1,7 @@
-import type { Category, Lang, Product, Seller } from '../data/types';
-import { categories, decades, origins } from '../data/taxonomy';
-import { designers, manufacturers } from '../data/makers';
-import { products } from '../data/products';
+import type { Lang, Product } from '../data/types';
+import { products } from '../data/catalog';
 import { sellers } from '../data/market';
-import { categoryPath, inCategory, productsInDecade } from './catalog';
+import { categoryTrail, collections, originById, productById, usedCategories, usedCountries, usedDecades, usedDesigners, usedManufacturers } from './catalog';
 import { langs } from './i18n';
 
 /** Every public URL is built here. Pages, sitemap, hreflang and links all read from it. */
@@ -21,14 +19,17 @@ const seg = {
   seller: { en: 'seller', cs: 'prodejce' },
   wanted: { en: 'wanted', cs: 'poptavky' },
   collection: { en: 'collection', cs: 'sbirka' },
+  collections: { en: 'collections', cs: 'sbirky' },
+  shared: { en: 'shared-collection', cs: 'sdilena-sbirka' },
   account: { en: 'account', cs: 'ucet' },
+  admin: { en: 'admin', cs: 'admin' },
 } as const;
 
-type StaticView = 'home' | 'catalog' | 'designers' | 'manufacturers' | 'sellers' | 'wanted' | 'collection' | 'account';
+type StaticView = 'home' | 'catalog' | 'designers' | 'manufacturers' | 'sellers' | 'wanted' | 'collections' | 'collection' | 'shared' | 'account' | 'admin';
 
 export type RouteKey =
   | { view: StaticView }
-  | { view: 'product' | 'designer' | 'manufacturer' | 'seller' | 'category' | 'period' | 'country'; id: string };
+  | { view: 'product' | 'designer' | 'manufacturer' | 'seller' | 'category' | 'period' | 'country' | 'collector'; id: string };
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const join = (lang: Lang, ...parts: string[]) => [...(lang === 'en' ? [] : [lang]), ...parts].join('/');
@@ -37,24 +38,19 @@ function productParts(p: Product, lang: Lang) {
   return [p.designers[0] ?? 'unknown-designer', p.manufacturer, p.slug[lang]];
 }
 
-function categoryParts(id: string, lang: Lang) {
-  const top = categories.find((g) => g.id === id);
-  if (top) return [top.slug[lang]];
-  const { group, leaf } = categoryPath(id);
-  return [group.slug[lang], leaf.slug[lang]];
-}
-
 /** Path without base or slashes at the ends, e.g. "cs/predmet/a/b/c". */
 export function routePath(lang: Lang, key: RouteKey): string {
   switch (key.view) {
     case 'home':
       return join(lang);
     case 'product':
-      return join(lang, seg.product[lang], ...productParts(products.find((p) => p.id === key.id)!, lang));
+      return join(lang, seg.product[lang], ...productParts(productById(key.id), lang));
     case 'category':
-      return join(lang, seg.category[lang], ...categoryParts(key.id, lang));
+      return join(lang, seg.category[lang], ...categoryTrail(key.id).map((c) => c.slug[lang]));
     case 'country':
-      return join(lang, seg.country[lang], origins.find((o) => o.id === key.id)!.slug[lang]);
+      return join(lang, seg.country[lang], originById(key.id).slug[lang]);
+    case 'collector':
+      return join(lang, seg.collections[lang], key.id);
     case 'designer':
     case 'manufacturer':
     case 'seller':
@@ -80,19 +76,17 @@ export interface Route {
   index: boolean;
 }
 
-const leaves: Category[] = categories.flatMap((g) => [g, ...(g.children ?? [])]);
-
 export const routes: Route[] = [
-  ...(['home', 'catalog', 'designers', 'manufacturers', 'sellers', 'wanted'] as const).map((view) => ({ key: { view }, index: true })),
-  { key: { view: 'collection' }, index: true },
-  { key: { view: 'account' }, index: false },
+  ...(['home', 'catalog', 'designers', 'manufacturers', 'sellers', 'wanted', 'collections', 'collection'] as const).map((view) => ({ key: { view }, index: true })),
+  ...(['shared', 'account', 'admin'] as const).map((view) => ({ key: { view }, index: false })),
   ...products.map((p) => ({ key: { view: 'product' as const, id: p.id }, index: true })),
-  ...designers.map((d) => ({ key: { view: 'designer' as const, id: d.id }, index: products.some((p) => p.designers.includes(d.id)) })),
-  ...manufacturers.map((m) => ({ key: { view: 'manufacturer' as const, id: m.id }, index: products.some((p) => p.manufacturer === m.id) })),
-  ...sellers.map((s: Seller) => ({ key: { view: 'seller' as const, id: s.id }, index: true })),
-  ...leaves.map((c) => ({ key: { view: 'category' as const, id: c.id }, index: inCategory(c).length > 0 })),
-  ...decades.map((d) => ({ key: { view: 'period' as const, id: String(d) }, index: productsInDecade(d).length > 0 })),
-  ...origins.map((o) => ({ key: { view: 'country' as const, id: o.id }, index: products.some((p) => p.country === o.id) })),
+  ...usedDesigners.map((d) => ({ key: { view: 'designer' as const, id: d.id }, index: true })),
+  ...usedManufacturers.map((m) => ({ key: { view: 'manufacturer' as const, id: m.id }, index: true })),
+  ...sellers.map((s) => ({ key: { view: 'seller' as const, id: s.id }, index: true })),
+  ...collections.map((c) => ({ key: { view: 'collector' as const, id: c.id }, index: true })),
+  ...usedCategories.map((c) => ({ key: { view: 'category' as const, id: c.id }, index: true })),
+  ...usedDecades.map((d) => ({ key: { view: 'period' as const, id: String(d) }, index: true })),
+  ...usedCountries.map((c) => ({ key: { view: 'country' as const, id: c.id }, index: true })),
 ];
 
 export const staticPaths = () =>

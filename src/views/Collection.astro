@@ -15,6 +15,17 @@ const t = ui[lang];
       <button class="btn ghost" type="button" id="add-own"><Icon name="plus" />{t.ownPiece}</button>
     </div>
   </header>
+  <section class="visibility" aria-label={t.visibility}>
+    <div class="seg" id="visibility" role="group" aria-label={t.visibility}>
+      <button type="button" value="private"><Icon name="lock" />{t.private_}</button><button type="button" value="public"><Icon name="globe" />{t.public_}</button>
+    </div>
+    <div><strong id="collection-title"></strong><p class="note" id="visibility-note"></p></div>
+    <div class="btns" id="share-tools" hidden>
+      <button class="btn small" type="button" id="share"><Icon name="share" />{t.share}</button>
+      <button class="btn small ghost" type="button" id="preview"><Icon name="eye" />{t.viewAsVisitor}</button>
+      <button class="round" type="button" id="edit-collection" aria-label={t.editCollection}><Icon name="edit" /></button>
+    </div>
+  </section>
   <div class="pills" id="sections" role="group" aria-label={t.section}></div>
   <div class="tools">
     <button class="btn small ghost" type="button" id="arrange" aria-pressed="false"><Icon name="move" /><span>{t.arrange}</span></button>

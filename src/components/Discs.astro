@@ -1,23 +1,27 @@
 ---
 import type { Lang } from '../data/types';
-import { products } from '../data/products';
+import Avatar from './Avatar.astro';
+import Flag from './Flag.astro';
+import { products } from '../data/catalog';
 import { designerById, manufacturerById, originById } from '../lib/catalog';
-import { pictures } from '../lib/images';
+import { picture, pictures } from '../lib/images';
 import { href } from '../lib/routes';
 interface Props { lang: Lang; view: 'designer' | 'manufacturer'; ids: string[] }
 const { lang, view, ids } = Astro.props;
 const items = await Promise.all(ids.map(async (id) => {
   const piece = products.find((p) => (view === 'designer' ? p.designers.includes(id) : p.manufacturer === id));
-  const pic = piece && (await pictures(piece))[0];
-  if (view === 'designer') { const d = designerById(id); return { id, pic, strong: d.last, sub: d.first }; }
-  const m = manufacturerById(id);
-  return { id, pic, strong: m.name, sub: m.city ?? originById(m.country).name[lang] };
+  const maker = view === 'designer' ? designerById(id) : manufacturerById(id);
+  const face = await picture(maker.photo);
+  const pic = face ? undefined : piece && (await pictures(piece))[0];
+  const base = { id, face, pic, flag: originById(maker.country).flag };
+  if ('last' in maker) return { ...base, strong: maker.last, sub: maker.first };
+  return { ...base, strong: maker.name, sub: maker.city ?? originById(maker.country).name[lang] };
 }));
 ---
 <ul class="circles">
   {items.map((i) => (
     <li><a class="circle" href={href(lang, view, i.id)}>
-      <span class="disc">{i.pic && <img src={i.pic.src} class:list={{ photo: i.pic.flat }} alt="" loading="lazy" />}</span>
+      {i.face ? <Avatar name={i.strong} pic={i.face} flag={i.flag} size={92} /> : <span class="flagged"><span class="disc">{i.pic && <img src={i.pic.src} class:list={{ photo: i.pic.flat }} alt="" loading="lazy" />}</span><Flag code={i.flag} size={28} /></span>}
       <span><strong style="color:var(--ink)">{i.strong}</strong><span>{i.sub}</span></span>
     </a></li>
   ))}

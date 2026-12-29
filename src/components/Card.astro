@@ -1,6 +1,6 @@
 ---
 import type { Lang, Product } from '../data/types';
-import { categoryPath, demandsFor, designerNames, offersFor } from '../lib/catalog';
+import { categoryTrail, demandsFor, designerNames, offersFor } from '../lib/catalog';
 import { money, ui } from '../lib/i18n';
 import { pictures } from '../lib/images';
 import { href } from '../lib/routes';
@@ -10,12 +10,11 @@ const t = ui[lang];
 const [pic] = await pictures(p);
 const offers = offersFor(p.id);
 const demand = demandsFor(p.id).length;
-const { group } = categoryPath(p.category);
 ---
 <li
   class="piece"
   data-id={p.id}
-  data-category={`${group.id} ${p.category}`}
+  data-category={categoryTrail(p.category).map((c) => c.id).join(' ')}
   data-designer={p.designers.join(' ')}
   data-manufacturer={p.manufacturer}
   data-country={p.country}

@@ -24,6 +24,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Background removal models for the photo editor, too large for git
+      - uses: actions/cache@v4
+        with:
+          path: public/models
+          key: models-${{ hashFiles('scripts/fetch-models.mjs') }}
       # Fails until Pages is switched on: Settings → Pages → Source: GitHub Actions
       - id: pages
         uses: actions/configure-pages@v5

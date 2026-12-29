@@ -1,0 +1,33 @@
+---
+import type { Lang } from '../data/types';
+import Avatar from '../components/Avatar.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Flag from '../components/Flag.astro';
+import Icon from '../components/Icon.astro';
+import { collections, productById } from '../lib/catalog';
+import { countryName, ui } from '../lib/i18n';
+import { pictures } from '../lib/images';
+import { href } from '../lib/routes';
+import type { Crumb } from '../lib/seo';
+const { lang, crumbs, heading } = Astro.props as { lang: Lang; crumbs: Crumb[]; heading: string };
+const t = ui[lang];
+const codes = [...new Set(collections.map((c) => c.country))];
+const rows = await Promise.all(collections.map(async (c) => ({ c, pics: await Promise.all(c.products.slice(0, 5).map(async (id) => (await pictures(productById(id)))[0])) })));
+---
+<div class="wrap">
+  <header class="page-head"><Crumbs items={crumbs} /><h1>{heading}</h1><p>{t.collectionsText}</p>
+    <div class="btns"><a class="btn" href={href(lang, 'collection')}><Icon name="shelf" />{t.makeYours}</a></div></header>
+  <div class="flags" id="countries" role="group" aria-label={t.country}>
+    <button class="flag-pick" type="button" aria-pressed="true" data-code=""><span class="ring"><Icon name="globe" /></span>{t.allCountries}</button>
+    {codes.map((c) => <button class="flag-pick" type="button" aria-pressed="false" data-code={c}><span class="ring"><Flag code={c} size={40} /></span>{countryName(c, lang)}</button>)}
+  </div>
+  <ul class="shelves" id="shelves">
+    {rows.map(({ c, pics }) => (
+      <li data-country={c.country}><a class="shelf-card" href={href(lang, 'collector', c.id)}>
+        <div class="mini-shelf" data-style={c.style}>{pics.map((p) => <img src={p.src} class:list={{ photo: p.flat }} alt="" loading="lazy" />)}</div>
+        <div class="owner"><Avatar name={c.owner} flag={c.country} size={56} /><div><h2 style="font-size:1.1rem">{c.title[lang]}</h2><p class="mute">{c.owner} · {t.piecesCount}: {c.products.length}</p></div></div>
+      </a></li>
+    ))}
+  </ul>
+</div>
+<script>import '../scripts/collections';</script>

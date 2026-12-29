@@ -1,33 +1,46 @@
 ---
 import type { Lang } from '../data/types';
+import Avatar from '../components/Avatar.astro';
 import Card from '../components/Card.astro';
 import Crumbs from '../components/Crumbs.astro';
 import Icon from '../components/Icon.astro';
-import { offers } from '../data/market';
-import { productById, rating, sellerById } from '../lib/catalog';
+import { categoryTrail, offers, productById, rating, sellerById } from '../lib/catalog';
+import { icons, type IconName } from '../lib/icons';
 import { formatDate, ui } from '../lib/i18n';
 import { place, type Crumb } from '../lib/seo';
 const { lang, id, crumbs, heading } = Astro.props as { lang: Lang; id: string; crumbs: Crumb[]; heading: string };
 const t = ui[lang];
 const s = sellerById(id);
 const mine = offers.filter((o) => o.sellerId === id);
+const kinds = [...new Map(mine.map((o) => { const c = categoryTrail(productById(o.productId).category)[0]; return [c.id, c]; })).values()];
+const icon = (id: string) => (id in icons ? id : 'grid') as IconName;
 const num = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
 ---
 <div class="wrap">
   <header class="page-head">
-    <Crumbs items={crumbs} /><h1>{heading}</h1>
-    <p>{t[s.type]} · {place(s.city, s.country, lang)}</p><p style="color:var(--ink)">{s.about[lang]}</p>
+    <Crumbs items={crumbs} />
+    <div class="owner"><Avatar name={s.name} flag={s.country} size={112} /><div><h1>{heading}</h1><p>{t[s.type]} · {place(s.city, s.country, lang)}</p></div></div>
+    <p style="color:var(--ink)">{s.about[lang]}</p>
     <div><button class="btn" type="button" data-contact={s.id} data-kind="seller" data-name={s.name} data-country={s.country}><Icon name="mail" />{t.contactSeller}</button></div>
   </header>
   <dl class="stats">
-    <div><dt>{t.rating}</dt><dd>{num.format(rating(id))} / 5</dd></div>
-    <div><dt>{t.active}</dt><dd>{mine.length}</dd></div>
-    <div><dt>{t.sold}</dt><dd>{num.format(s.sold)}</dd></div>
-    <div><dt>{t.since}</dt><dd>{s.since}</dd></div>
+    <div><Icon name="star" /><dt>{t.rating}</dt><dd>{num.format(rating(id))} / 5</dd></div>
+    <div><Icon name="tag" /><dt>{t.active}</dt><dd>{mine.length}</dd></div>
+    <div><Icon name="check" /><dt>{t.sold}</dt><dd>{num.format(s.sold)}</dd></div>
+    <div><Icon name="user" /><dt>{t.since}</dt><dd>{s.since}</dd></div>
   </dl>
-  <section class="section"><div class="head"><h2>{t.active}</h2></div><ul class="shelf">{mine.map((o) => <Card lang={lang} p={productById(o.productId)} />)}</ul></section>
+  <section class="section"><div class="head"><h2>{t.active}</h2></div>
+    {kinds.length > 1 && <div class="pills" id="kinds" role="group" aria-label={t.filterBy} style="margin-bottom:20px"><button class="pill" type="button" aria-pressed="true" data-kind=""><Icon name="grid" />{t.all}</button>{kinds.map((c) => <button class="pill" type="button" aria-pressed="false" data-kind={c.id}><Icon name={icon(c.id)} />{c.name[lang]}</button>)}</div>}
+    <ul class="shelf" id="goods">{mine.map((o) => <Card lang={lang} p={productById(o.productId)} />)}</ul></section>
   <section class="section"><div class="head"><h2>{t.reviews}</h2></div>
     <ul class="cards">{s.reviews.map((r) => <li class="card"><p class="star" role="img" aria-label={`${r.rating} / 5`}>{Array.from({ length: r.rating }, () => <Icon name="star" />)}</p><p>{r.text[lang]}</p><p class="mute">{r.author}, {formatDate(r.date, lang)}</p></li>)}</ul>
   </section>
 </div>
-<script>import '../scripts/contact';</script>
+<script>
+  import '../scripts/contact';
+  const kinds = document.querySelectorAll<HTMLButtonElement>('#kinds button');
+  kinds.forEach((b) => b.addEventListener('click', () => {
+    kinds.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('#goods > li').forEach((li) => { li.hidden = !!b.dataset.kind && !li.dataset.category!.split(' ').includes(b.dataset.kind); });
+  }));
+</script>

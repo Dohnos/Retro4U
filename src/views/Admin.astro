@@ -1,0 +1,12 @@
+---
+import type { Lang } from '../data/types';
+import { adminUi } from '../lib/i18n';
+import '../styles/admin.css';
+const { lang, heading } = Astro.props as { lang: Lang; heading: string };
+const a = adminUi[lang];
+---
+<div class="wrap">
+  <header class="page-head"><h1>{heading}</h1><p>{a.intro}</p></header>
+  <div id="admin"><p class="mute">{a.loading}</p></div>
+</div>
+<script>import '../scripts/admin/main';</script>

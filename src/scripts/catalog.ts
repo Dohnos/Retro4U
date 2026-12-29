@@ -5,7 +5,7 @@ const form = $<HTMLFormElement>('#filters');
 const cards = [...document.querySelectorAll<HTMLElement>('#list > .piece')];
 const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const text = new Map(cards.map((c) => [c, plain(`${c.textContent} ${c.dataset.manufacturer!.replace(/-/g, ' ')}`)]));
-const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
+const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | RadioNodeList;
 const names = ['q', 'category', 'designer', 'manufacturer', 'period', 'country', 'sale'];
 
 const params = new URLSearchParams(location.search);
@@ -42,5 +42,5 @@ function apply() {
 form.addEventListener('input', apply);
 form.addEventListener('submit', (e) => { e.preventDefault(); apply(); });
 $('#reset').addEventListener('click', () => { form.reset(); apply(); });
-if (location.hash === '#filters') field('q').focus();
+if (location.hash === '#filters') (field('q') as HTMLInputElement).focus();
 apply();

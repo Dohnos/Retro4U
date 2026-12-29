@@ -2,9 +2,10 @@
 import type { Lang } from '../data/types';
 import Card from '../components/Card.astro';
 import Crumbs from '../components/Crumbs.astro';
-import { categories, decades, origins } from '../data/taxonomy';
-import { designers, manufacturers } from '../data/makers';
-import { categoryPath, decadeLabel, inCategory, productsInDecade } from '../lib/catalog';
+import Flag from '../components/Flag.astro';
+import Icon from '../components/Icon.astro';
+import { categoryTrail, childrenOf, decadeLabel, inCategory, productsInDecade, usedCountries, usedDecades, usedDesigners, usedManufacturers } from '../lib/catalog';
+import { icons, type IconName } from '../lib/icons';
 import { ui } from '../lib/i18n';
 import { listingProducts } from '../lib/meta';
 import { href } from '../lib/routes';
@@ -13,28 +14,38 @@ const { lang, view, id, crumbs, heading } = Astro.props as { lang: Lang; view: s
 const t = ui[lang];
 const items = listingProducts(view, id);
 const full = view === 'catalog';
-const group = view === 'category' ? (categories.find((g) => g.id === id) ?? categoryPath(id!).group) : undefined;
-const pills = view === 'catalog' ? categories : group?.children ?? [];
+const trail = view === 'category' ? categoryTrail(id!) : [];
+// Subcategories of the open category; on the lowest level its siblings.
+const inside = childrenOf(view === 'category' ? id! : null);
+const parent = inside.length ? trail.at(-1) : trail.at(-2);
+const pills = view === 'catalog' || view === 'category' ? (inside.length ? inside : childrenOf(parent?.id ?? null)) : [];
+const categoryIcon = (c: string): IconName => (c in icons ? (c as IconName) : 'grid');
+/** The whole tree as options, indented by depth. */
+const tree = (from: string | null, depth = 0): { id: string; label: string }[] =>
+  childrenOf(from).flatMap((c) => [{ id: c.id, label: `${'\u00a0\u00a0\u00a0'.repeat(depth)}${c.name[lang]}` }, ...tree(c.id, depth + 1)]);
 ---
 <div class="wrap">
   <header class="page-head"><Crumbs items={crumbs} /><h1>{heading}</h1></header>
   {pills.length > 0 && (
     <nav class="pills" aria-label={t.categories} style="margin-bottom:20px">
-      {group && <a class="pill" href={href(lang, 'category', group.id)} aria-current={id === group.id ? 'page' : undefined}>{t.all} <small>{inCategory(group).length}</small></a>}
-      {pills.map((c) => <a class="pill" href={href(lang, 'category', c.id)} aria-current={id === c.id ? 'page' : undefined}>{c.name[lang]} <small>{inCategory(c).length}</small></a>)}
+      {parent && <a class="pill" href={href(lang, 'category', parent.id)} aria-current={id === parent.id ? 'page' : undefined}>{t.all} <small>{inCategory(parent.id).length}</small></a>}
+      {pills.map((c) => <a class="pill" href={href(lang, 'category', c.id)} aria-current={id === c.id ? 'page' : undefined}>{!c.parent && <Icon name={categoryIcon(c.id)} />}{c.name[lang]} <small>{inCategory(c.id).length}</small></a>)}
     </nav>
   )}
-  {view === 'period' && <nav class="pills" aria-label={t.period} style="margin-bottom:20px">{decades.map((d) => <a class="pill" href={href(lang, 'period', String(d))} aria-current={id === String(d) ? 'page' : undefined}>{decadeLabel(d, lang)} <small>{productsInDecade(d).length}</small></a>)}</nav>}
-  {view === 'country' && <nav class="pills" aria-label={t.origin} style="margin-bottom:20px">{origins.map((o) => <a class="pill" href={href(lang, 'country', o.id)} aria-current={id === o.id ? 'page' : undefined}>{o.name[lang]}</a>)}</nav>}
+  {view === 'period' && <nav class="pills" aria-label={t.period} style="margin-bottom:20px">{usedDecades.map((d) => <a class="pill" href={href(lang, 'period', String(d))} aria-current={id === String(d) ? 'page' : undefined}>{decadeLabel(d, lang)} <small>{productsInDecade(d).length}</small></a>)}</nav>}
+  {view === 'country' && <nav class="pills" aria-label={t.origin} style="margin-bottom:20px">{usedCountries.map((o) => <a class="pill" href={href(lang, 'country', o.id)} aria-current={id === o.id ? 'page' : undefined}><Flag code={o.flag} size={24} />{o.name[lang]}</a>)}</nav>}
   {full && (
     <form class="filters" id="filters" role="search">
       <label class="field">{t.search}<input type="search" name="q" placeholder={t.searchHint} autocomplete="off" /></label>
-      <label class="field">{t.category}<select name="category"><option value="">{t.any}</option>{categories.map((g) => <optgroup label={g.name[lang]}><option value={g.id}>{g.name[lang]}: {t.any.toLowerCase()}</option>{g.children!.map((c) => <option value={c.id}>{c.name[lang]}</option>)}</optgroup>)}</select></label>
-      <label class="field">{t.designer}<select name="designer"><option value="">{t.any}</option>{[...designers].sort((a, b) => a.last.localeCompare(b.last, lang)).map((d) => <option value={d.id}>{d.last} {d.first}</option>)}</select></label>
-      <label class="field">{t.manufacturer}<select name="manufacturer"><option value="">{t.any}</option>{[...manufacturers].sort((a, b) => a.name.localeCompare(b.name, lang)).map((m) => <option value={m.id}>{m.name}</option>)}</select></label>
-      <label class="field">{t.period}<select name="period"><option value="">{t.any}</option>{decades.map((d) => <option value={d}>{decadeLabel(d, lang)}</option>)}</select></label>
-      <label class="field">{t.origin}<select name="country"><option value="">{t.any}</option>{origins.map((o) => <option value={o.id}>{o.name[lang]}</option>)}</select></label>
+      <label class="field">{t.category}<select name="category"><option value="">{t.any}</option>{tree(null).map((c) => <option value={c.id}>{c.label}</option>)}</select></label>
+      <label class="field">{t.designer}<select name="designer"><option value="">{t.any}</option>{[...usedDesigners].sort((a, b) => a.last.localeCompare(b.last, lang)).map((d) => <option value={d.id}>{d.last} {d.first}</option>)}</select></label>
+      <label class="field">{t.manufacturer}<select name="manufacturer"><option value="">{t.any}</option>{[...usedManufacturers].sort((a, b) => a.name.localeCompare(b.name, lang)).map((m) => <option value={m.id}>{m.name}</option>)}</select></label>
+      <label class="field">{t.period}<select name="period"><option value="">{t.any}</option>{usedDecades.map((d) => <option value={d}>{decadeLabel(d, lang)}</option>)}</select></label>
       <label class="field">{t.availability}<select name="sale"><option value="">{t.any}</option><option value="1">{t.available}</option><option value="0">{t.notAvailable}</option></select></label>
+      <fieldset class="flags"><legend>{t.origin}</legend>
+        <label class="flag-pick"><input type="radio" name="country" value="" checked /><span class="ring"><Icon name="globe" /></span>{t.any}</label>
+        {usedCountries.map((c) => <label class="flag-pick"><input type="radio" name="country" value={c.id} /><span class="ring"><Flag code={c.flag} size={40} /></span>{c.name[lang]}</label>)}
+      </fieldset>
     </form>
     <div class="status"><p aria-live="polite">{t.results}: <span id="count">{items.length}</span></p><button class="link" id="reset" type="button" hidden>{t.reset}</button></div>
   )}

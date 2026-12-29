@@ -1,9 +1,11 @@
 ---
 import type { Lang } from '../data/types';
 import Crumbs from '../components/Crumbs.astro';
+import Avatar from '../components/Avatar.astro';
+import Flag from '../components/Flag.astro';
 import Icon from '../components/Icon.astro';
-import { offers, sellers } from '../data/market';
-import { rating } from '../lib/catalog';
+import { sellers } from '../data/market';
+import { offers, rating } from '../lib/catalog';
 import { countryName, ui } from '../lib/i18n';
 import { href } from '../lib/routes';
 import { place, type Crumb } from '../lib/seo';
@@ -11,18 +13,17 @@ const { lang, crumbs, heading } = Astro.props as { lang: Lang; crumbs: Crumb[]; 
 const t = ui[lang];
 const num = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
 const codes = [...new Set(sellers.map((s) => s.country))];
-const initials = (n: string) => n.replace(/^Demo /, '').split(' ').map((w) => w[0]).filter((c) => /\p{L}/u.test(c)).slice(0, 2).join('');
 ---
 <div class="wrap">
   <header class="page-head"><Crumbs items={crumbs} /><h1>{heading}</h1><p>{t.sellersText}</p></header>
   <div class="pills" id="countries" role="group" aria-label={t.country} style="margin-bottom:24px">
-    <button class="pill" type="button" aria-pressed="true" data-code="">{t.allCountries}</button>
-    {codes.map((c) => <button class="pill" type="button" aria-pressed="false" data-code={c}>{countryName(c, lang)}</button>)}
+    <button class="pill" type="button" aria-pressed="true" data-code=""><Icon name="globe" />{t.allCountries}</button>
+    {codes.map((c) => <button class="pill" type="button" aria-pressed="false" data-code={c}><Flag code={c} size={24} />{countryName(c, lang)}</button>)}
   </div>
   <ul class="cards">
     {sellers.map((s) => (
       <li data-country={s.country}><a class="card" href={href(lang, 'seller', s.id)} style="height:100%">
-        <span class="mono" aria-hidden="true">{initials(s.name)}</span>
+        <Avatar name={s.name} flag={s.country} size={76} />
         <div><h2 style="font-size:1.1rem">{s.name}</h2><p class="mute" style="margin-top:6px">{t[s.type]} · {place(s.city, s.country, lang)}</p></div>
         <p class="star"><Icon name="star" />{num.format(rating(s.id))} <span class="mute">({s.reviews.length})</span></p>
         <p class="mute">{t.active}: {offers.filter((o) => o.sellerId === s.id).length} · {t.sold}: {num.format(s.sold)}</p>

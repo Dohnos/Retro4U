@@ -2,6 +2,24 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.0] - 2026-12-29
+
+### Přidáno
+- Administrace `/admin/`: předměty, kategorie (vnořování, pořadí), designéři, výrobci, země a jejich fotky. Publikuje jedním commitem.
+- Editor fotek: ořez, otočení, narovnání, odstranění pozadí, štětec na okraje, dva druhy stínu, světlo a barvy.
+- Databáze 526 designérů a 540 výrobců. Převzaté záznamy jsou označené k ověření.
+- Medailonky designéra a výrobce na detailu předmětu.
+- Registrace. Bez účtu nejde nabízet, poptávat ani psát.
+- Soukromá nebo veřejná sbírka, sdílení odkazem a stránka Sbírky.
+- Kulaté vlaječky evropských zemí ve filtrech, u prodejců, poptávek a profilů.
+- Grafický profil s přehledem a filtrem nabídek, poptávek a zpráv.
+- Úvodní průvodce při první návštěvě, znovu ho otevře odkaz v patičce.
+- Kontrola dat katalogu při sestavení, schéma D1 s vazbami a import `npm run db:seed`.
+
+### Změněno
+- Katalog je v souborech JSON místo TypeScriptu, jeden soubor na tabulku.
+- Prázdné kategorie, země a období se na webu neukazují a jejich stránky zanikly.
+
 ## [0.2.1] - 2026-12-29
 
 ### Opraveno

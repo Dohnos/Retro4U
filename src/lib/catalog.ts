@@ -1,40 +1,55 @@
 import type { Category, Lang, Product } from '../data/types';
-import { categories, origins } from '../data/taxonomy';
-import { designers, manufacturers } from '../data/makers';
-import { products } from '../data/products';
-import { demands, offers, sellers } from '../data/market';
+import { categories, countries, designers, manufacturers, products } from '../data/catalog';
+import { decades } from '../data/geo';
+import * as market from '../data/market';
 
 const must = <T>(value: T | undefined, what: string): T => {
   if (value === undefined) throw new Error(`Catalogue data: unknown ${what}`);
   return value;
 };
+const finder = <T extends { id: string }>(rows: T[], what: string) => {
+  const map = new Map(rows.map((r) => [r.id, r]));
+  return (id: string) => must(map.get(id), `${what} ${id}`);
+};
 
-export const designerById = (id: string) => must(designers.find((d) => d.id === id), `designer ${id}`);
-export const manufacturerById = (id: string) => must(manufacturers.find((m) => m.id === id), `manufacturer ${id}`);
-export const originById = (id: string) => must(origins.find((o) => o.id === id), `origin ${id}`);
-export const productById = (id: string) => must(products.find((p) => p.id === id), `product ${id}`);
-export const sellerById = (id: string) => must(sellers.find((s) => s.id === id), `seller ${id}`);
+export const designerById = finder(designers, 'designer');
+export const manufacturerById = finder(manufacturers, 'manufacturer');
+export const originById = finder(countries, 'country');
+export const productById = finder(products, 'product');
+export const categoryById = finder(categories, 'category');
+export const sellerById = finder(market.sellers, 'seller');
 
-/** Group and leaf for a leaf category id. */
-export function categoryPath(id: string): { group: Category; leaf: Category } {
-  for (const group of categories) {
-    const leaf = group.children?.find((c) => c.id === id);
-    if (leaf) return { group, leaf };
-  }
-  throw new Error(`Catalogue data: unknown category ${id}`);
+/* Demo offers and requests of a piece deleted in the admin are left out. */
+const exists = (x: { productId: string }) => products.some((p) => p.id === x.productId);
+export const offers = market.offers.filter(exists);
+export const demands = market.demands.filter(exists);
+export const collections = market.collections.map((c) => ({ ...c, products: c.products.filter((id) => exists({ productId: id })) }));
+
+/** From the top-level category down to the given one. */
+export function categoryTrail(id: string): Category[] {
+  const c = categoryById(id);
+  return c.parent ? [...categoryTrail(c.parent), c] : [c];
 }
 
-export const inCategory = (cat: Category) => {
-  const ids = cat.children ? cat.children.map((c) => c.id) : [cat.id];
-  return products.filter((p) => ids.includes(p.category));
-};
+export const inCategory = (id: string) => products.filter((p) => categoryTrail(p.category).some((c) => c.id === id));
+
+/** Subcategories that hold at least one piece. */
+export const childrenOf = (id: string | null) =>
+  categories.filter((c) => c.parent === id && inCategory(c.id).length > 0).sort((a, b) => a.order - b.order);
 
 export const productsInDecade = (decade: number) =>
   products.filter((p) => p.yearFrom <= decade + 9 && (p.yearTo ?? p.yearFrom) >= decade);
 
+/* The site shows only makers, categories, countries and decades that have a piece. */
+export const usedDesigners = designers.filter((d) => products.some((p) => p.designers.includes(d.id)));
+export const usedManufacturers = manufacturers.filter((m) => products.some((p) => p.manufacturer === m.id));
+export const usedCategories = categories.filter((c) => inCategory(c.id).length > 0);
+export const usedCountries = countries.filter((c) => products.some((p) => p.country === c.id));
+export const usedDecades = decades.filter((d) => productsInDecade(d).length > 0);
+
 export const designerName = (id: string) => {
   const d = designerById(id);
-  return `${d.first} ${d.last}`;
+  return [d.first, d.last].filter(Boolean).join(' ');
 };
 
 export const designerNames = (p: Product, unknown: string) =>
@@ -46,5 +61,17 @@ export const rating = (id: string) => {
   const r = sellerById(id).reviews;
   return r.length ? r.reduce((sum, x) => sum + x.rating, 0) / r.length : 0;
 };
+
+/** Default shelf in "My collection". */
+export function shelfSection(category: string) {
+  const ids = categoryTrail(category).map((c) => c.id);
+  if (ids.includes('vases')) return 'glass';
+  if (ids.includes('ceramics')) return 'ceramics';
+  if (ids[0] === 'seating' || ids[0] === 'lighting') return ids[0];
+  return ids[0] === 'tables' || ids[0] === 'storage' ? 'storage' : 'other';
+}
+
+export const initials = (name: string) =>
+  name.replace(/^Demo /, '').split(/\s+/).map((w) => w[0]).filter((c) => /[\p{L}\d]/u.test(c)).slice(0, 2).join('').toUpperCase();
 
 export const decadeLabel = (decade: number, lang: Lang) => (lang === 'cs' ? `${decade % 100}. léta` : `${decade}s`);

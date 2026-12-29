@@ -1,0 +1,11 @@
+---
+import Flag from './Flag.astro';
+import { initials } from '../lib/catalog';
+import type { Picture } from '../lib/images';
+/** Portrait, logo or initials in a circle, with a small flag at the edge. */
+const { name, flag, pic, size = 64 } = Astro.props as { name: string; flag?: string; pic?: Picture; size?: number };
+---
+<span class="avatar" style={`--a:${size}px`} aria-hidden="true">
+  {pic ? <img class="face" src={pic.src} srcset={pic.srcset} sizes={`${size}px`} alt="" loading="lazy" /> : <span class="face">{initials(name)}</span>}
+  {flag && <Flag code={flag} size={Math.round(size * .36)} />}
+</span>

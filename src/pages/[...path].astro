@@ -12,6 +12,10 @@ import Seller from '../views/Seller.astro';
 import Wanted from '../views/Wanted.astro';
 import Collection from '../views/Collection.astro';
 import Account from '../views/Account.astro';
+import Collections from '../views/Collections.astro';
+import Collector from '../views/Collector.astro';
+import Shared from '../views/Shared.astro';
+import Admin from '../views/Admin.astro';
 import { pageMeta } from '../lib/meta';
 
 export const getStaticPaths = staticPaths;
@@ -20,6 +24,7 @@ const views = {
   home: Home, catalog: Listing, category: Listing, period: Listing, country: Listing, product: Product,
   designers: Makers, manufacturers: Makers, designer: Maker, manufacturer: Maker,
   sellers: Sellers, seller: Seller, wanted: Wanted, collection: Collection, account: Account,
+  collections: Collections, collector: Collector, shared: Shared, admin: Admin,
 };
 const View = views[route.key.view];
 const id = 'id' in route.key ? route.key.id : undefined;

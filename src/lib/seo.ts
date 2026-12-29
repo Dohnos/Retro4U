@@ -1,6 +1,6 @@
 import type { Lang, Product } from '../data/types';
 import { countryName, ui } from './i18n';
-import { categoryPath, designerName, offersFor, sellerById } from './catalog';
+import { categoryTrail, designerName, offersFor, sellerById } from './catalog';
 import { absolute, href } from './routes';
 
 export interface Crumb { name: string; url: string }
@@ -31,7 +31,7 @@ export function productLd(p: Product, lang: Lang, image: string, maker: string) 
     description: p.text[lang],
     image,
     url: absolute(href(lang, 'product', p.id)),
-    category: categoryPath(p.category).leaf.name[lang],
+    category: categoryTrail(p.category).at(-1)!.name[lang],
     material: p.materials[lang],
     model: p.pattern,
     productionDate: String(p.yearFrom),

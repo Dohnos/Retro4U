@@ -19,11 +19,11 @@ const other: Lang = lang === 'en' ? 'cs' : 'en';
 const key = route?.key as { view: Parameters<typeof href>[1]; id?: string } | undefined;
 const to = (l: Lang) => (key ? href(l, key.view, key.id) : href(l, 'home'));
 const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true' && route?.index;
-const nav = (['catalog', 'designers', 'manufacturers', 'wanted', 'sellers', 'collection'] as const).map((view) => ({ view, url: href(lang, view), label: t[view] }));
+const nav = (['catalog', 'designers', 'manufacturers', 'wanted', 'sellers', 'collections', 'collection'] as const).map((view) => ({ view, url: href(lang, view), label: t[view] }));
 const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
 ---
 <!doctype html>
-<html lang={lang} data-base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+<html lang={lang} data-base={import.meta.env.BASE_URL.replace(/\/$/, '')} data-catalog={href(lang, 'catalog')} data-collection={href(lang, 'collection')} data-shared={href(lang, 'shared')}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,7 +46,7 @@ const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
     <link rel="sitemap" href={asset('sitemap.xml')} />
     {ld.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
   </head>
-  <body>
+  <body data-tour={key && !['product', 'shared', 'admin'].includes(key.view) ? 'auto' : 'manual'}>
     <a class="btn skip" href="#main">{t.skip}</a>
     <p class="demo">{t.demo}</p>
     <header class="top">
@@ -56,7 +56,7 @@ const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
           {nav.map((n) => <a href={n.url} aria-current={key?.view === n.view ? 'page' : undefined}>{n.label}</a>)}
         </nav>
         <a class="round" href={`${href(lang, 'catalog')}#filters`} aria-label={t.search}><Icon name="search" /></a>
-        <a class="round" href={href(lang, 'account')} aria-label={t.account}><Icon name="user" /></a>
+        <a class="round" id="account-link" href={href(lang, 'account')} aria-label={t.account}><Icon name="user" /></a>
         <a class="round lang" href={to(other)} hreflang={other} lang={other} aria-label={t.language}>{other.toUpperCase()}</a>
         <button class="round burger" popovertarget="menu" aria-label={t.menu}><Icon name="menu" /></button>
       </div>
@@ -75,9 +75,10 @@ const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
           <a class="logo" href={href(lang, 'home')} aria-label="Retro4U">Retro<i>4</i>U</a>
           <p>{t.tagline}. {t.footer}</p>
         </div>
-        <ul>{nav.slice(0, 3).map((n) => <li><a href={n.url}>{n.label}</a></li>)}</ul>
-        <ul>{nav.slice(3).map((n) => <li><a href={n.url}>{n.label}</a></li>)}<li><a href={href(lang, 'account')}>{t.account}</a></li></ul>
+        <ul>{nav.slice(0, 4).map((n) => <li><a href={n.url}>{n.label}</a></li>)}</ul>
+        <ul>{nav.slice(4).map((n) => <li><a href={n.url}>{n.label}</a></li>)}<li><a href={href(lang, 'account')}>{t.account}</a></li><li><button type="button" id="guide">{t.guide}</button></li><li><a href={href(lang, 'admin')} rel="nofollow">{t.admin}</a></li></ul>
       </div>
     </footer>
+    <script>import '../scripts/site';</script>
   </body>
 </html>

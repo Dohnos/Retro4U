@@ -1,0 +1,535 @@
+[
+ {
+  "id": "seating",
+  "parent": null,
+  "slug": {
+   "en": "seating",
+   "cs": "sezeni"
+  },
+  "name": {
+   "en": "Seating",
+   "cs": "Sezení"
+  },
+  "order": 1
+ },
+ {
+  "id": "armchairs",
+  "parent": "seating",
+  "slug": {
+   "en": "armchairs",
+   "cs": "kresla"
+  },
+  "name": {
+   "en": "Armchairs",
+   "cs": "Křesla"
+  },
+  "order": 1
+ },
+ {
+  "id": "lounge-chairs",
+  "parent": "seating",
+  "slug": {
+   "en": "lounge-chairs",
+   "cs": "odpocinkova-kresla"
+  },
+  "name": {
+   "en": "Lounge chairs",
+   "cs": "Odpočinková křesla"
+  },
+  "order": 2
+ },
+ {
+  "id": "dining-chairs",
+  "parent": "seating",
+  "slug": {
+   "en": "dining-chairs",
+   "cs": "jidelni-zidle"
+  },
+  "name": {
+   "en": "Dining chairs",
+   "cs": "Jídelní židle"
+  },
+  "order": 3
+ },
+ {
+  "id": "office-chairs",
+  "parent": "seating",
+  "slug": {
+   "en": "office-chairs",
+   "cs": "kancelarske-zidle"
+  },
+  "name": {
+   "en": "Office chairs",
+   "cs": "Kancelářské židle"
+  },
+  "order": 4
+ },
+ {
+  "id": "rocking-chairs",
+  "parent": "seating",
+  "slug": {
+   "en": "rocking-chairs",
+   "cs": "houpaci-kresla"
+  },
+  "name": {
+   "en": "Rocking chairs",
+   "cs": "Houpací křesla"
+  },
+  "order": 5
+ },
+ {
+  "id": "sofas",
+  "parent": "seating",
+  "slug": {
+   "en": "sofas",
+   "cs": "pohovky"
+  },
+  "name": {
+   "en": "Sofas",
+   "cs": "Pohovky"
+  },
+  "order": 6
+ },
+ {
+  "id": "daybeds",
+  "parent": "seating",
+  "slug": {
+   "en": "daybeds",
+   "cs": "lehatka"
+  },
+  "name": {
+   "en": "Daybeds",
+   "cs": "Lehátka"
+  },
+  "order": 7
+ },
+ {
+  "id": "benches",
+  "parent": "seating",
+  "slug": {
+   "en": "benches",
+   "cs": "lavice"
+  },
+  "name": {
+   "en": "Benches",
+   "cs": "Lavice"
+  },
+  "order": 8
+ },
+ {
+  "id": "stools",
+  "parent": "seating",
+  "slug": {
+   "en": "stools",
+   "cs": "stolicky"
+  },
+  "name": {
+   "en": "Stools",
+   "cs": "Stoličky"
+  },
+  "order": 9
+ },
+ {
+  "id": "seating-groups",
+  "parent": "seating",
+  "slug": {
+   "en": "seating-groups",
+   "cs": "sedaci-soupravy"
+  },
+  "name": {
+   "en": "Seating groups",
+   "cs": "Sedací soupravy"
+  },
+  "order": 10
+ },
+ {
+  "id": "lighting",
+  "parent": null,
+  "slug": {
+   "en": "lighting",
+   "cs": "svitidla"
+  },
+  "name": {
+   "en": "Lighting",
+   "cs": "Svítidla"
+  },
+  "order": 2
+ },
+ {
+  "id": "desk-lamps",
+  "parent": "lighting",
+  "slug": {
+   "en": "desk-lamps",
+   "cs": "stolni-lampy"
+  },
+  "name": {
+   "en": "Desk lamps",
+   "cs": "Stolní lampy"
+  },
+  "order": 1
+ },
+ {
+  "id": "floor-lamps",
+  "parent": "lighting",
+  "slug": {
+   "en": "floor-lamps",
+   "cs": "stojaci-lampy"
+  },
+  "name": {
+   "en": "Floor lamps",
+   "cs": "Stojací lampy"
+  },
+  "order": 2
+ },
+ {
+  "id": "hanging-lamps",
+  "parent": "lighting",
+  "slug": {
+   "en": "hanging-lamps",
+   "cs": "zavesna-svitidla"
+  },
+  "name": {
+   "en": "Hanging lamps",
+   "cs": "Závěsná svítidla"
+  },
+  "order": 3
+ },
+ {
+  "id": "ceiling-lamps",
+  "parent": "lighting",
+  "slug": {
+   "en": "ceiling-lamps",
+   "cs": "stropni-svitidla"
+  },
+  "name": {
+   "en": "Ceiling lamps",
+   "cs": "Stropní svítidla"
+  },
+  "order": 4
+ },
+ {
+  "id": "wall-lamps",
+  "parent": "lighting",
+  "slug": {
+   "en": "wall-lamps",
+   "cs": "nastenna-svitidla"
+  },
+  "name": {
+   "en": "Wall lamps",
+   "cs": "Nástěnná svítidla"
+  },
+  "order": 5
+ },
+ {
+  "id": "tables",
+  "parent": null,
+  "slug": {
+   "en": "tables",
+   "cs": "stoly"
+  },
+  "name": {
+   "en": "Tables",
+   "cs": "Stoly"
+  },
+  "order": 3
+ },
+ {
+  "id": "coffee-tables",
+  "parent": "tables",
+  "slug": {
+   "en": "coffee-tables",
+   "cs": "konferencni-stolky"
+  },
+  "name": {
+   "en": "Coffee tables",
+   "cs": "Konferenční stolky"
+  },
+  "order": 1
+ },
+ {
+  "id": "dining-tables",
+  "parent": "tables",
+  "slug": {
+   "en": "dining-tables",
+   "cs": "jidelni-stoly"
+  },
+  "name": {
+   "en": "Dining tables",
+   "cs": "Jídelní stoly"
+  },
+  "order": 2
+ },
+ {
+  "id": "side-tables",
+  "parent": "tables",
+  "slug": {
+   "en": "side-tables",
+   "cs": "odkladaci-stolky"
+  },
+  "name": {
+   "en": "Side tables",
+   "cs": "Odkládací stolky"
+  },
+  "order": 3
+ },
+ {
+  "id": "nesting-tables",
+  "parent": "tables",
+  "slug": {
+   "en": "nesting-tables",
+   "cs": "zasouvaci-stolky"
+  },
+  "name": {
+   "en": "Nesting tables",
+   "cs": "Zasouvací stolky"
+  },
+  "order": 4
+ },
+ {
+  "id": "serving-trolleys",
+  "parent": "tables",
+  "slug": {
+   "en": "serving-trolleys",
+   "cs": "servirovaci-stolky"
+  },
+  "name": {
+   "en": "Serving trolleys",
+   "cs": "Servírovací stolky"
+  },
+  "order": 5
+ },
+ {
+  "id": "writing-desks",
+  "parent": "tables",
+  "slug": {
+   "en": "writing-desks",
+   "cs": "psaci-stoly"
+  },
+  "name": {
+   "en": "Writing desks",
+   "cs": "Psací stoly"
+  },
+  "order": 6
+ },
+ {
+  "id": "storage",
+  "parent": null,
+  "slug": {
+   "en": "storage",
+   "cs": "ulozne-prostory"
+  },
+  "name": {
+   "en": "Storage",
+   "cs": "Úložné prostory"
+  },
+  "order": 4
+ },
+ {
+  "id": "cabinets",
+  "parent": "storage",
+  "slug": {
+   "en": "cabinets",
+   "cs": "skrine"
+  },
+  "name": {
+   "en": "Cabinets",
+   "cs": "Skříně"
+  },
+  "order": 1
+ },
+ {
+  "id": "sideboards",
+  "parent": "storage",
+  "slug": {
+   "en": "sideboards",
+   "cs": "sideboardy"
+  },
+  "name": {
+   "en": "Sideboards",
+   "cs": "Sideboardy"
+  },
+  "order": 2
+ },
+ {
+  "id": "chests-of-drawers",
+  "parent": "storage",
+  "slug": {
+   "en": "chests-of-drawers",
+   "cs": "komody"
+  },
+  "name": {
+   "en": "Chests of drawers",
+   "cs": "Komody"
+  },
+  "order": 3
+ },
+ {
+  "id": "wall-units",
+  "parent": "storage",
+  "slug": {
+   "en": "wall-units",
+   "cs": "stenove-systemy"
+  },
+  "name": {
+   "en": "Wall units",
+   "cs": "Stěnové systémy"
+  },
+  "order": 4
+ },
+ {
+  "id": "various",
+  "parent": null,
+  "slug": {
+   "en": "various",
+   "cs": "ostatni"
+  },
+  "name": {
+   "en": "Various",
+   "cs": "Ostatní"
+  },
+  "order": 5
+ },
+ {
+  "id": "vases",
+  "parent": "various",
+  "slug": {
+   "en": "vases",
+   "cs": "vazy"
+  },
+  "name": {
+   "en": "Vases",
+   "cs": "Vázy"
+  },
+  "order": 1
+ },
+ {
+  "id": "ceramics",
+  "parent": "various",
+  "slug": {
+   "en": "ceramics-porcelain",
+   "cs": "keramika-porcelan"
+  },
+  "name": {
+   "en": "Ceramics & porcelain",
+   "cs": "Keramika a porcelán"
+  },
+  "order": 2
+ },
+ {
+  "id": "audio",
+  "parent": "various",
+  "slug": {
+   "en": "radio-audio",
+   "cs": "radia-audio"
+  },
+  "name": {
+   "en": "Radio & audio",
+   "cs": "Rádia a audio"
+  },
+  "order": 3
+ },
+ {
+  "id": "art",
+  "parent": "various",
+  "slug": {
+   "en": "art",
+   "cs": "umeni"
+  },
+  "name": {
+   "en": "Art",
+   "cs": "Umění"
+  },
+  "order": 4
+ },
+ {
+  "id": "clocks",
+  "parent": "various",
+  "slug": {
+   "en": "clocks",
+   "cs": "hodiny"
+  },
+  "name": {
+   "en": "Clocks",
+   "cs": "Hodiny"
+  },
+  "order": 5
+ },
+ {
+  "id": "mirrors",
+  "parent": "various",
+  "slug": {
+   "en": "mirrors",
+   "cs": "zrcadla"
+  },
+  "name": {
+   "en": "Mirrors",
+   "cs": "Zrcadla"
+  },
+  "order": 6
+ },
+ {
+  "id": "coat-racks",
+  "parent": "various",
+  "slug": {
+   "en": "coat-racks",
+   "cs": "vesaky"
+  },
+  "name": {
+   "en": "Coat racks",
+   "cs": "Věšáky"
+  },
+  "order": 7
+ },
+ {
+  "id": "magazine-holders",
+  "parent": "various",
+  "slug": {
+   "en": "magazine-holders",
+   "cs": "stojany-na-casopisy"
+  },
+  "name": {
+   "en": "Magazine holders",
+   "cs": "Stojany na časopisy"
+  },
+  "order": 8
+ },
+ {
+  "id": "childrens-furniture",
+  "parent": "various",
+  "slug": {
+   "en": "childrens-furniture",
+   "cs": "detsky-nabytek"
+  },
+  "name": {
+   "en": "Children’s furniture",
+   "cs": "Dětský nábytek"
+  },
+  "order": 9
+ },
+ {
+  "id": "dining-sets",
+  "parent": "various",
+  "slug": {
+   "en": "dining-sets",
+   "cs": "jidelni-sety"
+  },
+  "name": {
+   "en": "Dining sets",
+   "cs": "Jídelní sety"
+  },
+  "order": 10
+ },
+ {
+  "id": "miscellaneous",
+  "parent": "various",
+  "slug": {
+   "en": "miscellaneous",
+   "cs": "ruzne"
+  },
+  "name": {
+   "en": "Miscellaneous",
+   "cs": "Různé"
+  },
+  "order": 11
+ }
+]

@@ -1,26 +1,55 @@
--- Draft of the Cloudflare D1 database. Not used yet: the site reads src/data and
+-- Draft of the Cloudflare D1 database. Not used yet: the site reads src/data/catalog/*.json and
 -- keeps visitor data in localStorage. Column names follow src/data/types.ts.
+-- Catalogue rows for these tables: npm run db:seed (writes cloudflare/seed.sql).
 PRAGMA foreign_keys = ON;
 
-CREATE TABLE designers (
-  id TEXT PRIMARY KEY, first TEXT NOT NULL, last TEXT NOT NULL,
-  born INTEGER, died INTEGER, country TEXT NOT NULL, bio_en TEXT, bio_cs TEXT
+/* Catalogue */
+
+CREATE TABLE countries (
+  id TEXT PRIMARY KEY, flag TEXT NOT NULL, -- file in /flags
+  slug_en TEXT NOT NULL UNIQUE, slug_cs TEXT NOT NULL UNIQUE, name_en TEXT NOT NULL, name_cs TEXT NOT NULL
 );
 
-CREATE TABLE manufacturers (
-  id TEXT PRIMARY KEY, name TEXT NOT NULL, city TEXT, country TEXT NOT NULL, bio_en TEXT, bio_cs TEXT
+-- Nested to any depth. parent_id NULL = top level.
+CREATE TABLE categories (
+  id TEXT PRIMARY KEY, parent_id TEXT REFERENCES categories(id) ON DELETE RESTRICT,
+  position INTEGER NOT NULL DEFAULT 0,
+  slug_en TEXT NOT NULL, slug_cs TEXT NOT NULL, name_en TEXT NOT NULL, name_cs TEXT NOT NULL, photo TEXT,
+  CHECK (parent_id IS NOT id)
 );
+CREATE UNIQUE INDEX categories_slug_en ON categories(ifnull(parent_id, ''), slug_en);
+CREATE UNIQUE INDEX categories_slug_cs ON categories(ifnull(parent_id, ''), slug_cs);
+
+CREATE TABLE designers (
+  id TEXT PRIMARY KEY, first TEXT NOT NULL DEFAULT '', last TEXT NOT NULL,
+  born INTEGER, died INTEGER, country_id TEXT NOT NULL REFERENCES countries(id),
+  bio_en TEXT, bio_cs TEXT, photo TEXT, verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0, 1)),
+  CHECK (died IS NULL OR born IS NULL OR died > born)
+);
+CREATE INDEX designers_country ON designers(country_id);
+CREATE INDEX designers_last ON designers(last);
+
+CREATE TABLE manufacturers (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, city TEXT, country_id TEXT NOT NULL REFERENCES countries(id),
+  bio_en TEXT, bio_cs TEXT, photo TEXT, verified INTEGER NOT NULL DEFAULT 0 CHECK (verified IN (0, 1))
+);
+CREATE INDEX manufacturers_country ON manufacturers(country_id);
+CREATE INDEX manufacturers_name ON manufacturers(name);
 
 CREATE TABLE products (
   id TEXT PRIMARY KEY,
   slug_en TEXT NOT NULL, slug_cs TEXT NOT NULL, name_en TEXT NOT NULL, name_cs TEXT NOT NULL,
   manufacturer_id TEXT NOT NULL REFERENCES manufacturers(id),
-  category TEXT NOT NULL, country TEXT NOT NULL,
-  year_from INTEGER NOT NULL CHECK (year_from BETWEEN 1920 AND 1989), year_to INTEGER,
+  category_id TEXT NOT NULL REFERENCES categories(id), country_id TEXT NOT NULL REFERENCES countries(id),
+  year_from INTEGER NOT NULL CHECK (year_from BETWEEN 1920 AND 1989), year_to INTEGER CHECK (year_to IS NULL OR year_to >= year_from),
+  year_label_en TEXT NOT NULL, year_label_cs TEXT NOT NULL,
   pattern TEXT, materials_en TEXT, materials_cs TEXT, text_en TEXT, text_cs TEXT,
-  width REAL, depth REAL, height REAL, diameter REAL
+  width REAL, depth REAL, height REAL NOT NULL CHECK (height > 0), diameter REAL,
+  featured INTEGER NOT NULL DEFAULT 0 CHECK (featured IN (0, 1))
 );
-CREATE INDEX products_category ON products(category);
+CREATE INDEX products_category ON products(category_id);
+CREATE INDEX products_manufacturer ON products(manufacturer_id);
+CREATE INDEX products_country ON products(country_id);
 
 CREATE TABLE product_designers (
   product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
@@ -28,18 +57,34 @@ CREATE TABLE product_designers (
   position INTEGER NOT NULL DEFAULT 0, -- 0 = the designer used in the URL
   PRIMARY KEY (product_id, designer_id)
 );
+CREATE INDEX product_designers_designer ON product_designers(designer_id);
 
 CREATE TABLE product_photos (
   product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
-  position INTEGER NOT NULL, cloudinary_id TEXT NOT NULL,
+  position INTEGER NOT NULL, path TEXT NOT NULL, -- Cloudinary public ID or a path in src/assets
   PRIMARY KEY (product_id, position)
 );
+
+-- Only makers with a piece are shown on the site.
+CREATE VIEW active_designers AS
+  SELECT d.*, count(*) AS pieces FROM designers d JOIN product_designers pd ON pd.designer_id = d.id GROUP BY d.id;
+CREATE VIEW active_manufacturers AS
+  SELECT m.*, count(*) AS pieces FROM manufacturers m JOIN products p ON p.manufacturer_id = m.id GROUP BY m.id;
+-- Every category with all its ancestors, itself included.
+CREATE VIEW category_ancestors AS
+  WITH RECURSIVE up(category_id, ancestor_id, depth) AS (
+    SELECT id, id, 0 FROM categories
+    UNION ALL SELECT up.category_id, c.parent_id, up.depth + 1 FROM up JOIN categories c ON c.id = up.ancestor_id WHERE c.parent_id IS NOT NULL
+  ) SELECT * FROM up;
+
+/* Members and trade */
 
 -- One account can sell, buy and collect.
 CREATE TABLE users (
   id TEXT PRIMARY KEY, slug TEXT UNIQUE, email TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
   type TEXT NOT NULL DEFAULT 'private' CHECK (type IN ('private', 'company')),
-  country TEXT NOT NULL, city TEXT, about TEXT,
+  country TEXT NOT NULL, city TEXT, about TEXT, -- ISO code
+  role TEXT NOT NULL DEFAULT 'member' CHECK (role IN ('member', 'admin')),
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -80,8 +125,24 @@ CREATE TABLE reviews (
   UNIQUE (offer_id, author_id)
 );
 
--- The whole collection is one JSON document, same shape as in src/scripts/store.ts.
+/* Collections */
+
 CREATE TABLE collections (
-  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, data TEXT NOT NULL,
+  id TEXT PRIMARY KEY, user_id TEXT NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE, slug TEXT UNIQUE,
+  title TEXT, about TEXT,
+  visibility TEXT NOT NULL DEFAULT 'private' CHECK (visibility IN ('private', 'public')),
+  style TEXT NOT NULL DEFAULT 'white' CHECK (style IN ('white', 'black', 'line')), true_scale INTEGER NOT NULL DEFAULT 0,
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE INDEX collections_public ON collections(visibility, updated_at);
+CREATE TABLE collection_sections (
+  id TEXT PRIMARY KEY, collection_id TEXT NOT NULL REFERENCES collections(id) ON DELETE CASCADE,
+  name TEXT, position INTEGER NOT NULL
+);
+-- Either a catalogue piece, or the owner's own piece with its own details.
+CREATE TABLE collection_pieces (
+  id TEXT PRIMARY KEY, section_id TEXT NOT NULL REFERENCES collection_sections(id) ON DELETE CASCADE, position INTEGER NOT NULL,
+  product_id TEXT REFERENCES products(id) ON DELETE SET NULL,
+  title TEXT, designer TEXT, manufacturer TEXT, year INTEGER, pattern TEXT, height REAL, note TEXT, photo TEXT
+);
+CREATE INDEX collection_pieces_section ON collection_pieces(section_id, position);

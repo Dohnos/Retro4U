@@ -1,0 +1,686 @@
+[
+ {
+  "id": "czechoslovakia",
+  "flag": "cz",
+  "slug": {
+   "en": "czechoslovakia",
+   "cs": "ceskoslovensko"
+  },
+  "name": {
+   "en": "Czechoslovakia",
+   "cs": "Československo"
+  }
+ },
+ {
+  "id": "czechia",
+  "flag": "cz",
+  "slug": {
+   "en": "czechia",
+   "cs": "cesko"
+  },
+  "name": {
+   "en": "Czechia",
+   "cs": "Česko"
+  }
+ },
+ {
+  "id": "slovakia",
+  "flag": "sk",
+  "slug": {
+   "en": "slovakia",
+   "cs": "slovensko"
+  },
+  "name": {
+   "en": "Slovakia",
+   "cs": "Slovensko"
+  }
+ },
+ {
+  "id": "austria",
+  "flag": "at",
+  "slug": {
+   "en": "austria",
+   "cs": "rakousko"
+  },
+  "name": {
+   "en": "Austria",
+   "cs": "Rakousko"
+  }
+ },
+ {
+  "id": "belgium",
+  "flag": "be",
+  "slug": {
+   "en": "belgium",
+   "cs": "belgie"
+  },
+  "name": {
+   "en": "Belgium",
+   "cs": "Belgie"
+  }
+ },
+ {
+  "id": "bulgaria",
+  "flag": "bg",
+  "slug": {
+   "en": "bulgaria",
+   "cs": "bulharsko"
+  },
+  "name": {
+   "en": "Bulgaria",
+   "cs": "Bulharsko"
+  }
+ },
+ {
+  "id": "croatia",
+  "flag": "hr",
+  "slug": {
+   "en": "croatia",
+   "cs": "chorvatsko"
+  },
+  "name": {
+   "en": "Croatia",
+   "cs": "Chorvatsko"
+  }
+ },
+ {
+  "id": "cyprus",
+  "flag": "cy",
+  "slug": {
+   "en": "cyprus",
+   "cs": "kypr"
+  },
+  "name": {
+   "en": "Cyprus",
+   "cs": "Kypr"
+  }
+ },
+ {
+  "id": "denmark",
+  "flag": "dk",
+  "slug": {
+   "en": "denmark",
+   "cs": "dansko"
+  },
+  "name": {
+   "en": "Denmark",
+   "cs": "Dánsko"
+  }
+ },
+ {
+  "id": "estonia",
+  "flag": "ee",
+  "slug": {
+   "en": "estonia",
+   "cs": "estonsko"
+  },
+  "name": {
+   "en": "Estonia",
+   "cs": "Estonsko"
+  }
+ },
+ {
+  "id": "finland",
+  "flag": "fi",
+  "slug": {
+   "en": "finland",
+   "cs": "finsko"
+  },
+  "name": {
+   "en": "Finland",
+   "cs": "Finsko"
+  }
+ },
+ {
+  "id": "france",
+  "flag": "fr",
+  "slug": {
+   "en": "france",
+   "cs": "francie"
+  },
+  "name": {
+   "en": "France",
+   "cs": "Francie"
+  }
+ },
+ {
+  "id": "germany",
+  "flag": "de",
+  "slug": {
+   "en": "germany",
+   "cs": "nemecko"
+  },
+  "name": {
+   "en": "Germany",
+   "cs": "Německo"
+  }
+ },
+ {
+  "id": "greece",
+  "flag": "gr",
+  "slug": {
+   "en": "greece",
+   "cs": "recko"
+  },
+  "name": {
+   "en": "Greece",
+   "cs": "Řecko"
+  }
+ },
+ {
+  "id": "hungary",
+  "flag": "hu",
+  "slug": {
+   "en": "hungary",
+   "cs": "madarsko"
+  },
+  "name": {
+   "en": "Hungary",
+   "cs": "Maďarsko"
+  }
+ },
+ {
+  "id": "ireland",
+  "flag": "ie",
+  "slug": {
+   "en": "ireland",
+   "cs": "irsko"
+  },
+  "name": {
+   "en": "Ireland",
+   "cs": "Irsko"
+  }
+ },
+ {
+  "id": "italy",
+  "flag": "it",
+  "slug": {
+   "en": "italy",
+   "cs": "italie"
+  },
+  "name": {
+   "en": "Italy",
+   "cs": "Itálie"
+  }
+ },
+ {
+  "id": "latvia",
+  "flag": "lv",
+  "slug": {
+   "en": "latvia",
+   "cs": "lotyssko"
+  },
+  "name": {
+   "en": "Latvia",
+   "cs": "Lotyšsko"
+  }
+ },
+ {
+  "id": "lithuania",
+  "flag": "lt",
+  "slug": {
+   "en": "lithuania",
+   "cs": "litva"
+  },
+  "name": {
+   "en": "Lithuania",
+   "cs": "Litva"
+  }
+ },
+ {
+  "id": "luxembourg",
+  "flag": "lu",
+  "slug": {
+   "en": "luxembourg",
+   "cs": "lucembursko"
+  },
+  "name": {
+   "en": "Luxembourg",
+   "cs": "Lucembursko"
+  }
+ },
+ {
+  "id": "malta",
+  "flag": "mt",
+  "slug": {
+   "en": "malta",
+   "cs": "malta"
+  },
+  "name": {
+   "en": "Malta",
+   "cs": "Malta"
+  }
+ },
+ {
+  "id": "netherlands",
+  "flag": "nl",
+  "slug": {
+   "en": "netherlands",
+   "cs": "nizozemsko"
+  },
+  "name": {
+   "en": "Netherlands",
+   "cs": "Nizozemsko"
+  }
+ },
+ {
+  "id": "poland",
+  "flag": "pl",
+  "slug": {
+   "en": "poland",
+   "cs": "polsko"
+  },
+  "name": {
+   "en": "Poland",
+   "cs": "Polsko"
+  }
+ },
+ {
+  "id": "portugal",
+  "flag": "pt",
+  "slug": {
+   "en": "portugal",
+   "cs": "portugalsko"
+  },
+  "name": {
+   "en": "Portugal",
+   "cs": "Portugalsko"
+  }
+ },
+ {
+  "id": "romania",
+  "flag": "ro",
+  "slug": {
+   "en": "romania",
+   "cs": "rumunsko"
+  },
+  "name": {
+   "en": "Romania",
+   "cs": "Rumunsko"
+  }
+ },
+ {
+  "id": "slovenia",
+  "flag": "si",
+  "slug": {
+   "en": "slovenia",
+   "cs": "slovinsko"
+  },
+  "name": {
+   "en": "Slovenia",
+   "cs": "Slovinsko"
+  }
+ },
+ {
+  "id": "spain",
+  "flag": "es",
+  "slug": {
+   "en": "spain",
+   "cs": "spanelsko"
+  },
+  "name": {
+   "en": "Spain",
+   "cs": "Španělsko"
+  }
+ },
+ {
+  "id": "sweden",
+  "flag": "se",
+  "slug": {
+   "en": "sweden",
+   "cs": "svedsko"
+  },
+  "name": {
+   "en": "Sweden",
+   "cs": "Švédsko"
+  }
+ },
+ {
+  "id": "united-kingdom",
+  "flag": "gb",
+  "slug": {
+   "en": "united-kingdom",
+   "cs": "velka-britanie"
+  },
+  "name": {
+   "en": "United Kingdom",
+   "cs": "Velká Británie"
+  }
+ },
+ {
+  "id": "switzerland",
+  "flag": "ch",
+  "slug": {
+   "en": "switzerland",
+   "cs": "svycarsko"
+  },
+  "name": {
+   "en": "Switzerland",
+   "cs": "Švýcarsko"
+  }
+ },
+ {
+  "id": "norway",
+  "flag": "no",
+  "slug": {
+   "en": "norway",
+   "cs": "norsko"
+  },
+  "name": {
+   "en": "Norway",
+   "cs": "Norsko"
+  }
+ },
+ {
+  "id": "iceland",
+  "flag": "is",
+  "slug": {
+   "en": "iceland",
+   "cs": "island"
+  },
+  "name": {
+   "en": "Iceland",
+   "cs": "Island"
+  }
+ },
+ {
+  "id": "ukraine",
+  "flag": "ua",
+  "slug": {
+   "en": "ukraine",
+   "cs": "ukrajina"
+  },
+  "name": {
+   "en": "Ukraine",
+   "cs": "Ukrajina"
+  }
+ },
+ {
+  "id": "belarus",
+  "flag": "by",
+  "slug": {
+   "en": "belarus",
+   "cs": "belorusko"
+  },
+  "name": {
+   "en": "Belarus",
+   "cs": "Bělorusko"
+  }
+ },
+ {
+  "id": "moldova",
+  "flag": "md",
+  "slug": {
+   "en": "moldova",
+   "cs": "moldavsko"
+  },
+  "name": {
+   "en": "Moldova",
+   "cs": "Moldavsko"
+  }
+ },
+ {
+  "id": "serbia",
+  "flag": "rs",
+  "slug": {
+   "en": "serbia",
+   "cs": "srbsko"
+  },
+  "name": {
+   "en": "Serbia",
+   "cs": "Srbsko"
+  }
+ },
+ {
+  "id": "bosnia-and-herzegovina",
+  "flag": "ba",
+  "slug": {
+   "en": "bosnia-and-herzegovina",
+   "cs": "bosna-a-hercegovina"
+  },
+  "name": {
+   "en": "Bosnia & Herzegovina",
+   "cs": "Bosna a Hercegovina"
+  }
+ },
+ {
+  "id": "montenegro",
+  "flag": "me",
+  "slug": {
+   "en": "montenegro",
+   "cs": "cerna-hora"
+  },
+  "name": {
+   "en": "Montenegro",
+   "cs": "Černá Hora"
+  }
+ },
+ {
+  "id": "north-macedonia",
+  "flag": "mk",
+  "slug": {
+   "en": "north-macedonia",
+   "cs": "severni-makedonie"
+  },
+  "name": {
+   "en": "North Macedonia",
+   "cs": "Severní Makedonie"
+  }
+ },
+ {
+  "id": "albania",
+  "flag": "al",
+  "slug": {
+   "en": "albania",
+   "cs": "albanie"
+  },
+  "name": {
+   "en": "Albania",
+   "cs": "Albánie"
+  }
+ },
+ {
+  "id": "kosovo",
+  "flag": "xk",
+  "slug": {
+   "en": "kosovo",
+   "cs": "kosovo"
+  },
+  "name": {
+   "en": "Kosovo",
+   "cs": "Kosovo"
+  }
+ },
+ {
+  "id": "andorra",
+  "flag": "ad",
+  "slug": {
+   "en": "andorra",
+   "cs": "andorra"
+  },
+  "name": {
+   "en": "Andorra",
+   "cs": "Andorra"
+  }
+ },
+ {
+  "id": "monaco",
+  "flag": "mc",
+  "slug": {
+   "en": "monaco",
+   "cs": "monako"
+  },
+  "name": {
+   "en": "Monaco",
+   "cs": "Monako"
+  }
+ },
+ {
+  "id": "san-marino",
+  "flag": "sm",
+  "slug": {
+   "en": "san-marino",
+   "cs": "san-marino"
+  },
+  "name": {
+   "en": "San Marino",
+   "cs": "San Marino"
+  }
+ },
+ {
+  "id": "vatican-city",
+  "flag": "va",
+  "slug": {
+   "en": "vatican-city",
+   "cs": "vatikan"
+  },
+  "name": {
+   "en": "Vatican City",
+   "cs": "Vatikán"
+  }
+ },
+ {
+  "id": "liechtenstein",
+  "flag": "li",
+  "slug": {
+   "en": "liechtenstein",
+   "cs": "lichtenstejnsko"
+  },
+  "name": {
+   "en": "Liechtenstein",
+   "cs": "Lichtenštejnsko"
+  }
+ },
+ {
+  "id": "russia",
+  "flag": "ru",
+  "slug": {
+   "en": "russia",
+   "cs": "rusko"
+  },
+  "name": {
+   "en": "Russia",
+   "cs": "Rusko"
+  }
+ },
+ {
+  "id": "turkiye",
+  "flag": "tr",
+  "slug": {
+   "en": "turkiye",
+   "cs": "turecko"
+  },
+  "name": {
+   "en": "Türkiye",
+   "cs": "Turecko"
+  }
+ },
+ {
+  "id": "usa",
+  "flag": "us",
+  "slug": {
+   "en": "usa",
+   "cs": "usa"
+  },
+  "name": {
+   "en": "USA",
+   "cs": "USA"
+  }
+ },
+ {
+  "id": "japan",
+  "flag": "jp",
+  "slug": {
+   "en": "japan",
+   "cs": "japonsko"
+  },
+  "name": {
+   "en": "Japan",
+   "cs": "Japonsko"
+  }
+ },
+ {
+  "id": "brazil",
+  "flag": "br",
+  "slug": {
+   "en": "brazil",
+   "cs": "brazilie"
+  },
+  "name": {
+   "en": "Brazil",
+   "cs": "Brazílie"
+  }
+ },
+ {
+  "id": "israel",
+  "flag": "il",
+  "slug": {
+   "en": "israel",
+   "cs": "izrael"
+  },
+  "name": {
+   "en": "Israel",
+   "cs": "Izrael"
+  }
+ },
+ {
+  "id": "argentina",
+  "flag": "ar",
+  "slug": {
+   "en": "argentina",
+   "cs": "argentina"
+  },
+  "name": {
+   "en": "Argentina",
+   "cs": "Argentina"
+  }
+ },
+ {
+  "id": "canada",
+  "flag": "ca",
+  "slug": {
+   "en": "canada",
+   "cs": "kanada"
+  },
+  "name": {
+   "en": "Canada",
+   "cs": "Kanada"
+  }
+ },
+ {
+  "id": "yugoslavia",
+  "flag": "yugoslavia",
+  "slug": {
+   "en": "yugoslavia",
+   "cs": "jugoslavie"
+  },
+  "name": {
+   "en": "Yugoslavia",
+   "cs": "Jugoslávie"
+  }
+ },
+ {
+  "id": "china",
+  "flag": "cn",
+  "slug": {
+   "en": "china",
+   "cs": "cina"
+  },
+  "name": {
+   "en": "China",
+   "cs": "Čína"
+  }
+ },
+ {
+  "id": "indonesia",
+  "flag": "id",
+  "slug": {
+   "en": "indonesia",
+   "cs": "indonesie"
+  },
+  "name": {
+   "en": "Indonesia",
+   "cs": "Indonésie"
+  }
+ }
+]

@@ -4,7 +4,7 @@ import type { Condition, Demand } from '../data/types';
  * Data the visitor creates. Pages only use the DataStore interface, so moving to
  * Cloudflare means writing one ApiStore (fetch → Worker → D1) and swapping the export.
  */
-export interface Profile { name: string; type: 'company' | 'private'; country: string; city: string }
+export interface Profile { name: string; email: string; type: 'company' | 'private'; country: string; city: string; about?: string; since?: string }
 export interface MyOffer { id: string; productId: string; price: number; condition: Condition; note: string; createdAt: string }
 export type MyDemand = Demand;
 export interface Thread {
@@ -27,11 +27,22 @@ export interface Collection {
   scale: boolean;
   sections: { id: string; name?: string }[];
   pieces: Piece[];
+  /** Private unless the owner decides otherwise. */
+  visibility?: 'private' | 'public';
+  title?: string;
+  about?: string;
 }
 
 export interface DataStore {
+  /** The signed-in member. */
   profile(): Promise<Profile | undefined>;
+  /** Last details entered on this device, to prefill the forms. */
+  lastProfile(): Promise<Partial<Profile>>;
+  register(p: Profile): Promise<void>;
+  signIn(email: string): Promise<boolean>;
+  signOut(): Promise<void>;
   saveProfile(p: Profile): Promise<void>;
+  deleteAccount(): Promise<void>;
   offers(productId?: string): Promise<MyOffer[]>;
   addOffer(o: Omit<MyOffer, 'id' | 'createdAt'>): Promise<void>;
   removeOffer(id: string): Promise<void>;
@@ -61,8 +72,21 @@ class LocalStore implements DataStore {
     localStorage.setItem(`retro4u:v1:${key}`, JSON.stringify(value));
   }
 
-  async profile() { return this.get<Profile | undefined>('profile', undefined); }
+  /* No password here: anything typed into a demo without a server would only be stored in plain text. */
+  async profile() {
+    const p = this.get<Profile | undefined>('profile', undefined);
+    return p?.email && !this.get('signedOut', false) ? p : undefined;
+  }
+  async lastProfile() { return this.get<Partial<Profile>>('profile', {}); }
   async saveProfile(p: Profile) { this.set('profile', p); }
+  async register(p: Profile) { this.set('profile', { ...p, since: now() }); this.set('signedOut', false); }
+  async signIn(email: string) {
+    if (this.get<Partial<Profile>>('profile', {}).email?.toLowerCase() !== email.trim().toLowerCase()) return false;
+    this.set('signedOut', false);
+    return true;
+  }
+  async signOut() { this.set('signedOut', true); }
+  async deleteAccount() { ['profile', 'signedOut', 'offers', 'demands', 'threads', 'collection'].forEach((k) => localStorage.removeItem(`retro4u:v1:${k}`)); }
 
   async offers(productId?: string) { return this.get<MyOffer[]>('offers', []).filter((o) => !productId || o.productId === productId); }
   async addOffer(o: Omit<MyOffer, 'id' | 'createdAt'>) { this.set('offers', [...(await this.offers()), { ...o, id: uid(), createdAt: now() }]); }

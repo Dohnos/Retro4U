@@ -1,19 +1,10 @@
 import type { APIRoute } from 'astro';
 import type { CatalogItem, Lang } from '../../data/types';
-import { products } from '../../data/products';
-import { categoryPath, designerById, designerNames, manufacturerById, offersFor } from '../../lib/catalog';
+import { products } from '../../data/catalog';
+import { designerById, designerNames, manufacturerById, offersFor, originById, shelfSection } from '../../lib/catalog';
 import { langs, ui } from '../../lib/i18n';
 import { pictures } from '../../lib/images';
 import { href } from '../../lib/routes';
-
-
-const section = (category: string) => {
-  const { group, leaf } = categoryPath(category);
-  if (leaf.id === 'vases') return 'glass';
-  if (leaf.id === 'ceramics') return 'ceramics';
-  if (group.id === 'seating' || group.id === 'lighting') return group.id;
-  return group.id === 'various' ? 'other' : 'storage';
-};
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
 
@@ -28,7 +19,7 @@ export const GET: APIRoute = async ({ params }) => {
         designerSort: p.designers.length ? designerById(p.designers[0]).last : 'zzz',
         manufacturer: manufacturerById(p.manufacturer).name,
         year: p.yearFrom, yearLabel: p.yearLabel[lang], pattern: p.pattern, height: p.size.h,
-        src: pic.src, photo: pic.flat, section: section(p.category), offers: offersFor(p.id).length,
+        src: pic.src, photo: pic.flat, section: shelfSection(p.category), offers: offersFor(p.id).length, flag: originById(p.country).flag,
       };
     }),
   );

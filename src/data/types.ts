@@ -1,15 +1,23 @@
 export type Lang = 'en' | 'cs';
 export type L10n = Record<Lang, string>;
 
+/* The five catalogue tables. One JSON file each in src/data/catalog, one D1 table each later. */
 export interface Category {
   id: string;
+  /** Null for a top-level category. Categories nest to any depth. */
+  parent: string | null;
+  /** Position among siblings. */
+  order: number;
   slug: L10n;
   name: L10n;
-  children?: Category[];
+  photo?: string;
 }
 
+/** Country of origin, historical states included. */
 export interface Country {
   id: string;
+  /** File name in public/flags. */
+  flag: string;
   slug: L10n;
   name: L10n;
 }
@@ -21,7 +29,10 @@ export interface Designer {
   born?: number;
   died?: number;
   country: string;
-  bio: L10n;
+  bio?: L10n;
+  photo?: string;
+  /** False until the owner has checked the facts. */
+  verified?: boolean;
 }
 
 export interface Manufacturer {
@@ -29,7 +40,9 @@ export interface Manufacturer {
   name: string;
   city?: string;
   country: string;
-  bio: L10n;
+  bio?: L10n;
+  photo?: string;
+  verified?: boolean;
 }
 
 export interface Product {
@@ -39,7 +52,6 @@ export interface Product {
   /** First designer is the one used in the URL. Empty = unknown designer. */
   designers: string[];
   manufacturer: string;
-  /** Leaf category id. */
   category: string;
   /** Country of origin, as it was called when the piece was made. */
   country: string;
@@ -51,9 +63,20 @@ export interface Product {
   /** Centimetres. */
   size: { w?: number; d?: number; h: number; diameter?: number };
   text: L10n;
-  /** Cloudinary public IDs. Used when PUBLIC_CLOUDINARY_CLOUD is set. */
-  cloudinary?: string[];
+  /** Paths inside src/assets, or "cloudinary:<public id>". The first one is the main photo. */
+  photos: string[];
+  /** Shown on the shelf at the top of the home page. */
+  featured?: boolean;
 }
+
+export interface CatalogData {
+  products: Product[];
+  categories: Category[];
+  designers: Designer[];
+  manufacturers: Manufacturer[];
+  countries: Country[];
+}
+export type Table = keyof CatalogData;
 
 export type Condition = 'excellent' | 'very-good' | 'good' | 'restore';
 
@@ -99,5 +122,16 @@ export interface Demand {
 /** Catalogue summary for the browser scripts. Becomes GET /api/products later. */
 export interface CatalogItem {
   id: string; url: string; name: string; designer: string; designerSort: string; manufacturer: string;
-  year: number; yearLabel: string; pattern?: string; height: number; src: string; photo: boolean; section: string; offers: number;
+  year: number; yearLabel: string; pattern?: string; height: number; src: string; photo: boolean; section: string; offers: number; flag: string;
+}
+
+/** A collection its owner made public. */
+export interface PublicCollection {
+  id: string;
+  title: L10n;
+  about: L10n;
+  owner: string;
+  country: string; // ISO code
+  style: 'white' | 'black' | 'line';
+  products: string[];
 }

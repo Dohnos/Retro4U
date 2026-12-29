@@ -1,8 +1,6 @@
 import type { Lang, Product } from '../data/types';
-import { designers, manufacturers } from '../data/makers';
-import { products } from '../data/products';
-import { categories } from '../data/taxonomy';
-import { categoryPath, decadeLabel, designerById, designerName, designerNames, inCategory, manufacturerById, originById, productById, productsInDecade, sellerById } from './catalog';
+import { products } from '../data/catalog';
+import { categoryTrail, collections, decadeLabel, designerById, designerName, designerNames, inCategory, manufacturerById, originById, productById, productsInDecade, sellerById, usedDesigners, usedManufacturers } from './catalog';
 import { ui } from './i18n';
 import { absolute, asset, href, type RouteKey } from './routes';
 import { breadcrumbLd, homeLd, listLd, place, productLd, type Crumb } from './seo';
@@ -11,10 +9,7 @@ export interface Meta { title: string; description: string; heading: string; cru
 
 /** Pieces shown on a listing page. */
 export function listingProducts(view: string, id?: string): Product[] {
-  if (view === 'category') {
-    const cat = categories.find((g) => g.id === id) ?? categoryPath(id!).leaf;
-    return inCategory(cat);
-  }
+  if (view === 'category') return inCategory(id!);
   if (view === 'period') return productsInDecade(Number(id));
   if (view === 'country') return products.filter((p) => p.country === id);
   if (view === 'designer') return products.filter((p) => p.designers.includes(id!));
@@ -42,7 +37,6 @@ export async function pageMeta(lang: Lang, key: RouteKey): Promise<Meta> {
       const p = productById(key.id);
       const maker = manufacturerById(p.manufacturer).name;
       const who = designerNames(p, '');
-      const { group, leaf } = categoryPath(p.category);
       const image = asset(`og/${p.id}.png`);
       const title = [`${p.name[lang]}`, who, `${maker}, ${p.yearLabel[lang]}`].filter(Boolean).join(' | ');
       const description = cs
@@ -50,17 +44,15 @@ export async function pageMeta(lang: Lang, key: RouteKey): Promise<Meta> {
         : `${p.name.en}${who ? ` by ${who}` : ''} for ${maker}, ${p.yearLabel.en}. Dimensions, materials, current offers and requests.`;
       return make(p.name[lang], title, description, [
         catalog,
-        { name: group.name[lang], url: href(lang, 'category', group.id) },
-        { name: leaf.name[lang], url: href(lang, 'category', leaf.id) },
+        ...categoryTrail(p.category).map((c) => ({ name: c.name[lang], url: href(lang, 'category', c.id) })),
       ], [productLd(p, lang, absolute(image), maker)], image);
     }
     case 'category': {
-      const top = categories.find((g) => g.id === key.id);
-      const { group, leaf } = top ? { group: top, leaf: top } : categoryPath(key.id);
-      const name = leaf.name[lang];
+      const trail = categoryTrail(key.id);
+      const name = trail.at(-1)!.name[lang];
       return make(name, cs ? `${name}: retro a vintage design` : `Vintage ${name.toLowerCase()} from Europe`,
         cs ? `${name} z let 1920–1989 od evropských designérů a výrobců. Rozměry, roky, nabídky prodejců a poptávky sběratelů.` : `${name} from 1920 to 1989 by European designers and makers. Dimensions, years, seller offers and collector requests.`,
-        top ? [catalog] : [catalog, { name: group.name[lang], url: href(lang, 'category', group.id) }], [list(name)]);
+        [catalog, ...trail.slice(0, -1).map((c) => ({ name: c.name[lang], url: href(lang, 'category', c.id) }))], [list(name)]);
     }
     case 'period': {
       const name = decadeLabel(Number(key.id), lang);
@@ -74,15 +66,17 @@ export async function pageMeta(lang: Lang, key: RouteKey): Promise<Meta> {
     case 'designer': {
       const d = designerById(key.id);
       const name = designerName(d.id);
-      return make(name, cs ? `${name}: retro nábytek a design` : `${name}: vintage pieces and designs`, d.bio[lang], [{ name: t.designers, url: href(lang, 'designers') }], [
-        { '@context': 'https://schema.org', '@type': 'Person', name, givenName: d.first, familyName: d.last, birthDate: d.born && String(d.born), deathDate: d.died && String(d.died), description: d.bio[lang], url: absolute(href(lang, 'designer', d.id)) },
+      const about = d.bio?.[lang] || (cs ? `${name}, ${originById(d.country).name.cs}. Předměty v katalogu Retro4U.` : `${name}, ${originById(d.country).name.en}. Pieces in the Retro4U catalogue.`);
+      return make(name, cs ? `${name}: retro nábytek a design` : `${name}: vintage pieces and designs`, about, [{ name: t.designers, url: href(lang, 'designers') }], [
+        { '@context': 'https://schema.org', '@type': 'Person', name, givenName: d.first, familyName: d.last, birthDate: d.born && String(d.born), deathDate: d.died && String(d.died), description: about, url: absolute(href(lang, 'designer', d.id)) },
         list(name),
       ]);
     }
     case 'manufacturer': {
       const m = manufacturerById(key.id);
-      return make(m.name, cs ? `${m.name}: retro výrobky a modely` : `${m.name}: vintage models and pieces`, m.bio[lang], [{ name: t.manufacturers, url: href(lang, 'manufacturers') }], [
-        { '@context': 'https://schema.org', '@type': 'Organization', name: m.name, description: m.bio[lang], url: absolute(href(lang, 'manufacturer', m.id)) },
+      const about = m.bio?.[lang] || (cs ? `${m.name}, ${originById(m.country).name.cs}. Předměty v katalogu Retro4U.` : `${m.name}, ${originById(m.country).name.en}. Pieces in the Retro4U catalogue.`);
+      return make(m.name, cs ? `${m.name}: retro výrobky a modely` : `${m.name}: vintage models and pieces`, about, [{ name: t.manufacturers, url: href(lang, 'manufacturers') }], [
+        { '@context': 'https://schema.org', '@type': 'Organization', name: m.name, description: about, url: absolute(href(lang, 'manufacturer', m.id)) },
         list(m.name),
       ]);
     }
@@ -93,13 +87,23 @@ export async function pageMeta(lang: Lang, key: RouteKey): Promise<Meta> {
     case 'catalog':
       return make(t.catalog, cs ? 'Katalog retro designu 1920–1989' : 'Catalogue of European retro design 1920–1989', t.heroText, [], [list(t.catalog)]);
     case 'designers':
-      return make(t.designers, cs ? 'Designéři 20. století' : '20th-century European designers', `${t.designersText} ${designers.slice(0, 5).map((d) => `${d.first} ${d.last}`).join(', ')}.`, []);
+      return make(t.designers, cs ? 'Designéři 20. století' : '20th-century European designers', `${t.designersText} ${usedDesigners.slice(0, 5).map((d) => designerName(d.id)).join(', ')}.`, []);
     case 'manufacturers':
-      return make(t.manufacturers, cs ? 'Výrobci retro nábytku, skla a svítidel' : 'Makers of vintage furniture, glass and lighting', `${t.manufacturersText} ${manufacturers.slice(0, 6).map((m) => m.name).join(', ')}.`, []);
+      return make(t.manufacturers, cs ? 'Výrobci retro nábytku, skla a svítidel' : 'Makers of vintage furniture, glass and lighting', `${t.manufacturersText} ${usedManufacturers.slice(0, 6).map((m) => m.name).join(', ')}.`, []);
     case 'sellers':
       return make(t.sellers, cs ? 'Prodejci retro předmětů z EU' : 'Vintage design sellers in the EU', t.sellersText, []);
     case 'wanted':
       return make(t.wanted, cs ? 'Poptávky po retro předmětech' : 'Wanted vintage design', t.wantedText, []);
+    case 'collections':
+      return make(t.collections, cs ? 'Sbírky retro designu' : 'Collections of vintage design', t.collectionsText, []);
+    case 'collector': {
+      const c = collections.find((x) => x.id === key.id)!;
+      return make(c.title[lang], `${c.title[lang]}, ${c.owner}`, c.about[lang], [{ name: t.collections, url: href(lang, 'collections') }], [listLd(c.title[lang], c.products.map(productById), lang)]);
+    }
+    case 'shared':
+      return make(t.shared, t.shared, t.sharedText, [{ name: t.collections, url: href(lang, 'collections') }]);
+    case 'admin':
+      return make(t.admin, t.admin, t.admin, []);
     case 'collection':
       return make(t.collection, cs ? 'Virtuální police pro vaši sbírku' : 'Virtual shelves for your collection', t.collectionText, []);
     case 'account':

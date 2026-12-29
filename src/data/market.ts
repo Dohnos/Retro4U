@@ -1,4 +1,4 @@
-import type { Demand, Offer, Seller } from './types';
+import type { Demand, Offer, PublicCollection, Seller } from './types';
 
 /** Fictional demo data. Remove before launch. */
 export const sellers: Seller[] = [
@@ -53,4 +53,25 @@ export const demands: Demand[] = [
   { id: 'd4', productId: 'braun-sk4', name: 'Jonas', country: 'DE', maxPrice: 900, note: 'Working, with the original lid.', createdAt: '2026-12-16' },
   { id: 'd5', productId: 'braun-sk4', name: 'Ilse', country: 'BE', note: '', createdAt: '2026-12-03' },
   { id: 'd6', productId: 'navratil-vertex', name: 'Tomáš', country: 'SK', maxPrice: 200, note: 'Looking for a pair.', createdAt: '2026-12-09' },
+];
+
+export const collections: PublicCollection[] = [
+  {
+    id: 'pressed-glass', owner: 'Petr (demo)', country: 'CZ', style: 'white',
+    title: { en: 'Pressed glass from Bohemia', cs: 'Lisované sklo z Čech' },
+    about: { en: 'Started with one vase from a flea market, now it needs its own wall.', cs: 'Začalo to jednou vázou z blešáku, dnes už potřebuje vlastní stěnu.' },
+    products: ['jurnikl-692', 'vizner-13139', 'jezek-elka'],
+  },
+  {
+    id: 'reading-corner', owner: 'Sofie (demo)', country: 'DK', style: 'black',
+    title: { en: 'My reading corner', cs: 'Můj čtecí kout' },
+    about: { en: 'Two chairs, one lamp and something to listen to.', cs: 'Dvě sezení, jedna lampa a něco k poslechu.' },
+    products: ['halabala-h269', 'hurka-1621', 'jacobsen-3107', 'braun-sk4'],
+  },
+  {
+    id: 'colour-fifties', owner: 'Luca (demo)', country: 'IT', style: 'line',
+    title: { en: 'Colour after the war', cs: 'Barvy po válce' },
+    about: { en: 'Pieces that made grey flats brighter.', cs: 'Kousky, které rozsvítily šedé byty.' },
+    products: ['jiroutek-u452', 'bianconi-fazzoletto', 'navratil-vertex', 'hurka-1621'],
+  },
 ];

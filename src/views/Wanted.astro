@@ -1,7 +1,8 @@
 ---
 import type { Lang } from '../data/types';
 import Crumbs from '../components/Crumbs.astro';
-import { products } from '../data/products';
+import Avatar from '../components/Avatar.astro';
+import { products } from '../data/catalog';
 import { demandsFor, designerNames, offersFor } from '../lib/catalog';
 import { countryName, money, ui } from '../lib/i18n';
 import { pictures } from '../lib/images';
@@ -22,9 +23,9 @@ const rows = (await Promise.all(products.filter((p) => !offersFor(p.id).length).
           <div><h2 style="font-size:1.1rem"><a href={href(lang, 'product', p.id)}>{p.name[lang]}</a></h2><p class="mute">{designerNames(p, t.unknownDesigner)}, {p.yearLabel[lang]}</p></div>
           <span class="big" data-count aria-label={t.demandCount}>{demands.length}</span>
         </div>
-        <ul class="rows">
+        <ul class="rows faces-rows">
           {demands.map((x) => (
-            <li><div><h3>{x.name}, {countryName(x.country, lang)}</h3><p>{x.maxPrice && `${t.upTo} ${money(x.maxPrice, lang)}. `}<span lang="en">{x.note}</span></p></div>
+            <li><Avatar name={x.name} flag={x.country} size={44} /><div><h3>{x.name}, {countryName(x.country, lang)}</h3><p>{x.maxPrice && `${t.upTo} ${money(x.maxPrice, lang)}. `}<span lang="en">{x.note}</span></p></div>
             <button class="btn small ghost" type="button" data-contact={x.id} data-kind="buyer" data-name={x.name} data-country={x.country} data-product={p.id}>{t.contactBuyer}</button></li>
           ))}
         </ul>

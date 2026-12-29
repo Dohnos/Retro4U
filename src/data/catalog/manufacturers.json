@@ -1,0 +1,3289 @@
+[
+ {
+  "id": "up-zavody",
+  "name": "UP Závody",
+  "city": "Brno",
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "Furniture maker from Brno and a pioneer of affordable modern interiors.",
+   "cs": "Brněnský výrobce nábytku a průkopník dostupného moderního bydlení."
+  },
+  "verified": true
+ },
+ {
+  "id": "interier-praha",
+  "name": "Interiér Praha",
+  "city": "Praha",
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "State company that produced the U series of cabinets and sideboards.",
+   "cs": "Národní podnik, který vyráběl skříňky a komody řady U."
+  },
+  "verified": true
+ },
+ {
+  "id": "vertex",
+  "name": "Vertex",
+  "city": "Litomyšl",
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "Glass fibre producer from Litomyšl that also made laminate shell chairs.",
+   "cs": "Litomyšlský výrobce skleněných vláken, který dělal i skořepinové laminátové židle."
+  },
+  "verified": true
+ },
+ {
+  "id": "napako",
+  "name": "Napako",
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "Czechoslovak maker of metal household goods and lamps.",
+   "cs": "Československý výrobce kovového zboží pro domácnost a svítidel."
+  },
+  "verified": true
+ },
+ {
+  "id": "rosice",
+  "name": "Rosice",
+  "city": "Rosice",
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "Pressed glass works, later part of Sklo Union.",
+   "cs": "Sklárna na lisované sklo, později součást podniku Sklo Union."
+  },
+  "verified": true
+ },
+ {
+  "id": "rudolfova-hut",
+  "name": "Rudolfova huť",
+  "city": "Dubí",
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "Glassworks in Dubí known for bold pressed glass vases of the 1960s, later part of Sklo Union.",
+   "cs": "Sklárna v Dubí známá výraznými lisovanými vázami 60. let, později součást podniku Sklo Union."
+  },
+  "verified": true
+ },
+ {
+  "id": "pirkenhammer",
+  "name": "Pirkenhammer",
+  "city": "Březová",
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "Porcelain factory in Březová near Karlovy Vary.",
+   "cs": "Porcelánka v Březové u Karlových Varů."
+  },
+  "verified": true
+ },
+ {
+  "id": "fritz-hansen",
+  "name": "Fritz Hansen",
+  "country": "denmark",
+  "bio": {
+   "en": "Danish furniture maker and long-time partner of Arne Jacobsen.",
+   "cs": "Dánský výrobce nábytku a dlouholetý partner Arneho Jacobsena."
+  },
+  "verified": true
+ },
+ {
+  "id": "venini",
+  "name": "Venini",
+  "city": "Murano",
+  "country": "italy",
+  "bio": {
+   "en": "Murano glassworks that invited artists and architects to design modern glass.",
+   "cs": "Muránská sklárna, která k návrhům moderního skla zvala výtvarníky a architekty."
+  },
+  "verified": true
+ },
+ {
+  "id": "braun",
+  "name": "Braun",
+  "country": "germany",
+  "bio": {
+   "en": "German electronics brand that set the standard for reduced product design.",
+   "cs": "Německá značka elektroniky, která určila směr střídmému produktovému designu."
+  },
+  "verified": true
+ },
+ {
+  "id": "tatra-nabytok-pravenec",
+  "name": "Tatra nábytok Pravenec",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "drevotvar",
+  "name": "Dřevotvar",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "uluv-praha",
+  "name": "ÚLUV Praha",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jitona",
+  "name": "Jitona",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "cesky-nabytek",
+  "name": "Český nábytek",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "novy-domov",
+  "name": "Nový domov",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "drevopodnik-holesov",
+  "name": "Dřevopodnik Holešov",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "lidokov",
+  "name": "Lidokov",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "zukov",
+  "name": "Zukov",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "drukov",
+  "name": "Drukov",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "kamenicky-senov",
+  "name": "Kamenický Šenov",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "opp-jihlava",
+  "name": "OPP Jihlava",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "skrdlovice",
+  "name": "Škrdlovice",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "sklo-union",
+  "name": "Sklo Union",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "libochovice",
+  "name": "Libochovice",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "hermanova-hut",
+  "name": "Heřmanova huť",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jablonecke-sklarny",
+  "name": "Jablonecké sklárny",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "podebradske-sklarny",
+  "name": "Poděbradské sklárny",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "nemsova",
+  "name": "Nemšová",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "moser",
+  "name": "Moser",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "chribska",
+  "name": "Chřibská",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "zelezny-brod",
+  "name": "Železný Brod",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "exbor",
+  "name": "Exbor",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "bohemia-crystal",
+  "name": "Bohemia Crystal",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "thun",
+  "name": "Thun",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "royal-dux",
+  "name": "Royal Dux",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "ditmar-urbach",
+  "name": "Ditmar Urbach",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "keramo-kozlany",
+  "name": "Keramo Kozlany",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jihokeramika",
+  "name": "Jihokeramika",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "hustopece",
+  "name": "Hustopeče",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "kovona",
+  "name": "Kovona",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "ton",
+  "name": "Ton",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "mucke-melder",
+  "name": "Mücke-Melder",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "robert-slezak",
+  "name": "Robert Slezák",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "tesla",
+  "name": "Tesla",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "prim",
+  "name": "Prim",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "elektrosvit",
+  "name": "Elektrosvit",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "instala-decin",
+  "name": "Instala Děčín",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "pokrok-zilina",
+  "name": "Pokrok Žilina",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "ligna",
+  "name": "Ligna",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "krasna-jizba",
+  "name": "Krásná jizba",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "artel",
+  "name": "Artěl",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "bytove-zarizeni",
+  "name": "Bytové zařízení",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "interior-bratislava",
+  "name": "Interior Bratislava",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "usvit",
+  "name": "Úsvit",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "igla",
+  "name": "Igla",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "elko",
+  "name": "Elko",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "aritma",
+  "name": "Aritma",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "karlovarsky-porcelan",
+  "name": "Karlovarský porcelán",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "haas-and-czjzek",
+  "name": "Haas & Czjzek",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "epiag",
+  "name": "Epiag",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "carl-hansen-and-son",
+  "name": "Carl Hansen & Søn",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "pp-mobler",
+  "name": "PP Møbler",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "getama",
+  "name": "Getama",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "ap-stolen",
+  "name": "AP Stolen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "fredericia-stolefabrik",
+  "name": "Fredericia Stolefabrik",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "j-l-mollers-mobelfabrik",
+  "name": "J.L. Møllers Møbelfabrik",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "france-and-son",
+  "name": "France & Søn",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "dyrlund",
+  "name": "Dyrlund",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "louis-poulsen",
+  "name": "Louis Poulsen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "fog-and-morup",
+  "name": "Fog & Mørup",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "lyfa",
+  "name": "Lyfa",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "le-klint",
+  "name": "Le Klint",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "georg-jensen",
+  "name": "Georg Jensen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "holmegaard",
+  "name": "Holmegaard",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "kastrup",
+  "name": "Kastrup",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "royal-copenhagen",
+  "name": "Royal Copenhagen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "bing-and-grondahl",
+  "name": "Bing & Grøndahl",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "dansk-designs",
+  "name": "Dansk Designs",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "horn-lighting",
+  "name": "Horn Lighting",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "soborg-mobelfabrik",
+  "name": "Søborg Møbelfabrik",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "slagelse-mobelvaerk",
+  "name": "Slagelse Møbelværk",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "farstrup",
+  "name": "Farstrup",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "magnus-olesen",
+  "name": "Magnus Olesen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "andreas-tuck",
+  "name": "Andreas Tuck",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "skovby",
+  "name": "Skovby",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "sibast",
+  "name": "Sibast",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "vejle-stole",
+  "name": "Vejle Stole",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "cfc-silkeborg",
+  "name": "CFC Silkeborg",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "silkeborg-mobelfabrik",
+  "name": "Silkeborg Møbelfabrik",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "omann-jun",
+  "name": "Omann Jun",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "hundevad",
+  "name": "Hundevad",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "hornslet",
+  "name": "Hornslet",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "royal-system",
+  "name": "Royal System",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "cado",
+  "name": "Cado",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "montana",
+  "name": "Montana",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "stelton",
+  "name": "Stelton",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "rosti",
+  "name": "Rosti",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "kay-bojesen-denmark",
+  "name": "Kay Bojesen Denmark",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "saxbo",
+  "name": "Saxbo",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "soholm",
+  "name": "Søholm",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "palshus",
+  "name": "Palshus",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "michael-andersen",
+  "name": "Michael Andersen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "nordisk-solar",
+  "name": "Nordisk Solar",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "vitrika",
+  "name": "Vitrika",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "brdr-christensen",
+  "name": "Brdr. Christensen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "uldum-mobelfabrik",
+  "name": "Uldum Møbelfabrik",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "farso",
+  "name": "Farsø",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "komfort",
+  "name": "Komfort",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "eilersen",
+  "name": "Eilersen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "erik-jorgensen",
+  "name": "Erik Jørgensen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "kill-international",
+  "name": "Kill International",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "bovenkamp",
+  "name": "Bovenkamp",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "mogens-kold",
+  "name": "Mogens Kold",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "rud-rasmussen",
+  "name": "Rud. Rasmussen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "niels-vodder",
+  "name": "Niels Vodder",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "bramin",
+  "name": "Bramin",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "glostrup",
+  "name": "Glostrup",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "findahl",
+  "name": "Findahl",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "spottrup",
+  "name": "Spøttrup",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "soro-stolefabrik",
+  "name": "Sorø Stolefabrik",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "ry-mobler",
+  "name": "Ry Møbler",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "dux",
+  "name": "Dux",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "hans-agne-jakobsson-ab-markaryd",
+  "name": "Hans-Agne Jakobsson AB Markaryd",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "atelje-lyktan",
+  "name": "Ateljé Lyktan",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "luxus-vittsjo",
+  "name": "Luxus Vittsjö",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "fagerhults",
+  "name": "Fagerhults",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "bergboms",
+  "name": "Bergboms",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "orrefors",
+  "name": "Orrefors",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "kosta-boda",
+  "name": "Kosta Boda",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "rorstrand",
+  "name": "Rörstrand",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "gustavsberg",
+  "name": "Gustavsberg",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "swedese",
+  "name": "Swedese",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "string",
+  "name": "String",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "gemla",
+  "name": "Gemla",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "nordiska-kompaniet",
+  "name": "Nordiska Kompaniet",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "svenskt-tenn",
+  "name": "Svenskt Tenn",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "asea",
+  "name": "ASEA",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "falkenbergs-belysning",
+  "name": "Falkenbergs Belysning",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "karl-andersson-and-soner",
+  "name": "Karl Andersson & Söner",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "joc-mobel",
+  "name": "JOC Möbel",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "ikea",
+  "name": "IKEA",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "skruf",
+  "name": "Skruf",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "boda-nova",
+  "name": "Boda Nova",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "gullaskruf",
+  "name": "Gullaskruf",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "ekeby",
+  "name": "Ekeby",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "upsala-ekeby",
+  "name": "Upsala-Ekeby",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "lammhults",
+  "name": "Lammhults",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "johanson-design",
+  "name": "Johanson Design",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "troeds",
+  "name": "Troeds",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "bodafors",
+  "name": "Bodafors",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "garsnas",
+  "name": "Gärsnäs",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "ganddal-mobelfabrikk",
+  "name": "Ganddal Møbelfabrikk",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "westnofa",
+  "name": "Westnofa",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "vatne-mobler",
+  "name": "Vatne Møbler",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "hovik-lys",
+  "name": "Høvik Lys",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "cathrineholm",
+  "name": "Cathrineholm",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "hadeland",
+  "name": "Hadeland",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "stokke",
+  "name": "Stokke",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "ekornes",
+  "name": "Ekornes",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "bruksbo",
+  "name": "Bruksbo",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "sonnico",
+  "name": "Sønnico",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "figgjo",
+  "name": "Figgjo",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "porsgrund",
+  "name": "Porsgrund",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "dokka-mobler",
+  "name": "Dokka Møbler",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "more-lenestol",
+  "name": "Møre Lenestol",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "hag",
+  "name": "Håg",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "artek",
+  "name": "Artek",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "iittala",
+  "name": "Iittala",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "arabia",
+  "name": "Arabia",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "nuutajarvi-notsjo",
+  "name": "Nuutajärvi Notsjö",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "riihimaki",
+  "name": "Riihimäki",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "asko",
+  "name": "Asko",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "idman",
+  "name": "Idman",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "taito",
+  "name": "Taito",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "orno",
+  "name": "Orno",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "lepokalusto",
+  "name": "Lepokalusto",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "avarte",
+  "name": "Avarte",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "adelta",
+  "name": "Adelta",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "marimekko",
+  "name": "Marimekko",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "fiskars",
+  "name": "Fiskars",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "haimi",
+  "name": "Haimi",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "finel",
+  "name": "Finel",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "thonet",
+  "name": "Thonet",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "cor",
+  "name": "Cor",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "wilkhahn",
+  "name": "Wilkhahn",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "peill-and-putzler",
+  "name": "Peill & Putzler",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "doria-leuchten",
+  "name": "Doria Leuchten",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "rosenthal",
+  "name": "Rosenthal",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "wmf",
+  "name": "WMF",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "vitra",
+  "name": "Vitra",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "walter-knoll",
+  "name": "Walter Knoll",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "knoll-antimott",
+  "name": "Knoll Antimott",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "rolf-benz",
+  "name": "Rolf Benz",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "tecta",
+  "name": "Tecta",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "kaiser-leuchten",
+  "name": "Kaiser Leuchten",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "kaiser-idell",
+  "name": "Kaiser Idell",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "staff-leuchten",
+  "name": "Staff Leuchten",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "erco",
+  "name": "Erco",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "cosack",
+  "name": "Cosack",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "temde",
+  "name": "Temde",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "hillebrand",
+  "name": "Hillebrand",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "limburg-glashutte",
+  "name": "Limburg Glashütte",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "hustadt-leuchten",
+  "name": "Hustadt Leuchten",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "honsel-leuchten",
+  "name": "Honsel Leuchten",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "spd-schirmfabrik",
+  "name": "SPD Schirmfabrik",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "dorothea-leuchten",
+  "name": "Dorothea Leuchten",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "scheurich",
+  "name": "Scheurich",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "carstens",
+  "name": "Carstens",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "bay-keramik",
+  "name": "Bay Keramik",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "ruscha",
+  "name": "Ruscha",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "es-keramik",
+  "name": "Es Keramik",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "dumler-and-breiden",
+  "name": "Dümler & Breiden",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "jasba",
+  "name": "Jasba",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "fohr",
+  "name": "Fohr",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "steuler",
+  "name": "Steuler",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "villeroy-and-boch",
+  "name": "Villeroy & Boch",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "meissen",
+  "name": "Meissen",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "kpm-berlin",
+  "name": "KPM Berlin",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "arzberg",
+  "name": "Arzberg",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "schonwald",
+  "name": "Schönwald",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "thomas",
+  "name": "Thomas",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "hutschenreuther",
+  "name": "Hutschenreuther",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "junghans",
+  "name": "Junghans",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "kienzle",
+  "name": "Kienzle",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "ronson",
+  "name": "Ronson",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "interlubke",
+  "name": "Interlübke",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "behr",
+  "name": "Behr",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "musterring",
+  "name": "Musterring",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "omnia",
+  "name": "Omnia",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "drabert",
+  "name": "Drabert",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "casala",
+  "name": "Casala",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "flototto",
+  "name": "Flötotto",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "pagholz",
+  "name": "Pagholz",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "bofinger",
+  "name": "Bofinger",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "laauser",
+  "name": "Laauser",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "lubke",
+  "name": "Lübke",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "wk-mobel",
+  "name": "Wk Möbel",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "deutsche-werkstatten-hellerau",
+  "name": "Deutsche Werkstätten Hellerau",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "zeuss",
+  "name": "Zeuss",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "telefunken",
+  "name": "Telefunken",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "grundig",
+  "name": "Grundig",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "wega",
+  "name": "Wega",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "nordmende",
+  "name": "Nordmende",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "emsa",
+  "name": "Emsa",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "tecnolumen",
+  "name": "Tecnolumen",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "schwintzer-and-graff",
+  "name": "Schwintzer & Gräff",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "putzler",
+  "name": "Putzler",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "ingrid-glas",
+  "name": "Ingrid Glas",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "friedrich-kristall",
+  "name": "Friedrich Kristall",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "bmf-nagel",
+  "name": "BMF Nagel",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "fasan",
+  "name": "Fasan",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "escolette",
+  "name": "Escolette",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "hiller",
+  "name": "Hiller",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "mauser",
+  "name": "Mauser",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "sitzmann",
+  "name": "Sitzmann",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "rockhausen",
+  "name": "Rockhausen",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "kalmar",
+  "name": "Kalmar",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "bakalowits",
+  "name": "Bakalowits",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "thonet-mundus",
+  "name": "Thonet Mundus",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "j-and-j-kohn",
+  "name": "J. & J. Kohn",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "wittmann",
+  "name": "Wittmann",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "werkstatte-hagenauer",
+  "name": "Werkstätte Hagenauer",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "wiener-werkstatte",
+  "name": "Wiener Werkstätte",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "werkstatte-carl-aubock",
+  "name": "Werkstätte Carl Auböck",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "rupert-nikoll",
+  "name": "Rupert Nikoll",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "lobmeyr",
+  "name": "Lobmeyr",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "lotz",
+  "name": "Lötz",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "augarten",
+  "name": "Augarten",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "e-z-leuchten",
+  "name": "E.Z. Leuchten",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "austrolux",
+  "name": "Austrolux",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "artemide",
+  "name": "Artemide",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "flos",
+  "name": "Flos",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "arteluce",
+  "name": "Arteluce",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "stilnovo",
+  "name": "Stilnovo",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "cassina",
+  "name": "Cassina",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "kartell",
+  "name": "Kartell",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "zanotta",
+  "name": "Zanotta",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "b-and-b-italia",
+  "name": "B&B Italia",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "oluce",
+  "name": "Oluce",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "guzzini",
+  "name": "Guzzini",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "fontana-arte",
+  "name": "Fontana Arte",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "martinelli-luce",
+  "name": "Martinelli Luce",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "poltrona-frau",
+  "name": "Poltrona Frau",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "tecno",
+  "name": "Tecno",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "arflex",
+  "name": "Arflex",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "gavina",
+  "name": "Gavina",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "poltronova",
+  "name": "Poltronova",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "alessi",
+  "name": "Alessi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "danese",
+  "name": "Danese",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "olivetti",
+  "name": "Olivetti",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "brionvega",
+  "name": "Brionvega",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "seguso",
+  "name": "Seguso",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "barovier-and-toso",
+  "name": "Barovier & Toso",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "mazzega",
+  "name": "Mazzega",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "vistosi",
+  "name": "Vistosi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "la-murrina",
+  "name": "La Murrina",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "bitossi",
+  "name": "Bitossi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "reggiani",
+  "name": "Reggiani",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "sciolari",
+  "name": "Sciolari",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "targetti",
+  "name": "Targetti",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "valenti-luce",
+  "name": "Valenti Luce",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "candle",
+  "name": "Candle",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "lumi",
+  "name": "Lumi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "lamperti",
+  "name": "Lamperti",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "stilux",
+  "name": "Stilux",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "arredoluce",
+  "name": "Arredoluce",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "leucos",
+  "name": "Leucos",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "leuci",
+  "name": "Leuci",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "sirrah",
+  "name": "Sirrah",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "skipper",
+  "name": "Skipper",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "bernini",
+  "name": "Bernini",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "saporiti",
+  "name": "Saporiti",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "molteni",
+  "name": "Molteni",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "dassi",
+  "name": "Dassi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "la-permanente-mobili-cantu",
+  "name": "La Permanente Mobili Cantù",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "isa-bergamo",
+  "name": "Isa Bergamo",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "rima",
+  "name": "Rima",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "airborne",
+  "name": "Airborne",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "castelli",
+  "name": "Castelli",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "anonima-castelli",
+  "name": "Anonima Castelli",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "driade",
+  "name": "Driade",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "memphis-milano",
+  "name": "Memphis Milano",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "cidue",
+  "name": "Cidue",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "fiam",
+  "name": "Fiam",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "gufram",
+  "name": "Gufram",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "busnelli",
+  "name": "Busnelli",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "mobil-girgi",
+  "name": "Mobil Girgi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "stildomus",
+  "name": "Stildomus",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "lumenform",
+  "name": "Lumenform",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "laveno",
+  "name": "Laveno",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "richard-ginori",
+  "name": "Richard-Ginori",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "pozzi",
+  "name": "Pozzi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "san-polo",
+  "name": "San Polo",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "rinascente",
+  "name": "Rinascente",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "longato",
+  "name": "Longato",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "rossi-di-albizzate",
+  "name": "Rossi di Albizzate",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "fasem",
+  "name": "Fasem",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "matteo-grassi",
+  "name": "Matteo Grassi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "arrben",
+  "name": "Arrben",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "tisettanta",
+  "name": "Tisettanta",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "acerbis",
+  "name": "Acerbis",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "alias",
+  "name": "Alias",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "cappellini",
+  "name": "Cappellini",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "pallucco",
+  "name": "Pallucco",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "baxter",
+  "name": "Baxter",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "pastoe",
+  "name": "Pastoe",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "gispen",
+  "name": "Gispen",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "artifort",
+  "name": "Artifort",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "t-spectrum",
+  "name": "'t Spectrum",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "raak",
+  "name": "Raak",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "hala",
+  "name": "Hala",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "anvia",
+  "name": "Anvia",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "philips",
+  "name": "Philips",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "webe",
+  "name": "Wébé",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "ahrend-de-cirkel",
+  "name": "Ahrend de Cirkel",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "leolux",
+  "name": "Leolux",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "gelderland",
+  "name": "Gelderland",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "montis",
+  "name": "Montis",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "tubax",
+  "name": "Tubax",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "topform",
+  "name": "Topform",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "lumiance",
+  "name": "Lumiance",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "dijkstra-lampen",
+  "name": "Dijkstra Lampen",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "hiemstra-evolux",
+  "name": "Hiemstra Evolux",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "royal-leerdam",
+  "name": "Royal Leerdam",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "maasglas",
+  "name": "Maasglas",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "auping",
+  "name": "Auping",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "de-ster-gelderland",
+  "name": "De Ster Gelderland",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "metz-and-co",
+  "name": "Metz & Co",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "rohe-noordwolde",
+  "name": "Rohe Noordwolde",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "fristho",
+  "name": "Fristho",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "oda",
+  "name": "Oda",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "galvanitas",
+  "name": "Galvanitas",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "marko",
+  "name": "Marko",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "eromes",
+  "name": "Eromes",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "kembo",
+  "name": "Kembo",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "castelijn",
+  "name": "Castelijn",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "harvink",
+  "name": "Harvink",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "metaform",
+  "name": "Metaform",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "indoor-amsterdam",
+  "name": "Indoor Amsterdam",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "pilastro",
+  "name": "Pilastro",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "tomado",
+  "name": "Tomado",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "bas-van-pelt",
+  "name": "Bas van Pelt",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "homeas",
+  "name": "Homeas",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "gebroeders-jonkers",
+  "name": "Gebroeders Jonkers",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "zijlstra",
+  "name": "Zijlstra",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "gebroeders-van-der-stroom",
+  "name": "Gebroeders van der Stroom",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "mobitz",
+  "name": "Mobitz",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "arti-zwolle",
+  "name": "Arti Zwolle",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "almi",
+  "name": "Almi",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "herda",
+  "name": "Herda",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "massive",
+  "name": "Massive",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "artimeta",
+  "name": "Artimeta",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "boch-freres",
+  "name": "Boch Frères",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "val-saint-lambert",
+  "name": "Val Saint Lambert",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "belform",
+  "name": "Belform",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "van-den-berghe-pauvers",
+  "name": "Van Den Berghe Pauvers",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "meurop",
+  "name": "Meurop",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "de-coene",
+  "name": "De Coene",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "durlet",
+  "name": "Durlet",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "mobilier-universel",
+  "name": "Mobilier Universel",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "vereno",
+  "name": "Vereno",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "amphora",
+  "name": "Amphora",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "perignem",
+  "name": "Perignem",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "aurora",
+  "name": "Aurora",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "belgochrom",
+  "name": "Belgochrom",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "maison-dewez",
+  "name": "Maison Dewez",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "ligne-roset",
+  "name": "Ligne Roset",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "tolix",
+  "name": "Tolix",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "steiner",
+  "name": "Steiner",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "airborne-international",
+  "name": "Airborne International",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "baccarat",
+  "name": "Baccarat",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "daum",
+  "name": "Daum",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "lalique",
+  "name": "Lalique",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "lunel",
+  "name": "Lunel",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "arlus",
+  "name": "Arlus",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "verlys",
+  "name": "Verlys",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "maison-jansen",
+  "name": "Maison Jansen",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "maison-charles",
+  "name": "Maison Charles",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "roche-bobois",
+  "name": "Roche Bobois",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "disderot",
+  "name": "Disderot",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "lampe-gras",
+  "name": "Lampe Gras",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "jielde",
+  "name": "Jieldé",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "jumo",
+  "name": "Jumo",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "genilamp",
+  "name": "Genilamp",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "fermob",
+  "name": "Fermob",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "baumann",
+  "name": "Baumann",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "stella",
+  "name": "Stella",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "vallauris",
+  "name": "Vallauris",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "accolay",
+  "name": "Accolay",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "longwy",
+  "name": "Longwy",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "sevres",
+  "name": "Sèvres",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "mobilier-de-france",
+  "name": "Mobilier de France",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "meubles-tv",
+  "name": "Meubles TV",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "burov",
+  "name": "Burov",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "prisunic",
+  "name": "Prisunic",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "jacques-le-chevallier-atelier",
+  "name": "Jacques Le Chevallier Atelier",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "mullca",
+  "name": "Mullca",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "ateliers-jean-prouve",
+  "name": "Ateliers Jean Prouvé",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "holophane",
+  "name": "Holophane",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "vereco",
+  "name": "Vereco",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "duralex",
+  "name": "Duralex",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "arcoroc",
+  "name": "Arcoroc",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "le-creuset",
+  "name": "Le Creuset",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "de-sede",
+  "name": "De Sede",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "usm-haller",
+  "name": "USM Haller",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "horgenglarus",
+  "name": "Horgenglarus",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "embru",
+  "name": "Embru",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "wohnbedarf",
+  "name": "Wohnbedarf",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "dietiker",
+  "name": "Dietiker",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "bag-turgi",
+  "name": "BAG Turgi",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "baltensweiler",
+  "name": "Baltensweiler",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "strassle",
+  "name": "Strässle",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "girsberger",
+  "name": "Girsberger",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "rothlisberger",
+  "name": "Röthlisberger",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "swisslamps-international",
+  "name": "Swisslamps International",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "langenthal",
+  "name": "Langenthal",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "team-form",
+  "name": "Team Form",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "mobilier-international",
+  "name": "Mobilier International",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "g-plan",
+  "name": "G-Plan",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "ercol",
+  "name": "Ercol",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "race-furniture",
+  "name": "Race Furniture",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "hille",
+  "name": "Hille",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "parker-knoll",
+  "name": "Parker Knoll",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "mcintosh",
+  "name": "McIntosh",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "merrow-associates",
+  "name": "Merrow Associates",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "nathan",
+  "name": "Nathan",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "stag",
+  "name": "Stag",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "anglepoise",
+  "name": "Anglepoise",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "herbert-terry",
+  "name": "Herbert Terry",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "architectural-lighting",
+  "name": "Architectural Lighting",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "marlin-lighting",
+  "name": "Marlin Lighting",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "whitefriars",
+  "name": "Whitefriars",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "wedgwood",
+  "name": "Wedgwood",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "poole-pottery",
+  "name": "Poole Pottery",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "denby",
+  "name": "Denby",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "portmeirion",
+  "name": "Portmeirion",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "heals",
+  "name": "Heal's",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "gordon-russell-ltd",
+  "name": "Gordon Russell Ltd",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "isokon",
+  "name": "Isokon",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "omk-design",
+  "name": "OMK Design",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "archie-shine",
+  "name": "Archie Shine",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "white-and-newton",
+  "name": "White & Newton",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "vanson",
+  "name": "Vanson",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "younger",
+  "name": "Younger",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "remploy",
+  "name": "Remploy",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "pel",
+  "name": "Pel",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "dartington",
+  "name": "Dartington",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "troika",
+  "name": "Troika",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "bush",
+  "name": "Bush",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "zabkowice",
+  "name": "Ząbkowice",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "krosno",
+  "name": "Krosno",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "cmielow",
+  "name": "Ćmielów",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "huta-hortensja",
+  "name": "Huta Hortensja",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "huta-sudety",
+  "name": "Huta Sudety",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "polam",
+  "name": "Polam",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "radomsko",
+  "name": "Radomsko",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "fameg",
+  "name": "Fameg",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "boleslawiec",
+  "name": "Bolesławiec",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "karolina",
+  "name": "Karolina",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "chodziez",
+  "name": "Chodzież",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "lad",
+  "name": "Ład",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "stol-kamnik",
+  "name": "Stol Kamnik",
+  "country": "yugoslavia",
+  "verified": false
+ },
+ {
+  "id": "meblo",
+  "name": "Meblo",
+  "country": "yugoslavia",
+  "verified": false
+ },
+ {
+  "id": "iskra",
+  "name": "Iskra",
+  "country": "yugoslavia",
+  "verified": false
+ },
+ {
+  "id": "steklarna-hrastnik",
+  "name": "Steklarna Hrastnik",
+  "country": "yugoslavia",
+  "verified": false
+ },
+ {
+  "id": "rogaska",
+  "name": "Rogaška",
+  "country": "yugoslavia",
+  "verified": false
+ },
+ {
+  "id": "sipad",
+  "name": "Šipad",
+  "country": "yugoslavia",
+  "verified": false
+ },
+ {
+  "id": "exportdrvo",
+  "name": "Exportdrvo",
+  "country": "yugoslavia",
+  "verified": false
+ },
+ {
+  "id": "jugokeramika",
+  "name": "Jugokeramika",
+  "country": "yugoslavia",
+  "verified": false
+ },
+ {
+  "id": "zsolnay",
+  "name": "Zsolnay",
+  "country": "hungary",
+  "verified": false
+ },
+ {
+  "id": "herend",
+  "name": "Herend",
+  "country": "hungary",
+  "verified": false
+ },
+ {
+  "id": "hollohaza",
+  "name": "Hollóháza",
+  "country": "hungary",
+  "verified": false
+ },
+ {
+  "id": "szarvasi",
+  "name": "Szarvasi",
+  "country": "hungary",
+  "verified": false
+ },
+ {
+  "id": "hodmezovasarhely",
+  "name": "Hódmezővásárhely",
+  "country": "hungary",
+  "verified": false
+ },
+ {
+  "id": "bodrogkeresztur",
+  "name": "Bodrogkeresztúr",
+  "country": "hungary",
+  "verified": false
+ },
+ {
+  "id": "tisza",
+  "name": "Tisza",
+  "country": "hungary",
+  "verified": false
+ },
+ {
+  "id": "orion",
+  "name": "Orion",
+  "country": "hungary",
+  "verified": false
+ },
+ {
+  "id": "electrofar",
+  "name": "Electrofar",
+  "country": "romania",
+  "verified": false
+ },
+ {
+  "id": "turda",
+  "name": "Turda",
+  "country": "romania",
+  "verified": false
+ },
+ {
+  "id": "fase",
+  "name": "Fase",
+  "country": "spain",
+  "verified": false
+ },
+ {
+  "id": "santa-and-cole",
+  "name": "Santa & Cole",
+  "country": "spain",
+  "verified": false
+ },
+ {
+  "id": "metalarte",
+  "name": "Metalarte",
+  "country": "spain",
+  "verified": false
+ },
+ {
+  "id": "bd-barcelona",
+  "name": "Bd Barcelona",
+  "country": "spain",
+  "verified": false
+ },
+ {
+  "id": "lladro",
+  "name": "Lladró",
+  "country": "spain",
+  "verified": false
+ },
+ {
+  "id": "lupela",
+  "name": "Lupela",
+  "country": "spain",
+  "verified": false
+ },
+ {
+  "id": "marset",
+  "name": "Marset",
+  "country": "spain",
+  "verified": false
+ },
+ {
+  "id": "vista-alegre",
+  "name": "Vista Alegre",
+  "country": "portugal",
+  "verified": false
+ },
+ {
+  "id": "bordallo-pinheiro",
+  "name": "Bordallo Pinheiro",
+  "country": "portugal",
+  "verified": false
+ },
+ {
+  "id": "atlantis",
+  "name": "Atlantis",
+  "country": "portugal",
+  "verified": false
+ },
+ {
+  "id": "herman-miller",
+  "name": "Herman Miller",
+  "country": "usa",
+  "verified": false
+ },
+ {
+  "id": "knoll-international",
+  "name": "Knoll International",
+  "country": "usa",
+  "verified": false
+ },
+ {
+  "id": "dunbar",
+  "name": "Dunbar",
+  "country": "usa",
+  "verified": false
+ },
+ {
+  "id": "heywood-wakefield",
+  "name": "Heywood-Wakefield",
+  "country": "usa",
+  "verified": false
+ },
+ {
+  "id": "blenko",
+  "name": "Blenko",
+  "country": "usa",
+  "verified": false
+ },
+ {
+  "id": "thayer-coggin",
+  "name": "Thayer Coggin",
+  "country": "usa",
+  "verified": false
+ },
+ {
+  "id": "koch-and-lowy",
+  "name": "Koch & Lowy",
+  "country": "usa",
+  "verified": false
+ },
+ {
+  "id": "tendo-mokko",
+  "name": "Tendo Mokko",
+  "country": "japan",
+  "verified": false
+ },
+ {
+  "id": "sony",
+  "name": "Sony",
+  "country": "japan",
+  "verified": false
+ },
+ {
+  "id": "seiko",
+  "name": "Seiko",
+  "country": "japan",
+  "verified": false
+ }
+]

@@ -1,0 +1,12 @@
+---
+import type { Lang } from '../data/types';
+import Crumbs from '../components/Crumbs.astro';
+import { href } from '../lib/routes';
+import type { Crumb } from '../lib/seo';
+const { lang, crumbs } = Astro.props as { lang: Lang; crumbs: Crumb[] };
+---
+<div class="wrap">
+  <div style="padding-top:24px;margin-bottom:28px"><Crumbs items={crumbs} /></div>
+  <div id="shared" data-collections={href(lang, 'collections')} data-mine={href(lang, 'collection')}></div>
+</div>
+<script>import '../scripts/shared';</script>

@@ -1,0 +1,4241 @@
+[
+ {
+  "id": "jindrich-halabala",
+  "first": "Jindřich",
+  "last": "Halabala",
+  "born": 1903,
+  "died": 1978,
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "Chief designer of UP Závody in Brno. He brought functionalism into ordinary homes with furniture made in series, and his armchairs remain the best known Czech seating of the 20th century.",
+   "cs": "Hlavní návrhář brněnských UP závodů. Sériově vyráběným nábytkem dostal funkcionalismus do běžných domácností a jeho křesla patří k nejznámějšímu českému sezení 20. století."
+  },
+  "verified": true
+ },
+ {
+  "id": "jiri-jiroutek",
+  "first": "Jiří",
+  "last": "Jiroutek",
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "Czech furniture designer behind the modular U series for Interiér Praha, recognised by its coloured drawer fronts.",
+   "cs": "Český návrhář nábytku a autor modulární řady U pro Interiér Praha, kterou poznáte podle barevných čel zásuvek."
+  },
+  "verified": true
+ },
+ {
+  "id": "miroslav-navratil",
+  "first": "Miroslav",
+  "last": "Navrátil",
+  "born": 1913,
+  "died": 1999,
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "Architect and designer from Brno who explored fibreglass shells for everyday seating.",
+   "cs": "Brněnský architekt a návrhář, který pro běžné sezení využíval sklolaminátové skořepiny."
+  },
+  "verified": true
+ },
+ {
+  "id": "josef-hurka",
+  "first": "Josef",
+  "last": "Hůrka",
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "Lighting designer for Napako. His lamps were shown in the Czechoslovak pavilion at Expo 58 in Brussels.",
+   "cs": "Návrhář svítidel pro Napako. Jeho lampy byly k vidění v československém pavilonu na Expo 58 v Bruselu."
+  },
+  "verified": true
+ },
+ {
+  "id": "rudolf-jurnikl",
+  "first": "Rudolf",
+  "last": "Jurnikl",
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "Designer of pressed glass for the glassworks later joined under Sklo Union.",
+   "cs": "Návrhář lisovaného skla pro sklárny, které později spojil podnik Sklo Union."
+  },
+  "verified": true
+ },
+ {
+  "id": "frantisek-vizner",
+  "first": "František",
+  "last": "Vízner",
+  "born": 1936,
+  "died": 2011,
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "One of the most respected Czech glass artists. Before his studio work he designed pressed glass for industrial production.",
+   "cs": "Jeden z nejuznávanějších českých sklářských výtvarníků. Před ateliérovou tvorbou navrhoval lisované sklo pro průmyslovou výrobu."
+  },
+  "verified": true
+ },
+ {
+  "id": "jaroslav-jezek",
+  "first": "Jaroslav",
+  "last": "Ježek",
+  "born": 1923,
+  "died": 2002,
+  "country": "czechoslovakia",
+  "bio": {
+   "en": "Porcelain designer whose Elka set won the Grand Prix for ceramics at Expo 58 in Brussels.",
+   "cs": "Návrhář porcelánu, jehož servis Elka získal Grand Prix za keramiku na Expo 58 v Bruselu."
+  },
+  "verified": true
+ },
+ {
+  "id": "arne-jacobsen",
+  "first": "Arne",
+  "last": "Jacobsen",
+  "born": 1902,
+  "died": 1971,
+  "country": "denmark",
+  "bio": {
+   "en": "Danish architect who designed whole buildings down to the door handle. His moulded plywood chairs are still in production.",
+   "cs": "Dánský architekt, který navrhoval celé budovy včetně klik. Jeho židle z tvarované překližky se vyrábějí dodnes."
+  },
+  "verified": true
+ },
+ {
+  "id": "fulvio-bianconi",
+  "first": "Fulvio",
+  "last": "Bianconi",
+  "born": 1915,
+  "died": 1996,
+  "country": "italy",
+  "bio": {
+   "en": "Italian graphic artist and glass designer who gave Venini some of its most playful post-war pieces.",
+   "cs": "Italský grafik a návrhář skla, autor nejhravějších poválečných kusů sklárny Venini."
+  },
+  "verified": true
+ },
+ {
+  "id": "dieter-rams",
+  "first": "Dieter",
+  "last": "Rams",
+  "born": 1932,
+  "country": "germany",
+  "bio": {
+   "en": "Long-time head of design at Braun and author of the ten principles of good design.",
+   "cs": "Dlouholetý šéf designu značky Braun a autor deseti zásad dobrého designu."
+  },
+  "verified": true
+ },
+ {
+  "id": "hans-gugelot",
+  "first": "Hans",
+  "last": "Gugelot",
+  "born": 1920,
+  "died": 1965,
+  "country": "germany",
+  "bio": {
+   "en": "Architect and teacher at the Ulm School of Design who shaped the early look of Braun audio.",
+   "cs": "Architekt a pedagog školy designu v Ulmu, který určil ranou podobu audiotechniky Braun."
+  },
+  "verified": true
+ },
+ {
+  "id": "antonin-suman",
+  "first": "Antonín",
+  "last": "Šuman",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jan-vanek",
+  "first": "Jan",
+  "last": "Vaněk",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "mojmir-pozar",
+  "first": "Mojmír",
+  "last": "Požár",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "bohumil-landsman",
+  "first": "Bohumil",
+  "last": "Landsman",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "frantisek-jirak",
+  "first": "František",
+  "last": "Jirák",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "karel-vycital",
+  "first": "Karel",
+  "last": "Vyčítal",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "frantisek-mezulanik",
+  "first": "František",
+  "last": "Mezulánik",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "ludvik-volak",
+  "first": "Ludvík",
+  "last": "Volák",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jaroslav-smidek",
+  "first": "Jaroslav",
+  "last": "Šmídek",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jiri-kan",
+  "first": "Jiří",
+  "last": "Kan",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "adolf-matura",
+  "first": "Adolf",
+  "last": "Matura",
+  "country": "czechoslovakia",
+  "born": 1921,
+  "died": 1979,
+  "verified": false
+ },
+ {
+  "id": "vladislav-urban",
+  "first": "Vladislav",
+  "last": "Urban",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jan-schmid",
+  "first": "Jan",
+  "last": "Schmid",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jiri-repasek",
+  "first": "Jiří",
+  "last": "Řepásek",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "vaclav-hanus",
+  "first": "Václav",
+  "last": "Hanuš",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "milos-filip",
+  "first": "Miloš",
+  "last": "Filip",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "pavel-panek",
+  "first": "Pavel",
+  "last": "Pánek",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "pavel-hlava",
+  "first": "Pavel",
+  "last": "Hlava",
+  "country": "czechoslovakia",
+  "born": 1924,
+  "died": 2003,
+  "verified": false
+ },
+ {
+  "id": "jan-kotik",
+  "first": "Jan",
+  "last": "Kotík",
+  "country": "czechoslovakia",
+  "born": 1916,
+  "died": 2002,
+  "verified": false
+ },
+ {
+  "id": "rene-roubicek",
+  "first": "René",
+  "last": "Roubíček",
+  "country": "czechoslovakia",
+  "born": 1922,
+  "died": 2018,
+  "verified": false
+ },
+ {
+  "id": "miluse-roubickova",
+  "first": "Miluše",
+  "last": "Roubíčková",
+  "country": "czechoslovakia",
+  "born": 1922,
+  "died": 2015,
+  "verified": false
+ },
+ {
+  "id": "stanislav-libensky",
+  "first": "Stanislav",
+  "last": "Libenský",
+  "country": "czechoslovakia",
+  "born": 1921,
+  "died": 2002,
+  "verified": false
+ },
+ {
+  "id": "jaroslava-brychtova",
+  "first": "Jaroslava",
+  "last": "Brychtová",
+  "country": "czechoslovakia",
+  "born": 1924,
+  "died": 2020,
+  "verified": false
+ },
+ {
+  "id": "emanuel-beranek",
+  "first": "Emanuel",
+  "last": "Beránek",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "ladislav-oliva",
+  "first": "Ladislav",
+  "last": "Oliva",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "frantisek-peceny",
+  "first": "František",
+  "last": "Pečený",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "vratislav-sotola",
+  "first": "Vratislav",
+  "last": "Šotola",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jozef-soukup",
+  "first": "Jozef",
+  "last": "Soukup",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "miroslav-kubinec",
+  "first": "Miroslav",
+  "last": "Kubinec",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "vaclav-horacek",
+  "first": "Václav",
+  "last": "Horáček",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jiri-brabec",
+  "first": "Jiří",
+  "last": "Brabec",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "ladena-viznerova",
+  "first": "Laděna",
+  "last": "Víznerová",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jan-benes",
+  "first": "Jan",
+  "last": "Beneš",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "ladislav-sutnar",
+  "first": "Ladislav",
+  "last": "Sutnar",
+  "country": "czechoslovakia",
+  "born": 1897,
+  "died": 1976,
+  "verified": false
+ },
+ {
+  "id": "pavel-janak",
+  "first": "Pavel",
+  "last": "Janák",
+  "country": "czechoslovakia",
+  "born": 1882,
+  "died": 1956,
+  "verified": false
+ },
+ {
+  "id": "josef-gocar",
+  "first": "Josef",
+  "last": "Gočár",
+  "country": "czechoslovakia",
+  "born": 1880,
+  "died": 1945,
+  "verified": false
+ },
+ {
+  "id": "vlastislav-hofman",
+  "first": "Vlastislav",
+  "last": "Hofman",
+  "country": "czechoslovakia",
+  "born": 1884,
+  "died": 1964,
+  "verified": false
+ },
+ {
+  "id": "zdenek-kovar",
+  "first": "Zdeněk",
+  "last": "Kovář",
+  "country": "czechoslovakia",
+  "born": 1917,
+  "died": 2004,
+  "verified": false
+ },
+ {
+  "id": "karel-kozelka",
+  "first": "Karel",
+  "last": "Kozelka",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "alois-kusak",
+  "first": "Alois",
+  "last": "Kusák",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "zdenek-plesnik",
+  "first": "Zdeněk",
+  "last": "Plesník",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "bohuslav-horak",
+  "first": "Bohuslav",
+  "last": "Horák",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jitka-forejtova",
+  "first": "Jitka",
+  "last": "Forejtová",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "marie-rychlikova",
+  "first": "Marie",
+  "last": "Rychlíková",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "devana-mirova",
+  "first": "Děvana",
+  "last": "Mírová",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "pravoslav-rada",
+  "first": "Pravoslav",
+  "last": "Rada",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "hubert-povondra",
+  "first": "Hubert",
+  "last": "Povondra",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "frantisek-mrazek",
+  "first": "František",
+  "last": "Mrázek",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "josef-saska",
+  "first": "Josef",
+  "last": "Saska",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "stepan-tabery",
+  "first": "Štěpán",
+  "last": "Tabery",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jan-kaplicky",
+  "first": "Jan",
+  "last": "Kaplický",
+  "country": "czechoslovakia",
+  "born": 1937,
+  "died": 2009,
+  "verified": false
+ },
+ {
+  "id": "hana-kucerova-zaveska",
+  "first": "Hana",
+  "last": "Kučerová-Záveská",
+  "country": "czechoslovakia",
+  "born": 1904,
+  "died": 1944,
+  "verified": false
+ },
+ {
+  "id": "kamil-roskot",
+  "first": "Kamil",
+  "last": "Roškot",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "jan-emil-koula",
+  "first": "Jan Emil",
+  "last": "Koula",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "ladislav-zak",
+  "first": "Ladislav",
+  "last": "Žák",
+  "country": "czechoslovakia",
+  "born": 1900,
+  "died": 1973,
+  "verified": false
+ },
+ {
+  "id": "karel-ort",
+  "first": "Karel",
+  "last": "Ort",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "frantisek-koudelka",
+  "first": "František",
+  "last": "Koudelka",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "robert-slezak",
+  "first": "Robert",
+  "last": "Slezák",
+  "country": "czechoslovakia",
+  "verified": false
+ },
+ {
+  "id": "hans-j-wegner",
+  "first": "Hans J.",
+  "last": "Wegner",
+  "country": "denmark",
+  "born": 1914,
+  "died": 2007,
+  "verified": false
+ },
+ {
+  "id": "finn-juhl",
+  "first": "Finn",
+  "last": "Juhl",
+  "country": "denmark",
+  "born": 1912,
+  "died": 1989,
+  "verified": false
+ },
+ {
+  "id": "borge-mogensen",
+  "first": "Børge",
+  "last": "Mogensen",
+  "country": "denmark",
+  "born": 1914,
+  "died": 1972,
+  "verified": false
+ },
+ {
+  "id": "verner-panton",
+  "first": "Verner",
+  "last": "Panton",
+  "country": "denmark",
+  "born": 1926,
+  "died": 1998,
+  "verified": false
+ },
+ {
+  "id": "poul-kjaerholm",
+  "first": "Poul",
+  "last": "Kjærholm",
+  "country": "denmark",
+  "born": 1929,
+  "died": 1980,
+  "verified": false
+ },
+ {
+  "id": "poul-henningsen",
+  "first": "Poul",
+  "last": "Henningsen",
+  "country": "denmark",
+  "born": 1894,
+  "died": 1967,
+  "verified": false
+ },
+ {
+  "id": "ole-wanscher",
+  "first": "Ole",
+  "last": "Wanscher",
+  "country": "denmark",
+  "born": 1903,
+  "died": 1985,
+  "verified": false
+ },
+ {
+  "id": "kaare-klint",
+  "first": "Kaare",
+  "last": "Klint",
+  "country": "denmark",
+  "born": 1888,
+  "died": 1954,
+  "verified": false
+ },
+ {
+  "id": "arne-vodder",
+  "first": "Arne",
+  "last": "Vodder",
+  "country": "denmark",
+  "born": 1926,
+  "died": 2009,
+  "verified": false
+ },
+ {
+  "id": "arne-hovmand-olsen",
+  "first": "Arne",
+  "last": "Hovmand-Olsen",
+  "country": "denmark",
+  "born": 1919,
+  "died": 1989,
+  "verified": false
+ },
+ {
+  "id": "niels-otto-moller",
+  "first": "Niels Otto",
+  "last": "Møller",
+  "country": "denmark",
+  "born": 1920,
+  "died": 1982,
+  "verified": false
+ },
+ {
+  "id": "ib-kofod-larsen",
+  "first": "Ib",
+  "last": "Kofod-Larsen",
+  "country": "denmark",
+  "born": 1921,
+  "died": 2003,
+  "verified": false
+ },
+ {
+  "id": "illum-wikkelso",
+  "first": "Illum",
+  "last": "Wikkelsø",
+  "country": "denmark",
+  "born": 1919,
+  "died": 1999,
+  "verified": false
+ },
+ {
+  "id": "kai-kristiansen",
+  "first": "Kai",
+  "last": "Kristiansen",
+  "country": "denmark",
+  "born": 1929,
+  "verified": false
+ },
+ {
+  "id": "jens-quistgaard",
+  "first": "Jens",
+  "last": "Quistgaard",
+  "country": "denmark",
+  "born": 1919,
+  "died": 2008,
+  "verified": false
+ },
+ {
+  "id": "jo-hammerborg",
+  "first": "Jo",
+  "last": "Hammerborg",
+  "country": "denmark",
+  "born": 1920,
+  "died": 1982,
+  "verified": false
+ },
+ {
+  "id": "grete-jalk",
+  "first": "Grete",
+  "last": "Jalk",
+  "country": "denmark",
+  "born": 1920,
+  "died": 2006,
+  "verified": false
+ },
+ {
+  "id": "nanna-ditzel",
+  "first": "Nanna",
+  "last": "Ditzel",
+  "country": "denmark",
+  "born": 1923,
+  "died": 2005,
+  "verified": false
+ },
+ {
+  "id": "peter-hvidt",
+  "first": "Peter",
+  "last": "Hvidt",
+  "country": "denmark",
+  "born": 1916,
+  "died": 1986,
+  "verified": false
+ },
+ {
+  "id": "orla-molgaard-nielsen",
+  "first": "Orla",
+  "last": "Mølgaard-Nielsen",
+  "country": "denmark",
+  "born": 1907,
+  "died": 1993,
+  "verified": false
+ },
+ {
+  "id": "erik-buch",
+  "first": "Erik",
+  "last": "Buch",
+  "country": "denmark",
+  "born": 1923,
+  "died": 1982,
+  "verified": false
+ },
+ {
+  "id": "hans-olsen",
+  "first": "Hans",
+  "last": "Olsen",
+  "country": "denmark",
+  "born": 1919,
+  "died": 1992,
+  "verified": false
+ },
+ {
+  "id": "johannes-andersen",
+  "first": "Johannes",
+  "last": "Andersen",
+  "country": "denmark",
+  "born": 1903,
+  "died": 1991,
+  "verified": false
+ },
+ {
+  "id": "poul-volther",
+  "first": "Poul",
+  "last": "Volther",
+  "country": "denmark",
+  "born": 1923,
+  "died": 2001,
+  "verified": false
+ },
+ {
+  "id": "poul-cadovius",
+  "first": "Poul",
+  "last": "Cadovius",
+  "country": "denmark",
+  "born": 1911,
+  "died": 2011,
+  "verified": false
+ },
+ {
+  "id": "per-lutken",
+  "first": "Per",
+  "last": "Lütken",
+  "country": "denmark",
+  "born": 1916,
+  "died": 1998,
+  "verified": false
+ },
+ {
+  "id": "jacob-e-bang",
+  "first": "Jacob E.",
+  "last": "Bang",
+  "country": "denmark",
+  "born": 1899,
+  "died": 1965,
+  "verified": false
+ },
+ {
+  "id": "holger-nielsen",
+  "first": "Holger",
+  "last": "Nielsen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "henning-koppel",
+  "first": "Henning",
+  "last": "Koppel",
+  "country": "denmark",
+  "born": 1918,
+  "died": 1981,
+  "verified": false
+ },
+ {
+  "id": "sigvard-bernadotte",
+  "first": "Sigvard",
+  "last": "Bernadotte",
+  "country": "denmark",
+  "born": 1907,
+  "died": 2002,
+  "verified": false
+ },
+ {
+  "id": "acton-bjorn",
+  "first": "Acton",
+  "last": "Bjørn",
+  "country": "denmark",
+  "born": 1910,
+  "died": 1992,
+  "verified": false
+ },
+ {
+  "id": "bent-karlby",
+  "first": "Bent",
+  "last": "Karlby",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "louis-weisdorf",
+  "first": "Louis",
+  "last": "Weisdorf",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "svend-middelboe",
+  "first": "Svend",
+  "last": "Middelboe",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "preben-fabricius",
+  "first": "Preben",
+  "last": "Fabricius",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "jorgen-kastholm",
+  "first": "Jørgen",
+  "last": "Kastholm",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "jorn-utzon",
+  "first": "Jørn",
+  "last": "Utzon",
+  "country": "denmark",
+  "born": 1918,
+  "died": 2008,
+  "verified": false
+ },
+ {
+  "id": "mogens-koch",
+  "first": "Mogens",
+  "last": "Koch",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "frits-henningsen",
+  "first": "Frits",
+  "last": "Henningsen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "flemming-lassen",
+  "first": "Flemming",
+  "last": "Lassen",
+  "country": "denmark",
+  "born": 1902,
+  "died": 1984,
+  "verified": false
+ },
+ {
+  "id": "mogens-lassen",
+  "first": "Mogens",
+  "last": "Lassen",
+  "country": "denmark",
+  "born": 1901,
+  "died": 1987,
+  "verified": false
+ },
+ {
+  "id": "viggo-boesen",
+  "first": "Viggo",
+  "last": "Boesen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "kurt-ostervig",
+  "first": "Kurt",
+  "last": "Østervig",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "henning-kjaernulf",
+  "first": "Henning",
+  "last": "Kjærnulf",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "henry-rosengren-hansen",
+  "first": "Henry Rosengren",
+  "last": "Hansen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "rud-thygesen",
+  "first": "Rud",
+  "last": "Thygesen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "johnny-sorensen",
+  "first": "Johnny",
+  "last": "Sørensen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "torbjorn-afdal",
+  "first": "Torbjørn",
+  "last": "Afdal",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "ejner-larsen",
+  "first": "Ejner",
+  "last": "Larsen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "aksel-bender-madsen",
+  "first": "Aksel",
+  "last": "Bender Madsen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "erik-kirkegaard",
+  "first": "Erik",
+  "last": "Kirkegaard",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "harry-ostergaard",
+  "first": "Harry",
+  "last": "Østergaard",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "gunni-omann",
+  "first": "Gunni",
+  "last": "Omann",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "ib-fabiansen",
+  "first": "Ib",
+  "last": "Fabiansen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "poul-hundevad",
+  "first": "Poul",
+  "last": "Hundevad",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "kay-bojesen",
+  "first": "Kay",
+  "last": "Bojesen",
+  "country": "denmark",
+  "born": 1886,
+  "died": 1958,
+  "verified": false
+ },
+ {
+  "id": "erik-magnussen",
+  "first": "Erik",
+  "last": "Magnussen",
+  "country": "denmark",
+  "born": 1940,
+  "died": 2014,
+  "verified": false
+ },
+ {
+  "id": "aldo-londi",
+  "first": "Aldo",
+  "last": "Londi",
+  "country": "italy",
+  "born": 1911,
+  "died": 2003,
+  "verified": false
+ },
+ {
+  "id": "axel-salto",
+  "first": "Axel",
+  "last": "Salto",
+  "country": "denmark",
+  "born": 1889,
+  "died": 1961,
+  "verified": false
+ },
+ {
+  "id": "nils-thorsson",
+  "first": "Nils",
+  "last": "Thorsson",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "ch-f-brodersen",
+  "first": "Ch. F.",
+  "last": "Brodersen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "thorald-madsen",
+  "first": "Thorald",
+  "last": "Madsen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "svend-age-madsen",
+  "first": "Svend Åge",
+  "last": "Madsen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "h-w-klein",
+  "first": "H.W.",
+  "last": "Klein",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "folke-ohlsson",
+  "first": "Folke",
+  "last": "Ohlsson",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "edvard-kindt-larsen",
+  "first": "Edvard",
+  "last": "Kindt-Larsen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "tove-kindt-larsen",
+  "first": "Tove",
+  "last": "Kindt-Larsen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "bernhard-pedersen",
+  "first": "Bernhard",
+  "last": "Pedersen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "severin-hansen",
+  "first": "Severin",
+  "last": "Hansen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "kristian-vedel",
+  "first": "Kristian",
+  "last": "Vedel",
+  "country": "denmark",
+  "born": 1923,
+  "died": 2003,
+  "verified": false
+ },
+ {
+  "id": "soren-georg-jensen",
+  "first": "Søren Georg",
+  "last": "Jensen",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "bruno-mathsson",
+  "first": "Bruno",
+  "last": "Mathsson",
+  "country": "sweden",
+  "born": 1907,
+  "died": 1988,
+  "verified": false
+ },
+ {
+  "id": "hans-agne-jakobsson",
+  "first": "Hans-Agne",
+  "last": "Jakobsson",
+  "country": "sweden",
+  "born": 1919,
+  "died": 2009,
+  "verified": false
+ },
+ {
+  "id": "alf-svensson",
+  "first": "Alf",
+  "last": "Svensson",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "nils-strinning",
+  "first": "Nils",
+  "last": "Strinning",
+  "country": "sweden",
+  "born": 1917,
+  "died": 2006,
+  "verified": false
+ },
+ {
+  "id": "yngve-ekstrom",
+  "first": "Yngve",
+  "last": "Ekström",
+  "country": "sweden",
+  "born": 1913,
+  "died": 1988,
+  "verified": false
+ },
+ {
+  "id": "carl-malmsten",
+  "first": "Carl",
+  "last": "Malmsten",
+  "country": "sweden",
+  "born": 1888,
+  "died": 1972,
+  "verified": false
+ },
+ {
+  "id": "josef-frank",
+  "first": "Josef",
+  "last": "Frank",
+  "country": "austria",
+  "born": 1885,
+  "died": 1967,
+  "verified": false
+ },
+ {
+  "id": "anders-pehrson",
+  "first": "Anders",
+  "last": "Pehrson",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "lars-bessfelt",
+  "first": "Lars",
+  "last": "Bessfelt",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "uno-kristiansson",
+  "first": "Uno",
+  "last": "Kristiansson",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "osten-kristiansson",
+  "first": "Östen",
+  "last": "Kristiansson",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "karl-erik-ekselius",
+  "first": "Karl Erik",
+  "last": "Ekselius",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "lennart-bender",
+  "first": "Lennart",
+  "last": "Bender",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "stig-lindberg",
+  "first": "Stig",
+  "last": "Lindberg",
+  "country": "sweden",
+  "born": 1916,
+  "died": 1982,
+  "verified": false
+ },
+ {
+  "id": "vicke-lindstrand",
+  "first": "Vicke",
+  "last": "Lindstrand",
+  "country": "sweden",
+  "born": 1904,
+  "died": 1983,
+  "verified": false
+ },
+ {
+  "id": "sven-palmqvist",
+  "first": "Sven",
+  "last": "Palmqvist",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "ingeborg-lundin",
+  "first": "Ingeborg",
+  "last": "Lundin",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "carl-harry-stalhane",
+  "first": "Carl-Harry",
+  "last": "Stålhane",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "gunnar-nylund",
+  "first": "Gunnar",
+  "last": "Nylund",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "lisa-johansson-pape",
+  "first": "Lisa",
+  "last": "Johansson-Pape",
+  "country": "finland",
+  "born": 1907,
+  "died": 1989,
+  "verified": false
+ },
+ {
+  "id": "greta-magnusson-grossman",
+  "first": "Greta",
+  "last": "Magnusson Grossman",
+  "country": "sweden",
+  "born": 1906,
+  "died": 1999,
+  "verified": false
+ },
+ {
+  "id": "gunnar-asplund",
+  "first": "Gunnar",
+  "last": "Asplund",
+  "country": "sweden",
+  "born": 1885,
+  "died": 1940,
+  "verified": false
+ },
+ {
+  "id": "sven-markelius",
+  "first": "Sven",
+  "last": "Markelius",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "sigurd-persson",
+  "first": "Sigurd",
+  "last": "Persson",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "erik-hoglund",
+  "first": "Erik",
+  "last": "Höglund",
+  "country": "sweden",
+  "born": 1932,
+  "died": 1998,
+  "verified": false
+ },
+ {
+  "id": "bertil-vallien",
+  "first": "Bertil",
+  "last": "Vallien",
+  "country": "sweden",
+  "born": 1938,
+  "verified": false
+ },
+ {
+  "id": "eva-zeisel",
+  "first": "Eva",
+  "last": "Zeisel",
+  "country": "hungary",
+  "born": 1906,
+  "died": 2011,
+  "verified": false
+ },
+ {
+  "id": "borje-johanson",
+  "first": "Börje",
+  "last": "Johanson",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "folke-palsson",
+  "first": "Folke",
+  "last": "Palsson",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "sonna-rosen",
+  "first": "Sonna",
+  "last": "Rosén",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "erik-worts",
+  "first": "Erik",
+  "last": "Wørts",
+  "country": "denmark",
+  "verified": false
+ },
+ {
+  "id": "engstrom-and-myrstrand",
+  "first": "",
+  "last": "Engström & Myrstrand",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "yngvar-sandstrom",
+  "first": "Yngvar",
+  "last": "Sandström",
+  "country": "sweden",
+  "verified": false
+ },
+ {
+  "id": "sven-ivar-dysthe",
+  "first": "Sven Ivar",
+  "last": "Dysthe",
+  "country": "norway",
+  "born": 1931,
+  "died": 2020,
+  "verified": false
+ },
+ {
+  "id": "ingmar-relling",
+  "first": "Ingmar",
+  "last": "Relling",
+  "country": "norway",
+  "born": 1920,
+  "died": 2002,
+  "verified": false
+ },
+ {
+  "id": "fredrik-kayser",
+  "first": "Fredrik",
+  "last": "Kayser",
+  "country": "norway",
+  "born": 1924,
+  "died": 1968,
+  "verified": false
+ },
+ {
+  "id": "arne-halvorsen",
+  "first": "Arne",
+  "last": "Halvorsen",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "birger-dahl",
+  "first": "Birger",
+  "last": "Dahl",
+  "country": "norway",
+  "born": 1916,
+  "died": 1998,
+  "verified": false
+ },
+ {
+  "id": "peter-opsvik",
+  "first": "Peter",
+  "last": "Opsvik",
+  "country": "norway",
+  "born": 1939,
+  "verified": false
+ },
+ {
+  "id": "grete-prytz-kittelsen",
+  "first": "Grete",
+  "last": "Prytz Kittelsen",
+  "country": "norway",
+  "born": 1917,
+  "died": 2010,
+  "verified": false
+ },
+ {
+  "id": "sigurd-resell",
+  "first": "Sigurd",
+  "last": "Resell",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "alf-sture",
+  "first": "Alf",
+  "last": "Sture",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "rastad-and-relling",
+  "first": "",
+  "last": "Rastad & Relling",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "bendt-winge",
+  "first": "Bendt",
+  "last": "Winge",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "terje-meyer",
+  "first": "Terje",
+  "last": "Meyer",
+  "country": "norway",
+  "verified": false
+ },
+ {
+  "id": "alvar-aalto",
+  "first": "Alvar",
+  "last": "Aalto",
+  "country": "finland",
+  "born": 1898,
+  "died": 1976,
+  "verified": false
+ },
+ {
+  "id": "aino-aalto",
+  "first": "Aino",
+  "last": "Aalto",
+  "country": "finland",
+  "born": 1894,
+  "died": 1949,
+  "verified": false
+ },
+ {
+  "id": "eero-aarnio",
+  "first": "Eero",
+  "last": "Aarnio",
+  "country": "finland",
+  "born": 1932,
+  "verified": false
+ },
+ {
+  "id": "ilmari-tapiovaara",
+  "first": "Ilmari",
+  "last": "Tapiovaara",
+  "country": "finland",
+  "born": 1914,
+  "died": 1999,
+  "verified": false
+ },
+ {
+  "id": "tapio-wirkkala",
+  "first": "Tapio",
+  "last": "Wirkkala",
+  "country": "finland",
+  "born": 1915,
+  "died": 1985,
+  "verified": false
+ },
+ {
+  "id": "timo-sarpaneva",
+  "first": "Timo",
+  "last": "Sarpaneva",
+  "country": "finland",
+  "born": 1926,
+  "died": 2006,
+  "verified": false
+ },
+ {
+  "id": "kaj-franck",
+  "first": "Kaj",
+  "last": "Franck",
+  "country": "finland",
+  "born": 1911,
+  "died": 1989,
+  "verified": false
+ },
+ {
+  "id": "yrjo-kukkapuro",
+  "first": "Yrjö",
+  "last": "Kukkapuro",
+  "country": "finland",
+  "born": 1933,
+  "died": 2025,
+  "verified": false
+ },
+ {
+  "id": "antti-nurmesniemi",
+  "first": "Antti",
+  "last": "Nurmesniemi",
+  "country": "finland",
+  "born": 1927,
+  "died": 2003,
+  "verified": false
+ },
+ {
+  "id": "paavo-tynell",
+  "first": "Paavo",
+  "last": "Tynell",
+  "country": "finland",
+  "born": 1890,
+  "died": 1973,
+  "verified": false
+ },
+ {
+  "id": "oiva-toikka",
+  "first": "Oiva",
+  "last": "Toikka",
+  "country": "finland",
+  "born": 1931,
+  "died": 2019,
+  "verified": false
+ },
+ {
+  "id": "nanny-still",
+  "first": "Nanny",
+  "last": "Still",
+  "country": "finland",
+  "born": 1926,
+  "died": 2009,
+  "verified": false
+ },
+ {
+  "id": "olof-backstrom",
+  "first": "Olof",
+  "last": "Bäckström",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "esko-pajamies",
+  "first": "Esko",
+  "last": "Pajamies",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "yki-nummi",
+  "first": "Yki",
+  "last": "Nummi",
+  "country": "finland",
+  "born": 1925,
+  "died": 1984,
+  "verified": false
+ },
+ {
+  "id": "gunnel-nyman",
+  "first": "Gunnel",
+  "last": "Nyman",
+  "country": "finland",
+  "born": 1909,
+  "died": 1948,
+  "verified": false
+ },
+ {
+  "id": "helena-tynell",
+  "first": "Helena",
+  "last": "Tynell",
+  "country": "finland",
+  "born": 1918,
+  "died": 2016,
+  "verified": false
+ },
+ {
+  "id": "tamara-aladin",
+  "first": "Tamara",
+  "last": "Aladin",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "maija-isola",
+  "first": "Maija",
+  "last": "Isola",
+  "country": "finland",
+  "born": 1927,
+  "died": 2001,
+  "verified": false
+ },
+ {
+  "id": "ludwig-mies-van-der-rohe",
+  "first": "Ludwig",
+  "last": "Mies van der Rohe",
+  "country": "germany",
+  "born": 1886,
+  "died": 1969,
+  "verified": false
+ },
+ {
+  "id": "marcel-breuer",
+  "first": "Marcel",
+  "last": "Breuer",
+  "country": "hungary",
+  "born": 1902,
+  "died": 1981,
+  "verified": false
+ },
+ {
+  "id": "wilhelm-wagenfeld",
+  "first": "Wilhelm",
+  "last": "Wagenfeld",
+  "country": "germany",
+  "born": 1900,
+  "died": 1990,
+  "verified": false
+ },
+ {
+  "id": "walter-gropius",
+  "first": "Walter",
+  "last": "Gropius",
+  "country": "germany",
+  "born": 1883,
+  "died": 1969,
+  "verified": false
+ },
+ {
+  "id": "egon-eiermann",
+  "first": "Egon",
+  "last": "Eiermann",
+  "country": "germany",
+  "born": 1904,
+  "died": 1970,
+  "verified": false
+ },
+ {
+  "id": "ingo-maurer",
+  "first": "Ingo",
+  "last": "Maurer",
+  "country": "germany",
+  "born": 1932,
+  "died": 2019,
+  "verified": false
+ },
+ {
+  "id": "luigi-colani",
+  "first": "Luigi",
+  "last": "Colani",
+  "country": "germany",
+  "born": 1928,
+  "died": 2019,
+  "verified": false
+ },
+ {
+  "id": "aloys-gangkofner",
+  "first": "Aloys",
+  "last": "Gangkofner",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "horst-tuselmann",
+  "first": "Horst",
+  "last": "Tüselmann",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "christian-dell",
+  "first": "Christian",
+  "last": "Dell",
+  "country": "germany",
+  "born": 1893,
+  "died": 1974,
+  "verified": false
+ },
+ {
+  "id": "marianne-brandt",
+  "first": "Marianne",
+  "last": "Brandt",
+  "country": "germany",
+  "born": 1893,
+  "died": 1983,
+  "verified": false
+ },
+ {
+  "id": "peter-ghyczy",
+  "first": "Peter",
+  "last": "Ghyczy",
+  "country": "hungary",
+  "born": 1940,
+  "died": 2022,
+  "verified": false
+ },
+ {
+  "id": "friedrich-wilhelm-moller",
+  "first": "Friedrich Wilhelm",
+  "last": "Möller",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "hartmut-lohmeyer",
+  "first": "Hartmut",
+  "last": "Lohmeyer",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "ernst-moeckl",
+  "first": "Ernst",
+  "last": "Moeckl",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "helmut-batzner",
+  "first": "Helmut",
+  "last": "Bätzner",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "rosamunde-nairac",
+  "first": "Rosamunde",
+  "last": "Nairac",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "martin-freyer",
+  "first": "Martin",
+  "last": "Freyer",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "wilhelm-knoll",
+  "first": "Wilhelm",
+  "last": "Knoll",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "heinz-lilienthal",
+  "first": "Heinz",
+  "last": "Lilienthal",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "koch-and-lowy",
+  "first": "",
+  "last": "Koch & Lowy",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "cari-zalloni",
+  "first": "Cari",
+  "last": "Zalloni",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "hans-theo-baumann",
+  "first": "Hans Theo",
+  "last": "Baumann",
+  "country": "germany",
+  "born": 1924,
+  "died": 2016,
+  "verified": false
+ },
+ {
+  "id": "trude-petri",
+  "first": "Trude",
+  "last": "Petri",
+  "country": "germany",
+  "born": 1906,
+  "died": 1998,
+  "verified": false
+ },
+ {
+  "id": "gunter-beltzig",
+  "first": "Günter",
+  "last": "Beltzig",
+  "country": "germany",
+  "born": 1941,
+  "died": 2022,
+  "verified": false
+ },
+ {
+  "id": "peter-raacke",
+  "first": "Peter",
+  "last": "Raacke",
+  "country": "germany",
+  "born": 1928,
+  "died": 2022,
+  "verified": false
+ },
+ {
+  "id": "otto-zapf",
+  "first": "Otto",
+  "last": "Zapf",
+  "country": "germany",
+  "born": 1931,
+  "died": 2018,
+  "verified": false
+ },
+ {
+  "id": "hans-konecke",
+  "first": "Hans",
+  "last": "Könecke",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "franz-ehrlich",
+  "first": "Franz",
+  "last": "Ehrlich",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "selman-selmanagic",
+  "first": "Selman",
+  "last": "Selmanagić",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "erich-slany",
+  "first": "Erich",
+  "last": "Slany",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "heinrich-fuchs",
+  "first": "Heinrich",
+  "last": "Fuchs",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "bodo-mans",
+  "first": "Bodo",
+  "last": "Mans",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "walter-knoll",
+  "first": "Walter",
+  "last": "Knoll",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "herbert-hirche",
+  "first": "Herbert",
+  "last": "Hirche",
+  "country": "germany",
+  "born": 1910,
+  "died": 2002,
+  "verified": false
+ },
+ {
+  "id": "ferdinand-kramer",
+  "first": "Ferdinand",
+  "last": "Kramer",
+  "country": "germany",
+  "born": 1898,
+  "died": 1985,
+  "verified": false
+ },
+ {
+  "id": "mart-stam",
+  "first": "Mart",
+  "last": "Stam",
+  "country": "netherlands",
+  "born": 1899,
+  "died": 1986,
+  "verified": false
+ },
+ {
+  "id": "lilly-reich",
+  "first": "Lilly",
+  "last": "Reich",
+  "country": "germany",
+  "born": 1885,
+  "died": 1947,
+  "verified": false
+ },
+ {
+  "id": "anton-lorenz",
+  "first": "Anton",
+  "last": "Lorenz",
+  "country": "hungary",
+  "verified": false
+ },
+ {
+  "id": "richard-riemerschmid",
+  "first": "Richard",
+  "last": "Riemerschmid",
+  "country": "germany",
+  "born": 1868,
+  "died": 1957,
+  "verified": false
+ },
+ {
+  "id": "peter-behrens",
+  "first": "Peter",
+  "last": "Behrens",
+  "country": "germany",
+  "born": 1868,
+  "died": 1940,
+  "verified": false
+ },
+ {
+  "id": "josef-hoffmann",
+  "first": "Josef",
+  "last": "Hoffmann",
+  "country": "austria",
+  "born": 1870,
+  "died": 1956,
+  "verified": false
+ },
+ {
+  "id": "michael-thonet",
+  "first": "Michael",
+  "last": "Thonet",
+  "country": "germany",
+  "born": 1796,
+  "died": 1871,
+  "verified": false
+ },
+ {
+  "id": "adolf-loos",
+  "first": "Adolf",
+  "last": "Loos",
+  "country": "austria",
+  "born": 1870,
+  "died": 1933,
+  "verified": false
+ },
+ {
+  "id": "oswald-haerdtl",
+  "first": "Oswald",
+  "last": "Haerdtl",
+  "country": "austria",
+  "born": 1899,
+  "died": 1959,
+  "verified": false
+ },
+ {
+  "id": "otto-wagner",
+  "first": "Otto",
+  "last": "Wagner",
+  "country": "austria",
+  "born": 1841,
+  "died": 1918,
+  "verified": false
+ },
+ {
+  "id": "koloman-moser",
+  "first": "Koloman",
+  "last": "Moser",
+  "country": "austria",
+  "born": 1868,
+  "died": 1918,
+  "verified": false
+ },
+ {
+  "id": "carl-aubock",
+  "first": "Carl",
+  "last": "Auböck",
+  "country": "austria",
+  "born": 1900,
+  "died": 1957,
+  "verified": false
+ },
+ {
+  "id": "j-t-kalmar",
+  "first": "J.T.",
+  "last": "Kalmar",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "emil-stejnar",
+  "first": "Emil",
+  "last": "Stejnar",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "rupert-nikoll",
+  "first": "Rupert",
+  "last": "Nikoll",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "franz-hagenauer",
+  "first": "Franz",
+  "last": "Hagenauer",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "karl-hagenauer",
+  "first": "Karl",
+  "last": "Hagenauer",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "roland-rainer",
+  "first": "Roland",
+  "last": "Rainer",
+  "country": "austria",
+  "born": 1910,
+  "died": 2004,
+  "verified": false
+ },
+ {
+  "id": "oskar-payer",
+  "first": "Oskar",
+  "last": "Payer",
+  "country": "austria",
+  "verified": false
+ },
+ {
+  "id": "achille-castiglioni",
+  "first": "Achille",
+  "last": "Castiglioni",
+  "country": "italy",
+  "born": 1918,
+  "died": 2002,
+  "verified": false
+ },
+ {
+  "id": "pier-giacomo-castiglioni",
+  "first": "Pier Giacomo",
+  "last": "Castiglioni",
+  "country": "italy",
+  "born": 1913,
+  "died": 1968,
+  "verified": false
+ },
+ {
+  "id": "vico-magistretti",
+  "first": "Vico",
+  "last": "Magistretti",
+  "country": "italy",
+  "born": 1920,
+  "died": 2006,
+  "verified": false
+ },
+ {
+  "id": "joe-colombo",
+  "first": "Joe",
+  "last": "Colombo",
+  "country": "italy",
+  "born": 1930,
+  "died": 1971,
+  "verified": false
+ },
+ {
+  "id": "gio-ponti",
+  "first": "Gio",
+  "last": "Ponti",
+  "country": "italy",
+  "born": 1891,
+  "died": 1979,
+  "verified": false
+ },
+ {
+  "id": "gino-sarfatti",
+  "first": "Gino",
+  "last": "Sarfatti",
+  "country": "italy",
+  "born": 1912,
+  "died": 1985,
+  "verified": false
+ },
+ {
+  "id": "gianfranco-frattini",
+  "first": "Gianfranco",
+  "last": "Frattini",
+  "country": "italy",
+  "born": 1926,
+  "died": 2004,
+  "verified": false
+ },
+ {
+  "id": "ico-parisi",
+  "first": "Ico",
+  "last": "Parisi",
+  "country": "italy",
+  "born": 1916,
+  "died": 1996,
+  "verified": false
+ },
+ {
+  "id": "franco-albini",
+  "first": "Franco",
+  "last": "Albini",
+  "country": "italy",
+  "born": 1905,
+  "died": 1977,
+  "verified": false
+ },
+ {
+  "id": "carlo-mollino",
+  "first": "Carlo",
+  "last": "Mollino",
+  "country": "italy",
+  "born": 1905,
+  "died": 1973,
+  "verified": false
+ },
+ {
+  "id": "osvaldo-borsani",
+  "first": "Osvaldo",
+  "last": "Borsani",
+  "country": "italy",
+  "born": 1911,
+  "died": 1985,
+  "verified": false
+ },
+ {
+  "id": "marco-zanuso",
+  "first": "Marco",
+  "last": "Zanuso",
+  "country": "italy",
+  "born": 1916,
+  "died": 2001,
+  "verified": false
+ },
+ {
+  "id": "ettore-sottsass",
+  "first": "Ettore",
+  "last": "Sottsass",
+  "country": "austria",
+  "born": 1917,
+  "died": 2007,
+  "verified": false
+ },
+ {
+  "id": "gae-aulenti",
+  "first": "Gae",
+  "last": "Aulenti",
+  "country": "italy",
+  "born": 1927,
+  "died": 2012,
+  "verified": false
+ },
+ {
+  "id": "mario-bellini",
+  "first": "Mario",
+  "last": "Bellini",
+  "country": "italy",
+  "born": 1935,
+  "verified": false
+ },
+ {
+  "id": "afra-scarpa",
+  "first": "Afra",
+  "last": "Scarpa",
+  "country": "italy",
+  "born": 1937,
+  "died": 2011,
+  "verified": false
+ },
+ {
+  "id": "tobia-scarpa",
+  "first": "Tobia",
+  "last": "Scarpa",
+  "country": "italy",
+  "born": 1935,
+  "verified": false
+ },
+ {
+  "id": "carlo-scarpa",
+  "first": "Carlo",
+  "last": "Scarpa",
+  "country": "italy",
+  "born": 1906,
+  "died": 1978,
+  "verified": false
+ },
+ {
+  "id": "sergio-mazza",
+  "first": "Sergio",
+  "last": "Mazza",
+  "country": "italy",
+  "born": 1931,
+  "verified": false
+ },
+ {
+  "id": "dario-tognon",
+  "first": "Dario",
+  "last": "Tognon",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "elio-martinelli",
+  "first": "Elio",
+  "last": "Martinelli",
+  "country": "italy",
+  "born": 1921,
+  "died": 2004,
+  "verified": false
+ },
+ {
+  "id": "angelo-lelli",
+  "first": "Angelo",
+  "last": "Lelli",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "angelo-mangiarotti",
+  "first": "Angelo",
+  "last": "Mangiarotti",
+  "country": "italy",
+  "born": 1921,
+  "died": 2012,
+  "verified": false
+ },
+ {
+  "id": "enzo-mari",
+  "first": "Enzo",
+  "last": "Mari",
+  "country": "italy",
+  "born": 1932,
+  "died": 2020,
+  "verified": false
+ },
+ {
+  "id": "bruno-munari",
+  "first": "Bruno",
+  "last": "Munari",
+  "country": "italy",
+  "born": 1907,
+  "died": 1998,
+  "verified": false
+ },
+ {
+  "id": "anna-castelli-ferrieri",
+  "first": "Anna",
+  "last": "Castelli Ferrieri",
+  "country": "italy",
+  "born": 1918,
+  "died": 2006,
+  "verified": false
+ },
+ {
+  "id": "giancarlo-piretti",
+  "first": "Giancarlo",
+  "last": "Piretti",
+  "country": "italy",
+  "born": 1940,
+  "verified": false
+ },
+ {
+  "id": "gaetano-pesce",
+  "first": "Gaetano",
+  "last": "Pesce",
+  "country": "italy",
+  "born": 1939,
+  "died": 2024,
+  "verified": false
+ },
+ {
+  "id": "cini-boeri",
+  "first": "Cini",
+  "last": "Boeri",
+  "country": "italy",
+  "born": 1924,
+  "died": 2020,
+  "verified": false
+ },
+ {
+  "id": "rodolfo-bonetto",
+  "first": "Rodolfo",
+  "last": "Bonetto",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "ernesto-gismondi",
+  "first": "Ernesto",
+  "last": "Gismondi",
+  "country": "italy",
+  "born": 1931,
+  "died": 2020,
+  "verified": false
+ },
+ {
+  "id": "richard-sapper",
+  "first": "Richard",
+  "last": "Sapper",
+  "country": "germany",
+  "born": 1932,
+  "died": 2015,
+  "verified": false
+ },
+ {
+  "id": "livio-castiglioni",
+  "first": "Livio",
+  "last": "Castiglioni",
+  "country": "italy",
+  "born": 1911,
+  "died": 1979,
+  "verified": false
+ },
+ {
+  "id": "flavio-poli",
+  "first": "Flavio",
+  "last": "Poli",
+  "country": "italy",
+  "born": 1900,
+  "died": 1984,
+  "verified": false
+ },
+ {
+  "id": "paolo-venini",
+  "first": "Paolo",
+  "last": "Venini",
+  "country": "italy",
+  "born": 1895,
+  "died": 1959,
+  "verified": false
+ },
+ {
+  "id": "dino-martens",
+  "first": "Dino",
+  "last": "Martens",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "paolo-buffa",
+  "first": "Paolo",
+  "last": "Buffa",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "guglielmo-ulrich",
+  "first": "Guglielmo",
+  "last": "Ulrich",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "ignazio-gardella",
+  "first": "Ignazio",
+  "last": "Gardella",
+  "country": "italy",
+  "born": 1905,
+  "died": 1999,
+  "verified": false
+ },
+ {
+  "id": "luigi-caccia-dominioni",
+  "first": "Luigi",
+  "last": "Caccia Dominioni",
+  "country": "italy",
+  "born": 1913,
+  "died": 2016,
+  "verified": false
+ },
+ {
+  "id": "gastone-rinaldi",
+  "first": "Gastone",
+  "last": "Rinaldi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "gianni-songia",
+  "first": "Gianni",
+  "last": "Songia",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "raffaella-crespi",
+  "first": "Raffaella",
+  "last": "Crespi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "willy-rizzo",
+  "first": "Willy",
+  "last": "Rizzo",
+  "country": "italy",
+  "born": 1928,
+  "died": 2013,
+  "verified": false
+ },
+ {
+  "id": "romeo-rega",
+  "first": "Romeo",
+  "last": "Rega",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "gabriella-crespi",
+  "first": "Gabriella",
+  "last": "Crespi",
+  "country": "italy",
+  "born": 1922,
+  "died": 2017,
+  "verified": false
+ },
+ {
+  "id": "aldo-tura",
+  "first": "Aldo",
+  "last": "Tura",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "piero-fornasetti",
+  "first": "Piero",
+  "last": "Fornasetti",
+  "country": "italy",
+  "born": 1913,
+  "died": 1988,
+  "verified": false
+ },
+ {
+  "id": "alessandro-mendini",
+  "first": "Alessandro",
+  "last": "Mendini",
+  "country": "italy",
+  "born": 1931,
+  "died": 2019,
+  "verified": false
+ },
+ {
+  "id": "michele-de-lucchi",
+  "first": "Michele",
+  "last": "De Lucchi",
+  "country": "italy",
+  "born": 1951,
+  "verified": false
+ },
+ {
+  "id": "marco-zanini",
+  "first": "Marco",
+  "last": "Zanini",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "giotto-stoppino",
+  "first": "Giotto",
+  "last": "Stoppino",
+  "country": "italy",
+  "born": 1926,
+  "died": 2011,
+  "verified": false
+ },
+ {
+  "id": "goffredo-reggiani",
+  "first": "Goffredo",
+  "last": "Reggiani",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "carlo-nason",
+  "first": "Carlo",
+  "last": "Nason",
+  "country": "italy",
+  "born": 1935,
+  "verified": false
+ },
+ {
+  "id": "toni-zuccheri",
+  "first": "Toni",
+  "last": "Zuccheri",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "max-ingrand",
+  "first": "Max",
+  "last": "Ingrand",
+  "country": "france",
+  "born": 1908,
+  "died": 1969,
+  "verified": false
+ },
+ {
+  "id": "pietro-chiesa",
+  "first": "Pietro",
+  "last": "Chiesa",
+  "country": "italy",
+  "born": 1892,
+  "died": 1948,
+  "verified": false
+ },
+ {
+  "id": "franco-campo",
+  "first": "Franco",
+  "last": "Campo",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "carlo-graffi",
+  "first": "Carlo",
+  "last": "Graffi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "carlo-de-carli",
+  "first": "Carlo",
+  "last": "de Carli",
+  "country": "italy",
+  "born": 1910,
+  "died": 1999,
+  "verified": false
+ },
+ {
+  "id": "silvio-coppola",
+  "first": "Silvio",
+  "last": "Coppola",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "gianni-celada",
+  "first": "Gianni",
+  "last": "Celada",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "guido-faleschini",
+  "first": "Guido",
+  "last": "Faleschini",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "mario-marenco",
+  "first": "Mario",
+  "last": "Marenco",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "giovanni-offredi",
+  "first": "Giovanni",
+  "last": "Offredi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "claudio-salocchi",
+  "first": "Claudio",
+  "last": "Salocchi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "luciano-frigerio",
+  "first": "Luciano",
+  "last": "Frigerio",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "franco-bettonica",
+  "first": "Franco",
+  "last": "Bettonica",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "harvey-guzzini",
+  "first": "Harvey",
+  "last": "Guzzini",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "luigi-massoni",
+  "first": "Luigi",
+  "last": "Massoni",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "superstudio",
+  "first": "",
+  "last": "Superstudio",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "archizoom-associati",
+  "first": "",
+  "last": "Archizoom Associati",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "lella-vignelli",
+  "first": "Lella",
+  "last": "Vignelli",
+  "country": "italy",
+  "born": 1934,
+  "died": 2016,
+  "verified": false
+ },
+ {
+  "id": "massimo-vignelli",
+  "first": "Massimo",
+  "last": "Vignelli",
+  "country": "italy",
+  "born": 1931,
+  "died": 2014,
+  "verified": false
+ },
+ {
+  "id": "ennio-chiggio",
+  "first": "Ennio",
+  "last": "Chiggio",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "emma-gismondi-schweinberger",
+  "first": "Emma Gismondi",
+  "last": "Schweinberger",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "fabio-lenci",
+  "first": "Fabio",
+  "last": "Lenci",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "alberto-rosselli",
+  "first": "Alberto",
+  "last": "Rosselli",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "roberto-matta",
+  "first": "Roberto",
+  "last": "Matta",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "de-pas-durbino-lomazzi",
+  "first": "",
+  "last": "De Pas D'Urbino Lomazzi",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "giuseppe-ostuni",
+  "first": "Giuseppe",
+  "last": "Ostuni",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "tito-agnoli",
+  "first": "Tito",
+  "last": "Agnoli",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "ilmari-lappalainen",
+  "first": "Ilmari",
+  "last": "Lappalainen",
+  "country": "finland",
+  "verified": false
+ },
+ {
+  "id": "nanda-vigo",
+  "first": "Nanda",
+  "last": "Vigo",
+  "country": "italy",
+  "born": 1936,
+  "died": 2020,
+  "verified": false
+ },
+ {
+  "id": "maria-pergay",
+  "first": "Maria",
+  "last": "Pergay",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "guido-gambone",
+  "first": "Guido",
+  "last": "Gambone",
+  "country": "italy",
+  "born": 1909,
+  "died": 1969,
+  "verified": false
+ },
+ {
+  "id": "marcello-fantoni",
+  "first": "Marcello",
+  "last": "Fantoni",
+  "country": "italy",
+  "born": 1915,
+  "died": 2011,
+  "verified": false
+ },
+ {
+  "id": "alvino-bagni",
+  "first": "Alvino",
+  "last": "Bagni",
+  "country": "italy",
+  "verified": false
+ },
+ {
+  "id": "ercole-barovier",
+  "first": "Ercole",
+  "last": "Barovier",
+  "country": "italy",
+  "born": 1889,
+  "died": 1974,
+  "verified": false
+ },
+ {
+  "id": "cees-braakman",
+  "first": "Cees",
+  "last": "Braakman",
+  "country": "netherlands",
+  "born": 1917,
+  "died": 1995,
+  "verified": false
+ },
+ {
+  "id": "martin-visser",
+  "first": "Martin",
+  "last": "Visser",
+  "country": "netherlands",
+  "born": 1922,
+  "died": 2009,
+  "verified": false
+ },
+ {
+  "id": "willem-hendrik-gispen",
+  "first": "Willem Hendrik",
+  "last": "Gispen",
+  "country": "netherlands",
+  "born": 1890,
+  "died": 1981,
+  "verified": false
+ },
+ {
+  "id": "andre-cordemeijer",
+  "first": "André",
+  "last": "Cordemeijer",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "friso-kramer",
+  "first": "Friso",
+  "last": "Kramer",
+  "country": "netherlands",
+  "born": 1922,
+  "died": 2019,
+  "verified": false
+ },
+ {
+  "id": "wim-rietveld",
+  "first": "Wim",
+  "last": "Rietveld",
+  "country": "netherlands",
+  "born": 1924,
+  "died": 1985,
+  "verified": false
+ },
+ {
+  "id": "gerrit-rietveld",
+  "first": "Gerrit",
+  "last": "Rietveld",
+  "country": "netherlands",
+  "born": 1888,
+  "died": 1964,
+  "verified": false
+ },
+ {
+  "id": "louis-van-teeffelen",
+  "first": "Louis",
+  "last": "van Teeffelen",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "kho-liang-ie",
+  "first": "",
+  "last": "Kho Liang Ie",
+  "country": "indonesia",
+  "born": 1927,
+  "died": 1975,
+  "verified": false
+ },
+ {
+  "id": "geoffrey-harcourt",
+  "first": "Geoffrey",
+  "last": "Harcourt",
+  "country": "united-kingdom",
+  "born": 1935,
+  "verified": false
+ },
+ {
+  "id": "louis-kalff",
+  "first": "Louis",
+  "last": "Kalff",
+  "country": "netherlands",
+  "born": 1897,
+  "died": 1976,
+  "verified": false
+ },
+ {
+  "id": "j-j-m-hoogervorst",
+  "first": "J.J.M.",
+  "last": "Hoogervorst",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "rob-parry",
+  "first": "Rob",
+  "last": "Parry",
+  "country": "netherlands",
+  "born": 1925,
+  "died": 2023,
+  "verified": false
+ },
+ {
+  "id": "coen-de-vries",
+  "first": "Coen",
+  "last": "de Vries",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "hein-salomonson",
+  "first": "Hein",
+  "last": "Salomonson",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "benno-premsela",
+  "first": "Benno",
+  "last": "Premsela",
+  "country": "netherlands",
+  "born": 1920,
+  "died": 1997,
+  "verified": false
+ },
+ {
+  "id": "aldo-van-den-nieuwelaar",
+  "first": "Aldo",
+  "last": "van den Nieuwelaar",
+  "country": "netherlands",
+  "born": 1944,
+  "died": 2010,
+  "verified": false
+ },
+ {
+  "id": "gijs-van-der-sluis",
+  "first": "Gijs",
+  "last": "van der Sluis",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "theo-ruth",
+  "first": "Theo",
+  "last": "Ruth",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "dirk-van-sliedregt",
+  "first": "Dirk",
+  "last": "van Sliedregt",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "jan-des-bouvrie",
+  "first": "Jan",
+  "last": "des Bouvrie",
+  "country": "netherlands",
+  "born": 1942,
+  "died": 2020,
+  "verified": false
+ },
+ {
+  "id": "gerard-van-den-berg",
+  "first": "Gerard",
+  "last": "van den Berg",
+  "country": "netherlands",
+  "born": 1947,
+  "verified": false
+ },
+ {
+  "id": "frans-schrofer",
+  "first": "Frans",
+  "last": "Schrofer",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "arnold-bode",
+  "first": "Arnold",
+  "last": "Bode",
+  "country": "germany",
+  "verified": false
+ },
+ {
+  "id": "hendrik-wouda",
+  "first": "Hendrik",
+  "last": "Wouda",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "andries-dirk-copier",
+  "first": "Andries Dirk",
+  "last": "Copier",
+  "country": "netherlands",
+  "born": 1901,
+  "died": 1991,
+  "verified": false
+ },
+ {
+  "id": "floris-meydam",
+  "first": "Floris",
+  "last": "Meydam",
+  "country": "netherlands",
+  "born": 1919,
+  "died": 2011,
+  "verified": false
+ },
+ {
+  "id": "constant-nieuwenhuys",
+  "first": "Constant",
+  "last": "Nieuwenhuys",
+  "country": "netherlands",
+  "born": 1920,
+  "died": 2005,
+  "verified": false
+ },
+ {
+  "id": "cor-alons",
+  "first": "Cor",
+  "last": "Alons",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "pieter-de-bruyne",
+  "first": "Pieter",
+  "last": "De Bruyne",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "tjerk-reijenga",
+  "first": "Tjerk",
+  "last": "Reijenga",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "ruud-jan-kokke",
+  "first": "Ruud Jan",
+  "last": "Kokke",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "alfred-hendrickx",
+  "first": "Alfred",
+  "last": "Hendrickx",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "rudi-verelst",
+  "first": "Rudi",
+  "last": "Verelst",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "janine-abraham",
+  "first": "Janine",
+  "last": "Abraham",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "rob-eckhardt",
+  "first": "Rob",
+  "last": "Eckhardt",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "jan-van-grunsven",
+  "first": "Jan",
+  "last": "van Grunsven",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "karel-boonzaaijer",
+  "first": "Karel",
+  "last": "Boonzaaijer",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "dick-spierenburg",
+  "first": "Dick",
+  "last": "Spierenburg",
+  "country": "netherlands",
+  "verified": false
+ },
+ {
+  "id": "hans-bellmann",
+  "first": "Hans",
+  "last": "Bellmann",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "jules-wabbes",
+  "first": "Jules",
+  "last": "Wabbes",
+  "country": "belgium",
+  "born": 1919,
+  "died": 1974,
+  "verified": false
+ },
+ {
+  "id": "willy-van-der-meeren",
+  "first": "Willy",
+  "last": "Van Der Meeren",
+  "country": "belgium",
+  "born": 1923,
+  "died": 2002,
+  "verified": false
+ },
+ {
+  "id": "emiel-veranneman",
+  "first": "Emiel",
+  "last": "Veranneman",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "alfred-altherr",
+  "first": "Alfred",
+  "last": "Altherr",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "henry-van-de-velde",
+  "first": "Henry",
+  "last": "van de Velde",
+  "country": "belgium",
+  "born": 1863,
+  "died": 1957,
+  "verified": false
+ },
+ {
+  "id": "gustave-serrurier-bovy",
+  "first": "Gustave",
+  "last": "Serrurier-Bovy",
+  "country": "belgium",
+  "born": 1858,
+  "died": 1910,
+  "verified": false
+ },
+ {
+  "id": "victor-horta",
+  "first": "Victor",
+  "last": "Horta",
+  "country": "belgium",
+  "born": 1861,
+  "died": 1947,
+  "verified": false
+ },
+ {
+  "id": "jos-de-mey",
+  "first": "Jos",
+  "last": "De Mey",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "maarten-van-severen",
+  "first": "Maarten",
+  "last": "Van Severen",
+  "country": "belgium",
+  "born": 1956,
+  "died": 2005,
+  "verified": false
+ },
+ {
+  "id": "ado-chale",
+  "first": "Ado",
+  "last": "Chale",
+  "country": "belgium",
+  "born": 1928,
+  "verified": false
+ },
+ {
+  "id": "christophe-gevers",
+  "first": "Christophe",
+  "last": "Gevers",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "renaat-braem",
+  "first": "Renaat",
+  "last": "Braem",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "louis-drimmer",
+  "first": "Louis",
+  "last": "Drimmer",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "rogier-vandeweghe",
+  "first": "Rogier",
+  "last": "Vandeweghe",
+  "country": "belgium",
+  "verified": false
+ },
+ {
+  "id": "pierre-paulin",
+  "first": "Pierre",
+  "last": "Paulin",
+  "country": "france",
+  "born": 1927,
+  "died": 2009,
+  "verified": false
+ },
+ {
+  "id": "le-corbusier",
+  "first": "",
+  "last": "Le Corbusier",
+  "country": "switzerland",
+  "born": 1887,
+  "died": 1965,
+  "verified": false
+ },
+ {
+  "id": "pierre-jeanneret",
+  "first": "Pierre",
+  "last": "Jeanneret",
+  "country": "switzerland",
+  "born": 1896,
+  "died": 1967,
+  "verified": false
+ },
+ {
+  "id": "charlotte-perriand",
+  "first": "Charlotte",
+  "last": "Perriand",
+  "country": "france",
+  "born": 1903,
+  "died": 1999,
+  "verified": false
+ },
+ {
+  "id": "jean-prouve",
+  "first": "Jean",
+  "last": "Prouvé",
+  "country": "france",
+  "born": 1901,
+  "died": 1984,
+  "verified": false
+ },
+ {
+  "id": "serge-mouille",
+  "first": "Serge",
+  "last": "Mouille",
+  "country": "france",
+  "born": 1922,
+  "died": 1988,
+  "verified": false
+ },
+ {
+  "id": "olivier-mourgue",
+  "first": "Olivier",
+  "last": "Mourgue",
+  "country": "france",
+  "born": 1939,
+  "verified": false
+ },
+ {
+  "id": "pierre-guariche",
+  "first": "Pierre",
+  "last": "Guariche",
+  "country": "france",
+  "born": 1926,
+  "died": 1995,
+  "verified": false
+ },
+ {
+  "id": "pierre-chapo",
+  "first": "Pierre",
+  "last": "Chapo",
+  "country": "france",
+  "born": 1927,
+  "died": 1987,
+  "verified": false
+ },
+ {
+  "id": "mathieu-mategot",
+  "first": "Mathieu",
+  "last": "Matégot",
+  "country": "hungary",
+  "born": 1910,
+  "died": 2001,
+  "verified": false
+ },
+ {
+  "id": "jean-royere",
+  "first": "Jean",
+  "last": "Royère",
+  "country": "france",
+  "born": 1902,
+  "died": 1981,
+  "verified": false
+ },
+ {
+  "id": "jacques-adnet",
+  "first": "Jacques",
+  "last": "Adnet",
+  "country": "france",
+  "born": 1900,
+  "died": 1984,
+  "verified": false
+ },
+ {
+  "id": "roger-capron",
+  "first": "Roger",
+  "last": "Capron",
+  "country": "france",
+  "born": 1922,
+  "died": 2006,
+  "verified": false
+ },
+ {
+  "id": "philippe-starck",
+  "first": "Philippe",
+  "last": "Starck",
+  "country": "france",
+  "born": 1949,
+  "verified": false
+ },
+ {
+  "id": "roger-tallon",
+  "first": "Roger",
+  "last": "Tallon",
+  "country": "france",
+  "born": 1929,
+  "died": 2011,
+  "verified": false
+ },
+ {
+  "id": "rene-jean-caillette",
+  "first": "René-Jean",
+  "last": "Caillette",
+  "country": "france",
+  "born": 1919,
+  "died": 2004,
+  "verified": false
+ },
+ {
+  "id": "joseph-andre-motte",
+  "first": "Joseph-André",
+  "last": "Motte",
+  "country": "france",
+  "born": 1925,
+  "died": 2013,
+  "verified": false
+ },
+ {
+  "id": "alain-richard",
+  "first": "Alain",
+  "last": "Richard",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "robert-debbeche",
+  "first": "Robert",
+  "last": "Debbèche",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "jacques-biny",
+  "first": "Jacques",
+  "last": "Biny",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "michel-ducaroy",
+  "first": "Michel",
+  "last": "Ducaroy",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "bernard-govin",
+  "first": "Bernard",
+  "last": "Govin",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "marc-held",
+  "first": "Marc",
+  "last": "Held",
+  "country": "france",
+  "born": 1932,
+  "verified": false
+ },
+ {
+  "id": "michel-mortier",
+  "first": "Michel",
+  "last": "Mortier",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "marcel-gascoin",
+  "first": "Marcel",
+  "last": "Gascoin",
+  "country": "france",
+  "born": 1907,
+  "died": 1986,
+  "verified": false
+ },
+ {
+  "id": "eileen-gray",
+  "first": "Eileen",
+  "last": "Gray",
+  "country": "ireland",
+  "born": 1878,
+  "died": 1976,
+  "verified": false
+ },
+ {
+  "id": "pierre-cardin",
+  "first": "Pierre",
+  "last": "Cardin",
+  "country": "italy",
+  "born": 1922,
+  "died": 2020,
+  "verified": false
+ },
+ {
+  "id": "guy-lefevre",
+  "first": "Guy",
+  "last": "Lefevre",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "jean-claude-mahey",
+  "first": "Jean-Claude",
+  "last": "Mahey",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "kwok-hoi-chan",
+  "first": "Kwok Hoi",
+  "last": "Chan",
+  "country": "china",
+  "verified": false
+ },
+ {
+  "id": "yonel-lebovici",
+  "first": "Yonel",
+  "last": "Lebovici",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "georges-jouve",
+  "first": "Georges",
+  "last": "Jouve",
+  "country": "france",
+  "born": 1910,
+  "died": 1964,
+  "verified": false
+ },
+ {
+  "id": "jacques-blin",
+  "first": "Jacques",
+  "last": "Blin",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "robert-mallet-stevens",
+  "first": "Robert",
+  "last": "Mallet-Stevens",
+  "country": "france",
+  "born": 1886,
+  "died": 1945,
+  "verified": false
+ },
+ {
+  "id": "rene-herbst",
+  "first": "René",
+  "last": "Herbst",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "jacques-emile-ruhlmann",
+  "first": "Jacques-Émile",
+  "last": "Ruhlmann",
+  "country": "france",
+  "born": 1879,
+  "died": 1933,
+  "verified": false
+ },
+ {
+  "id": "jules-leleu",
+  "first": "Jules",
+  "last": "Leleu",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "andre-sornay",
+  "first": "André",
+  "last": "Sornay",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "christian-durupt",
+  "first": "Christian",
+  "last": "Durupt",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "xavier-pauchard",
+  "first": "Xavier",
+  "last": "Pauchard",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "rene-lalique",
+  "first": "René",
+  "last": "Lalique",
+  "country": "france",
+  "born": 1860,
+  "died": 1945,
+  "verified": false
+ },
+ {
+  "id": "louis-sognot",
+  "first": "Louis",
+  "last": "Sognot",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "jacques-hitier",
+  "first": "Jacques",
+  "last": "Hitier",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "willy-guhl",
+  "first": "Willy",
+  "last": "Guhl",
+  "country": "switzerland",
+  "born": 1915,
+  "died": 2004,
+  "verified": false
+ },
+ {
+  "id": "maurice-pre",
+  "first": "Maurice",
+  "last": "Pré",
+  "country": "france",
+  "verified": false
+ },
+ {
+  "id": "max-bill",
+  "first": "Max",
+  "last": "Bill",
+  "country": "switzerland",
+  "born": 1908,
+  "died": 1994,
+  "verified": false
+ },
+ {
+  "id": "hans-coray",
+  "first": "Hans",
+  "last": "Coray",
+  "country": "switzerland",
+  "born": 1906,
+  "died": 1991,
+  "verified": false
+ },
+ {
+  "id": "hans-eichenberger",
+  "first": "Hans",
+  "last": "Eichenberger",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "robert-haussmann",
+  "first": "Robert",
+  "last": "Haussmann",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "trix-haussmann",
+  "first": "Trix",
+  "last": "Haussmann",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "fritz-haller",
+  "first": "Fritz",
+  "last": "Haller",
+  "country": "switzerland",
+  "born": 1924,
+  "died": 2012,
+  "verified": false
+ },
+ {
+  "id": "bruno-rey",
+  "first": "Bruno",
+  "last": "Rey",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "werner-max-moser",
+  "first": "Werner Max",
+  "last": "Moser",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "ubald-klug",
+  "first": "Ubald",
+  "last": "Klug",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "dieter-waeckerlin",
+  "first": "Dieter",
+  "last": "Waeckerlin",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "kurt-thut",
+  "first": "Kurt",
+  "last": "Thut",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "rico-baltensweiler",
+  "first": "Rico",
+  "last": "Baltensweiler",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "rosmarie-baltensweiler",
+  "first": "Rosmarie",
+  "last": "Baltensweiler",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "alfred-roth",
+  "first": "Alfred",
+  "last": "Roth",
+  "country": "switzerland",
+  "verified": false
+ },
+ {
+  "id": "robin-day",
+  "first": "Robin",
+  "last": "Day",
+  "country": "united-kingdom",
+  "born": 1915,
+  "died": 2010,
+  "verified": false
+ },
+ {
+  "id": "lucienne-day",
+  "first": "Lucienne",
+  "last": "Day",
+  "country": "united-kingdom",
+  "born": 1917,
+  "died": 2010,
+  "verified": false
+ },
+ {
+  "id": "lucian-ercolani",
+  "first": "Lucian",
+  "last": "Ercolani",
+  "country": "italy",
+  "born": 1888,
+  "died": 1976,
+  "verified": false
+ },
+ {
+  "id": "ernest-race",
+  "first": "Ernest",
+  "last": "Race",
+  "country": "united-kingdom",
+  "born": 1913,
+  "died": 1964,
+  "verified": false
+ },
+ {
+  "id": "robert-heritage",
+  "first": "Robert",
+  "last": "Heritage",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "victor-wilkins",
+  "first": "Victor",
+  "last": "Wilkins",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "donald-gomme",
+  "first": "Donald",
+  "last": "Gomme",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "george-carwardine",
+  "first": "George",
+  "last": "Carwardine",
+  "country": "united-kingdom",
+  "born": 1887,
+  "died": 1947,
+  "verified": false
+ },
+ {
+  "id": "terence-conran",
+  "first": "Terence",
+  "last": "Conran",
+  "country": "united-kingdom",
+  "born": 1931,
+  "died": 2020,
+  "verified": false
+ },
+ {
+  "id": "peter-nelson",
+  "first": "Peter",
+  "last": "Nelson",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "geoffrey-baxter",
+  "first": "Geoffrey",
+  "last": "Baxter",
+  "country": "united-kingdom",
+  "born": 1922,
+  "died": 1995,
+  "verified": false
+ },
+ {
+  "id": "gerald-benney",
+  "first": "Gerald",
+  "last": "Benney",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "david-mellor",
+  "first": "David",
+  "last": "Mellor",
+  "country": "united-kingdom",
+  "born": 1930,
+  "died": 2009,
+  "verified": false
+ },
+ {
+  "id": "rodney-kinsman",
+  "first": "Rodney",
+  "last": "Kinsman",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "john-and-sylvia-reid",
+  "first": "",
+  "last": "John & Sylvia Reid",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "gordon-russell",
+  "first": "Gordon",
+  "last": "Russell",
+  "country": "united-kingdom",
+  "born": 1892,
+  "died": 1980,
+  "verified": false
+ },
+ {
+  "id": "richard-hornby",
+  "first": "Richard",
+  "last": "Hornby",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "gerald-summers",
+  "first": "Gerald",
+  "last": "Summers",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "wells-coates",
+  "first": "Wells",
+  "last": "Coates",
+  "country": "canada",
+  "verified": false
+ },
+ {
+  "id": "jack-pritchard",
+  "first": "Jack",
+  "last": "Pritchard",
+  "country": "united-kingdom",
+  "verified": false
+ },
+ {
+  "id": "rajmund-teofil-halas",
+  "first": "Rajmund Teofil",
+  "last": "Hałas",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "jozef-chierowski",
+  "first": "Józef",
+  "last": "Chierowski",
+  "country": "poland",
+  "born": 1927,
+  "died": 2007,
+  "verified": false
+ },
+ {
+  "id": "zbigniew-horbowy",
+  "first": "Zbigniew",
+  "last": "Horbowy",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "jan-sylwester-drost",
+  "first": "Jan Sylwester",
+  "last": "Drost",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "eryka-trzewik-drost",
+  "first": "Eryka",
+  "last": "Trzewik-Drost",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "lubomir-tomaszewski",
+  "first": "Lubomir",
+  "last": "Tomaszewski",
+  "country": "poland",
+  "born": 1923,
+  "died": 2018,
+  "verified": false
+ },
+ {
+  "id": "maria-chomentowska",
+  "first": "Maria",
+  "last": "Chomentowska",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "teresa-kruszewska",
+  "first": "Teresa",
+  "last": "Kruszewska",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "roman-modzelewski",
+  "first": "Roman",
+  "last": "Modzelewski",
+  "country": "poland",
+  "born": 1912,
+  "died": 1997,
+  "verified": false
+ },
+ {
+  "id": "edmund-homa",
+  "first": "Edmund",
+  "last": "Homa",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "mieczyslaw-puchala",
+  "first": "Mieczysław",
+  "last": "Puchała",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "hanna-lis",
+  "first": "Hanna",
+  "last": "Lis",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "marian-grabinski",
+  "first": "Marian",
+  "last": "Grabiński",
+  "country": "poland",
+  "verified": false
+ },
+ {
+  "id": "niko-kralj",
+  "first": "Niko",
+  "last": "Kralj",
+  "country": "yugoslavia",
+  "born": 1920,
+  "died": 2013,
+  "verified": false
+ },
+ {
+  "id": "bernardo-bernardi",
+  "first": "Bernardo",
+  "last": "Bernardi",
+  "country": "yugoslavia",
+  "verified": false
+ },
+ {
+  "id": "vjenceslav-richter",
+  "first": "Vjenceslav",
+  "last": "Richter",
+  "country": "yugoslavia",
+  "born": 1917,
+  "died": 2002,
+  "verified": false
+ },
+ {
+  "id": "lajos-kozma",
+  "first": "Lajos",
+  "last": "Kozma",
+  "country": "hungary",
+  "born": 1884,
+  "died": 1948,
+  "verified": false
+ },
+ {
+  "id": "miguel-mila",
+  "first": "Miguel",
+  "last": "Milá",
+  "country": "spain",
+  "born": 1931,
+  "died": 2024,
+  "verified": false
+ },
+ {
+  "id": "antoni-gaudi",
+  "first": "Antoni",
+  "last": "Gaudí",
+  "country": "spain",
+  "born": 1852,
+  "died": 1926,
+  "verified": false
+ },
+ {
+  "id": "tomas-diaz-magro",
+  "first": "Tomás Díaz",
+  "last": "Magro",
+  "country": "spain",
+  "verified": false
+ },
+ {
+  "id": "antoni-bonet",
+  "first": "Antoni",
+  "last": "Bonet",
+  "country": "spain",
+  "verified": false
+ },
+ {
+  "id": "charles-eames",
+  "first": "Charles",
+  "last": "Eames",
+  "country": "usa",
+  "born": 1907,
+  "died": 1978,
+  "verified": false
+ },
+ {
+  "id": "ray-eames",
+  "first": "Ray",
+  "last": "Eames",
+  "country": "usa",
+  "born": 1912,
+  "died": 1988,
+  "verified": false
+ },
+ {
+  "id": "george-nelson",
+  "first": "George",
+  "last": "Nelson",
+  "country": "usa",
+  "born": 1908,
+  "died": 1986,
+  "verified": false
+ },
+ {
+  "id": "eero-saarinen",
+  "first": "Eero",
+  "last": "Saarinen",
+  "country": "finland",
+  "born": 1910,
+  "died": 1961,
+  "verified": false
+ },
+ {
+  "id": "harry-bertoia",
+  "first": "Harry",
+  "last": "Bertoia",
+  "country": "italy",
+  "born": 1915,
+  "died": 1978,
+  "verified": false
+ },
+ {
+  "id": "florence-knoll",
+  "first": "Florence",
+  "last": "Knoll",
+  "country": "usa",
+  "born": 1917,
+  "died": 2019,
+  "verified": false
+ },
+ {
+  "id": "isamu-noguchi",
+  "first": "Isamu",
+  "last": "Noguchi",
+  "country": "usa",
+  "born": 1904,
+  "died": 1988,
+  "verified": false
+ },
+ {
+  "id": "warren-platner",
+  "first": "Warren",
+  "last": "Platner",
+  "country": "usa",
+  "born": 1919,
+  "died": 2006,
+  "verified": false
+ },
+ {
+  "id": "edward-j-wormley",
+  "first": "Edward J.",
+  "last": "Wormley",
+  "country": "usa",
+  "born": 1907,
+  "died": 1995,
+  "verified": false
+ },
+ {
+  "id": "milo-baughman",
+  "first": "Milo",
+  "last": "Baughman",
+  "country": "usa",
+  "born": 1923,
+  "died": 2003,
+  "verified": false
+ },
+ {
+  "id": "paul-mccobb",
+  "first": "Paul",
+  "last": "McCobb",
+  "country": "usa",
+  "born": 1917,
+  "died": 1969,
+  "verified": false
+ },
+ {
+  "id": "man-ray",
+  "first": "Man",
+  "last": "Ray",
+  "country": "usa",
+  "born": 1890,
+  "died": 1976,
+  "verified": false
+ },
+ {
+  "id": "charles-pollock",
+  "first": "Charles",
+  "last": "Pollock",
+  "country": "usa",
+  "verified": false
+ },
+ {
+  "id": "don-knorr",
+  "first": "Don",
+  "last": "Knorr",
+  "country": "usa",
+  "verified": false
+ },
+ {
+  "id": "vladimir-kagan",
+  "first": "Vladimir",
+  "last": "Kagan",
+  "country": "germany",
+  "born": 1927,
+  "died": 2016,
+  "verified": false
+ },
+ {
+  "id": "george-nakashima",
+  "first": "George",
+  "last": "Nakashima",
+  "country": "usa",
+  "born": 1905,
+  "died": 1990,
+  "verified": false
+ },
+ {
+  "id": "sergio-rodrigues",
+  "first": "Sergio",
+  "last": "Rodrigues",
+  "country": "brazil",
+  "born": 1927,
+  "died": 2014,
+  "verified": false
+ },
+ {
+  "id": "percival-lafer",
+  "first": "Percival",
+  "last": "Lafer",
+  "country": "brazil",
+  "verified": false
+ },
+ {
+  "id": "jorge-zalszupin",
+  "first": "Jorge",
+  "last": "Zalszupin",
+  "country": "poland",
+  "born": 1922,
+  "died": 2020,
+  "verified": false
+ },
+ {
+  "id": "lina-bo-bardi",
+  "first": "Lina",
+  "last": "Bo Bardi",
+  "country": "italy",
+  "born": 1914,
+  "died": 1992,
+  "verified": false
+ },
+ {
+  "id": "jean-gillon",
+  "first": "Jean",
+  "last": "Gillon",
+  "country": "brazil",
+  "verified": false
+ },
+ {
+  "id": "sori-yanagi",
+  "first": "Sori",
+  "last": "Yanagi",
+  "country": "japan",
+  "born": 1915,
+  "died": 2011,
+  "verified": false
+ },
+ {
+  "id": "shiro-kuramata",
+  "first": "Shiro",
+  "last": "Kuramata",
+  "country": "japan",
+  "born": 1934,
+  "died": 1991,
+  "verified": false
+ },
+ {
+  "id": "isamu-kenmochi",
+  "first": "Isamu",
+  "last": "Kenmochi",
+  "country": "japan",
+  "verified": false
+ }
+]
