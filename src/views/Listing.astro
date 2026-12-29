@@ -1,0 +1,46 @@
+---
+import type { Lang } from '../data/types';
+import Card from '../components/Card.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { categories, decades, origins } from '../data/taxonomy';
+import { designers, manufacturers } from '../data/makers';
+import { categoryPath, decadeLabel, inCategory, productsInDecade } from '../lib/catalog';
+import { ui } from '../lib/i18n';
+import { listingProducts } from '../lib/meta';
+import { href } from '../lib/routes';
+import type { Crumb } from '../lib/seo';
+const { lang, view, id, crumbs, heading } = Astro.props as { lang: Lang; view: string; id?: string; crumbs: Crumb[]; heading: string };
+const t = ui[lang];
+const items = listingProducts(view, id);
+const full = view === 'catalog';
+const group = view === 'category' ? (categories.find((g) => g.id === id) ?? categoryPath(id!).group) : undefined;
+const pills = view === 'catalog' ? categories : group?.children ?? [];
+---
+<div class="wrap">
+  <header class="page-head"><Crumbs items={crumbs} /><h1>{heading}</h1></header>
+  {pills.length > 0 && (
+    <nav class="pills" aria-label={t.categories} style="margin-bottom:20px">
+      {group && <a class="pill" href={href(lang, 'category', group.id)} aria-current={id === group.id ? 'page' : undefined}>{t.all} <small>{inCategory(group).length}</small></a>}
+      {pills.map((c) => <a class="pill" href={href(lang, 'category', c.id)} aria-current={id === c.id ? 'page' : undefined}>{c.name[lang]} <small>{inCategory(c).length}</small></a>)}
+    </nav>
+  )}
+  {view === 'period' && <nav class="pills" aria-label={t.period} style="margin-bottom:20px">{decades.map((d) => <a class="pill" href={href(lang, 'period', String(d))} aria-current={id === String(d) ? 'page' : undefined}>{decadeLabel(d, lang)} <small>{productsInDecade(d).length}</small></a>)}</nav>}
+  {view === 'country' && <nav class="pills" aria-label={t.origin} style="margin-bottom:20px">{origins.map((o) => <a class="pill" href={href(lang, 'country', o.id)} aria-current={id === o.id ? 'page' : undefined}>{o.name[lang]}</a>)}</nav>}
+  {full && (
+    <form class="filters" id="filters" role="search">
+      <label class="field">{t.search}<input type="search" name="q" placeholder={t.searchHint} autocomplete="off" /></label>
+      <label class="field">{t.category}<select name="category"><option value="">{t.any}</option>{categories.map((g) => <optgroup label={g.name[lang]}><option value={g.id}>{g.name[lang]}: {t.any.toLowerCase()}</option>{g.children!.map((c) => <option value={c.id}>{c.name[lang]}</option>)}</optgroup>)}</select></label>
+      <label class="field">{t.designer}<select name="designer"><option value="">{t.any}</option>{[...designers].sort((a, b) => a.last.localeCompare(b.last, lang)).map((d) => <option value={d.id}>{d.last} {d.first}</option>)}</select></label>
+      <label class="field">{t.manufacturer}<select name="manufacturer"><option value="">{t.any}</option>{[...manufacturers].sort((a, b) => a.name.localeCompare(b.name, lang)).map((m) => <option value={m.id}>{m.name}</option>)}</select></label>
+      <label class="field">{t.period}<select name="period"><option value="">{t.any}</option>{decades.map((d) => <option value={d}>{decadeLabel(d, lang)}</option>)}</select></label>
+      <label class="field">{t.origin}<select name="country"><option value="">{t.any}</option>{origins.map((o) => <option value={o.id}>{o.name[lang]}</option>)}</select></label>
+      <label class="field">{t.availability}<select name="sale"><option value="">{t.any}</option><option value="1">{t.available}</option><option value="0">{t.notAvailable}</option></select></label>
+    </form>
+    <div class="status"><p aria-live="polite">{t.results}: <span id="count">{items.length}</span></p><button class="link" id="reset" type="button" hidden>{t.reset}</button></div>
+  )}
+  {items.length > 0
+    ? <ul class="shelf" id="list">{items.map((p, i) => <Card lang={lang} p={p} eager={i < 4} />)}</ul>
+    : <div class="empty"><p>{t.emptyCategory}</p><a class="btn" href={href(lang, 'catalog')}>{t.browse}</a></div>}
+  <p class="empty" id="none" hidden>{t.noResults}</p>
+</div>
+{full && <script>import '../scripts/catalog';</script>}

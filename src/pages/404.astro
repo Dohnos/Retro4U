@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ui } from '../lib/i18n';
+import { href } from '../lib/routes';
+const t = ui.en;
+---
+<Layout lang="en" title={t.notFound} description={t.notFoundText}>
+  <div class="wrap"><div class="page-head"><h1>{t.notFound}</h1><p>{t.notFoundText}</p><div class="btns"><a class="btn" href={href('en', 'catalog')}>{t.browse}</a><a class="btn ghost" href={href('cs', 'catalog')} lang="cs">{ui.cs.browse}</a></div></div></div>
+</Layout>

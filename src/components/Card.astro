@@ -1,0 +1,35 @@
+---
+import type { Lang, Product } from '../data/types';
+import { categoryPath, demandsFor, designerNames, offersFor } from '../lib/catalog';
+import { money, ui } from '../lib/i18n';
+import { pictures } from '../lib/images';
+import { href } from '../lib/routes';
+interface Props { lang: Lang; p: Product; eager?: boolean }
+const { lang, p, eager } = Astro.props;
+const t = ui[lang];
+const [pic] = await pictures(p);
+const offers = offersFor(p.id);
+const demand = demandsFor(p.id).length;
+const { group } = categoryPath(p.category);
+---
+<li
+  class="piece"
+  data-id={p.id}
+  data-category={`${group.id} ${p.category}`}
+  data-designer={p.designers.join(' ')}
+  data-manufacturer={p.manufacturer}
+  data-country={p.country}
+  data-years={`${p.yearFrom}-${p.yearTo ?? p.yearFrom}`}
+  data-offers={offers.length}
+>
+  <a href={href(lang, 'product', p.id)}>
+    <div class="stage">
+      <img src={pic.src} srcset={pic.srcset} sizes="(max-width: 640px) 45vw, 25vw" class:list={{ photo: !pic.placeholder }} alt={`${p.name[lang]}, ${designerNames(p, t.unknownDesigner)}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </div>
+    <div class="cap">
+      <h3>{p.name[lang]}</h3>
+      <p>{designerNames(p, t.unknownDesigner)}, {p.yearLabel[lang]}</p>
+      <p class="state">{offers.length ? `${offers.length > 1 ? `${t.from} ` : ''}${money(offers[0].price, lang)}` : demand ? `${t.people}: ${demand}` : t.noOffer}</p>
+    </div>
+  </a>
+</li>

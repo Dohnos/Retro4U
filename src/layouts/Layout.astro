@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import type { Lang } from '../data/types';
+import Icon from '../components/Icon.astro';
+import { langs, ui } from '../lib/i18n';
+import { absolute, asset, href, type Route } from '../lib/routes';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  route?: Route;
+  image?: string;
+  ld?: object[];
+}
+const { lang, title, description, route, image = asset('og/default.png'), ld = [] } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'cs' : 'en';
+const key = route?.key as { view: Parameters<typeof href>[1]; id?: string } | undefined;
+const to = (l: Lang) => (key ? href(l, key.view, key.id) : href(l, 'home'));
+const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true' && route?.index;
+const nav = (['catalog', 'designers', 'manufacturers', 'wanted', 'sellers', 'collection'] as const).map((view) => ({ view, url: href(lang, view), label: t[view] }));
+const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
+---
+<!doctype html>
+<html lang={lang} data-base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow'} />
+    {key && <link rel="canonical" href={absolute(to(lang))} />}
+    {key && langs.map((l) => <link rel="alternate" hreflang={l} href={absolute(to(l))} />)}
+    {key && <link rel="alternate" hreflang="x-default" href={absolute(to('en'))} />}
+    <meta property="og:type" content={key?.view === 'product' ? 'product' : 'website'} />
+    <meta property="og:site_name" content="Retro4U" />
+    <meta property="og:locale" content={lang === 'cs' ? 'cs_CZ' : 'en_GB'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(to(lang))} />
+    <meta property="og:image" content={absolute(image)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={asset('sitemap.xml')} />
+    {ld.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body>
+    <a class="btn skip" href="#main">{t.skip}</a>
+    <p class="demo">{t.demo}</p>
+    <header class="top">
+      <div class="top-in">
+        <a class="logo" href={href(lang, 'home')} aria-label="Retro4U">Retro<i>4</i>U</a>
+        <nav class="nav" aria-label={t.menu}>
+          {nav.map((n) => <a href={n.url} aria-current={key?.view === n.view ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <a class="round" href={`${href(lang, 'catalog')}#filters`} aria-label={t.search}><Icon name="search" /></a>
+        <a class="round" href={href(lang, 'account')} aria-label={t.account}><Icon name="user" /></a>
+        <a class="round lang" href={to(other)} hreflang={other} lang={other} aria-label={t.language}>{other.toUpperCase()}</a>
+        <button class="round burger" popovertarget="menu" aria-label={t.menu}><Icon name="menu" /></button>
+      </div>
+    </header>
+    <div class="sheet" id="menu" popover>
+      <button class="round" popovertarget="menu" popovertargetaction="hide" aria-label={t.close}><Icon name="close" /></button>
+      <nav aria-label={t.menu}>
+        {nav.map((n) => <a href={n.url}>{n.label}</a>)}
+        <a href={href(lang, 'account')}>{t.account}</a>
+      </nav>
+    </div>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <div class="foot-in">
+        <div>
+          <a class="logo" href={href(lang, 'home')} aria-label="Retro4U">Retro<i>4</i>U</a>
+          <p>{t.tagline}. {t.footer}</p>
+        </div>
+        <ul>{nav.slice(0, 3).map((n) => <li><a href={n.url}>{n.label}</a></li>)}</ul>
+        <ul>{nav.slice(3).map((n) => <li><a href={n.url}>{n.label}</a></li>)}<li><a href={href(lang, 'account')}>{t.account}</a></li></ul>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+---
+import type { Lang } from '../data/types';
+import Card from '../components/Card.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Icon from '../components/Icon.astro';
+import { products } from '../data/products';
+import { categoryPath, decadeLabel, demandsFor, designerName, manufacturerById, offersFor, originById, productById, rating, sellerById } from '../lib/catalog';
+import { countryName, money, ui } from '../lib/i18n';
+import { pictures } from '../lib/images';
+import { href } from '../lib/routes';
+import { place, type Crumb } from '../lib/seo';
+const { lang, id, crumbs, heading } = Astro.props as { lang: Lang; id: string; crumbs: Crumb[]; heading: string };
+const t = ui[lang];
+const p = productById(id);
+const pics = await pictures(p);
+const maker = manufacturerById(p.manufacturer);
+const offers = offersFor(id);
+const demands = demandsFor(id);
+const num = new Intl.NumberFormat(lang);
+const { w, d, h, diameter } = p.size;
+const size = [w && `${t.w} ${num.format(w)}`, diameter && `Ø ${num.format(diameter)}`, d && `${t.d} ${num.format(d)}`, `${t.h} ${num.format(h)}`].filter(Boolean).join(' × ');
+const decade = Math.floor(p.yearFrom / 10) * 10;
+const { group } = categoryPath(p.category);
+const score = (x: { category: string; designers: string[]; manufacturer: string; country: string }) =>
+  Number(x.category === p.category) * 4 + Number(categoryPath(x.category).group === group) * 2 + Number(x.manufacturer === p.manufacturer) * 2 + Number(x.country === p.country);
+const similar = products.filter((x) => x.id !== id).sort((a, b) => score(b) - score(a)).slice(0, 4);
+---
+<div class="wrap" id="product" data-id={id} data-seed-offers={offers.length} data-seed-demands={demands.length}>
+  <div style="padding-top:24px"><Crumbs items={crumbs} /></div>
+  <article class="product">
+    <figure class="view">
+      <div class="stage"><img id="main-pic" src={pics[0].src} srcset={pics[0].srcset} sizes="(max-width: 860px) 90vw, 50vw" class:list={{ photo: !pics[0].placeholder }} alt={`${p.name[lang]}, ${p.designers.map(designerName).join(', ') || t.unknownDesigner}, ${maker.name}`} fetchpriority="high" /></div>
+      {pics[0].placeholder && <figcaption>{t.illustration}</figcaption>}
+      {pics.length > 1 && <div class="thumbs">{pics.map((x, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${t.photo} ${i + 1}`} data-src={x.src} data-srcset={x.srcset}><img src={x.src} alt="" loading="lazy" /></button>)}</div>}
+    </figure>
+    <div class="info">
+      <div>
+        <h1>{heading}</h1>
+        <p class="by" style="margin-top:12px">{p.designers.length ? p.designers.map((x, i) => <>{i > 0 && ', '}<a href={href(lang, 'designer', x)}>{designerName(x)}</a></>) : t.unknownDesigner}, <a href={href(lang, 'manufacturer', maker.id)}>{maker.name}</a></p>
+      </div>
+      <p>{p.text[lang]}</p>
+      <dl class="specs">
+        <dt>{t.year}</dt><dd><a href={href(lang, 'period', String(decade))} title={decadeLabel(decade, lang)}>{p.yearLabel[lang]}</a></dd>
+        <dt>{t.origin}</dt><dd><a href={href(lang, 'country', p.country)}>{originById(p.country).name[lang]}</a></dd>
+        {p.pattern && <><dt>{t.pattern}</dt><dd>{p.pattern}</dd></>}
+        <dt>{t.materials}</dt><dd>{p.materials[lang]}</dd>
+        <dt>{t.dimensions}</dt><dd>{t.approx} {size} cm</dd>
+      </dl>
+      <div class="btns"><button class="btn ghost" id="collect" type="button"><Icon name="shelf" />{t.addToCollection}</button></div>
+    </div>
+  </article>
+  <section class="section market" aria-label={t.offers}>
+    <div class="panel">
+      <div class="panel-head"><h2>{t.offers} <span class="mute" id="offer-count">{offers.length}</span></h2><button class="btn small" id="add-offer" type="button"><Icon name="plus" />{t.addOffer}</button></div>
+      <ul class="rows" id="offers">
+        {offers.map((o) => { const s = sellerById(o.sellerId); return (
+          <li>
+            <div>
+              <h3><a href={href(lang, 'seller', s.id)}>{s.name}</a></h3>
+              <p><span class="star" style="color:var(--ink)"><Icon name="star" />{num.format(Math.round(rating(s.id) * 10) / 10)}</span> · {t[s.type]} · {place(s.city, s.country, lang)}</p>
+              <p><span style="color:var(--ink)">{t[o.condition]}.</span> <span lang="en">{o.note}</span></p>
+            </div>
+            <div class="side"><span class="price">{money(o.price, lang)}</span><button class="btn small ghost" type="button" data-contact={s.id} data-kind="seller" data-name={s.name} data-country={s.country} data-product={id}>{t.contactSeller}</button></div>
+          </li>
+        ); })}
+      </ul>
+      <p class="mute" id="no-offers" hidden={offers.length > 0}>{t.offersNone}</p>
+    </div>
+    <div class="panel dark">
+      <div style="display:flex;align-items:center;gap:18px"><span class="big" id="demand-count">{demands.length}</span><h2 style="font-size:1.1rem">{t.demandCount}</h2></div>
+      <button class="btn" id="add-demand" type="button" hidden={offers.length > 0}>{t.addDemand}</button>
+      <p class="note" id="demand-closed" hidden={offers.length === 0}>{t.demandHasOffers}</p>
+      <ul class="rows" id="demands">
+        {demands.map((x) => (
+          <li>
+            <div><h3>{x.name}, {countryName(x.country, lang)}</h3><p>{x.maxPrice && `${t.upTo} ${money(x.maxPrice, lang)}. `}<span lang="en">{x.note}</span></p></div>
+            <button class="btn small ghost" type="button" data-contact={x.id} data-kind="buyer" data-name={x.name} data-country={x.country} data-product={id}>{t.contactBuyer}</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section"><div class="head"><h2>{t.similar}</h2></div><ul class="shelf">{similar.map((x) => <Card lang={lang} p={x} />)}</ul></section>
+</div>
+<script>import '../scripts/product';</script>

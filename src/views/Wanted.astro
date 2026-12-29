@@ -1,0 +1,35 @@
+---
+import type { Lang } from '../data/types';
+import Crumbs from '../components/Crumbs.astro';
+import { products } from '../data/products';
+import { demandsFor, designerNames, offersFor } from '../lib/catalog';
+import { countryName, money, ui } from '../lib/i18n';
+import { pictures } from '../lib/images';
+import { href } from '../lib/routes';
+import type { Crumb } from '../lib/seo';
+const { lang, crumbs, heading } = Astro.props as { lang: Lang; crumbs: Crumb[]; heading: string };
+const t = ui[lang];
+const rows = (await Promise.all(products.filter((p) => !offersFor(p.id).length).map(async (p) => ({ p, demands: demandsFor(p.id), pic: (await pictures(p))[0] }))))
+  .sort((a, b) => b.demands.length - a.demands.length);
+---
+<div class="wrap">
+  <header class="page-head"><Crumbs items={crumbs} /><h1>{heading}</h1><p>{t.wantedText}</p></header>
+  <div class="two" id="wanted">
+    {rows.map(({ p, demands, pic }) => (
+      <section class="panel" data-id={p.id} hidden={!demands.length}>
+        <div class="wanted-head">
+          <img class="wanted-img" src={pic.src} alt="" loading="lazy" />
+          <div><h2 style="font-size:1.1rem"><a href={href(lang, 'product', p.id)}>{p.name[lang]}</a></h2><p class="mute">{designerNames(p, t.unknownDesigner)}, {p.yearLabel[lang]}</p></div>
+          <span class="big" data-count aria-label={t.demandCount}>{demands.length}</span>
+        </div>
+        <ul class="rows">
+          {demands.map((x) => (
+            <li><div><h3>{x.name}, {countryName(x.country, lang)}</h3><p>{x.maxPrice && `${t.upTo} ${money(x.maxPrice, lang)}. `}<span lang="en">{x.note}</span></p></div>
+            <button class="btn small ghost" type="button" data-contact={x.id} data-kind="buyer" data-name={x.name} data-country={x.country} data-product={p.id}>{t.contactBuyer}</button></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</div>
+<script>import '../scripts/wanted';</script>

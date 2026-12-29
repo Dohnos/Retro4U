@@ -1,0 +1,75 @@
+---
+import type { Lang } from '../data/types';
+import Card from '../components/Card.astro';
+import Icon from '../components/Icon.astro';
+import { categories } from '../data/taxonomy';
+import { products } from '../data/products';
+import { designers } from '../data/makers';
+import { demandsFor, designerNames, inCategory, offersFor } from '../lib/catalog';
+import { ui } from '../lib/i18n';
+import { pictures } from '../lib/images';
+import { asset, href } from '../lib/routes';
+import Discs from '../components/Discs.astro';
+const { lang, heading } = Astro.props as { lang: Lang; heading: string };
+const t = ui[lang];
+const order = ['jurnikl-692', 'jacobsen-3107', 'hurka-1621', 'jiroutek-u450', 'bianconi-fazzoletto', 'halabala-h269', 'vizner-13139', 'navratil-vertex'];
+const scale: Record<string, number> = { 'jurnikl-692': .62, 'hurka-1621': .66, 'bianconi-fazzoletto': .6, 'vizner-13139': .52, 'halabala-h269': .74, 'jiroutek-u450': 1, 'jacobsen-3107': .86, 'navratil-vertex': .84 };
+const strip = await Promise.all(order.map(async (id) => { const p = products.find((x) => x.id === id)!; return { p, pic: (await pictures(p))[0] }; }));
+const wanted = products.filter((p) => !offersFor(p.id).length && demandsFor(p.id).length).sort((a, b) => demandsFor(b.id).length - demandsFor(a.id).length);
+const cats = await Promise.all(categories.map(async (c) => {
+  const first = inCategory(c)[0];
+  const pic = first ? (await pictures(first))[0] : { src: asset(`illustrations/category-${c.id}.svg`), placeholder: true };
+  return { url: href(lang, 'category', c.id), title: c.name[lang], pic };
+}));
+---
+<section class="hero">
+  <div class="wrap hero-text">
+    <h1>{heading}</h1>
+    <div>
+      <p>{t.heroText}</p>
+      <div class="btns">
+        <a class="btn" href={href(lang, 'catalog')}>{t.browse}</a>
+        <a class="btn ghost" href={href(lang, 'collection')}>{t.openCollection}</a>
+      </div>
+    </div>
+  </div>
+  <div class="strip">
+    <ul>
+      {strip.map(({ p, pic }) => (
+        <li style={`--s:${scale[p.id]}`}><a href={href(lang, 'product', p.id)}><img src={pic.src} srcset={pic.srcset} sizes="300px" class:list={{ photo: !pic.placeholder }} alt={`${p.name[lang]}, ${designerNames(p, t.unknownDesigner)}`} decoding="async" /></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<section class="wrap section">
+  <div class="head"><h2>{t.categories}</h2><a href={href(lang, 'catalog')}>{t.allPieces}</a></div>
+  <ul class="circles five">
+    {cats.map((c) => <li><a class="circle" href={c.url}><span class="disc"><img src={c.pic.src} class:list={{ photo: !c.pic.placeholder }} alt="" loading="lazy" /></span><strong>{c.title}</strong></a></li>)}
+  </ul>
+</section>
+<section class="wrap section">
+  <div class="head"><h2>{t.onShelf}</h2><a href={href(lang, 'catalog')}>{t.allPieces}</a></div>
+  <ul class="shelf">{products.filter((p) => offersFor(p.id).length).slice(0, 4).map((p) => <Card lang={lang} p={p} />)}</ul>
+</section>
+<section class="wrap section">
+  <div class="promo">
+    <div><h2>{t.yourShelf}</h2><p>{t.yourShelfText}</p></div>
+    <a class="btn" href={href(lang, 'collection')}><Icon name="shelf" />{t.openCollection}</a>
+  </div>
+</section>
+<section class="wrap section">
+  <div class="head"><div><h2>{t.mostWanted}</h2><p class="mute" style="margin-top:8px">{t.mostWantedText}</p></div><a href={href(lang, 'wanted')}>{t.wanted}</a></div>
+  <ul class="shelf">{wanted.map((p) => <Card lang={lang} p={p} />)}</ul>
+</section>
+<section class="wrap section">
+  <div class="head"><h2>{t.designers}</h2><a href={href(lang, 'designers')}>{t.all}</a></div>
+  <Discs lang={lang} view="designer" ids={designers.slice(0, 8).map((d) => d.id)} />
+</section>
+<section class="wrap section">
+  <div class="head"><h2>{t.how}</h2></div>
+  <ol class="steps">
+    <li><h3>{t.how1}</h3><p>{t.how1t}</p></li>
+    <li><h3>{t.how2}</h3><p>{t.how2t}</p></li>
+    <li><h3>{t.how3}</h3><p>{t.how3t}</p></li>
+  </ol>
+</section>

@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../data/types';
+import Card from '../components/Card.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { designerById, manufacturerById, originById } from '../lib/catalog';
+import { listingProducts } from '../lib/meta';
+import { href } from '../lib/routes';
+import type { Crumb } from '../lib/seo';
+const { lang, view, id, crumbs, heading } = Astro.props as { lang: Lang; view: string; id: string; crumbs: Crumb[]; heading: string };
+const items = listingProducts(view, id);
+const d = view === 'designer' ? designerById(id) : undefined;
+const m = d ? undefined : manufacturerById(id);
+const country = (d ?? m)!.country;
+const facts = d ? (d.born ? `${d.born}–${d.died ?? ''}` : '') : (m?.city ?? '');
+---
+<div class="wrap">
+  <header class="page-head">
+    <Crumbs items={crumbs} /><h1>{heading}</h1>
+    <p>{facts && `${facts}, `}<a href={href(lang, 'country', country)}>{originById(country).name[lang]}</a></p>
+    <p style="color:var(--ink)">{(d ?? m)!.bio[lang]}</p>
+  </header>
+  <ul class="shelf">{items.map((p) => <Card lang={lang} p={p} eager />)}</ul>
+</div>

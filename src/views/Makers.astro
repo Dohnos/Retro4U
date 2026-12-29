@@ -1,0 +1,18 @@
+---
+import type { Lang } from '../data/types';
+import Crumbs from '../components/Crumbs.astro';
+import Discs from '../components/Discs.astro';
+import { designers, manufacturers } from '../data/makers';
+import { ui } from '../lib/i18n';
+import type { Crumb } from '../lib/seo';
+const { lang, view, crumbs, heading } = Astro.props as { lang: Lang; view: string; crumbs: Crumb[]; heading: string };
+const t = ui[lang];
+const isDesigners = view === 'designers';
+const ids = isDesigners
+  ? [...designers].sort((a, b) => a.last.localeCompare(b.last, lang)).map((d) => d.id)
+  : [...manufacturers].sort((a, b) => a.name.localeCompare(b.name, lang)).map((m) => m.id);
+---
+<div class="wrap">
+  <header class="page-head"><Crumbs items={crumbs} /><h1>{heading}</h1><p>{isDesigners ? t.designersText : t.manufacturersText}</p></header>
+  <Discs lang={lang} view={isDesigners ? 'designer' : 'manufacturer'} ids={ids} />
+</div>

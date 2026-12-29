@@ -1,0 +1,18 @@
+---
+import type { Lang } from '../data/types';
+import Crumbs from '../components/Crumbs.astro';
+import { ui } from '../lib/i18n';
+import type { Crumb } from '../lib/seo';
+const { lang, crumbs, heading } = Astro.props as { lang: Lang; crumbs: Crumb[]; heading: string };
+const t = ui[lang];
+---
+<div class="wrap">
+  <header class="page-head"><Crumbs items={crumbs} /><h1>{heading}</h1><p>{t.accountText}</p></header>
+  <div class="two">
+    <section class="panel"><div class="panel-head"><h2>{t.profile}</h2><button class="btn small ghost" type="button" id="edit-profile">{t.edit}</button></div><div id="profile"></div></section>
+    <section class="panel"><h2>{t.messages}</h2><ul class="rows" id="messages"></ul></section>
+    <section class="panel"><h2>{t.myOffers}</h2><ul class="rows" id="my-offers"></ul></section>
+    <section class="panel"><h2>{t.myDemands}</h2><ul class="rows" id="my-demands"></ul></section>
+  </div>
+</div>
+<script>import '../scripts/account';</script>

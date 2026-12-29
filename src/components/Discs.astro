@@ -1,0 +1,24 @@
+---
+import type { Lang } from '../data/types';
+import { products } from '../data/products';
+import { designerById, manufacturerById, originById } from '../lib/catalog';
+import { pictures } from '../lib/images';
+import { href } from '../lib/routes';
+interface Props { lang: Lang; view: 'designer' | 'manufacturer'; ids: string[] }
+const { lang, view, ids } = Astro.props;
+const items = await Promise.all(ids.map(async (id) => {
+  const piece = products.find((p) => (view === 'designer' ? p.designers.includes(id) : p.manufacturer === id));
+  const pic = piece && (await pictures(piece))[0];
+  if (view === 'designer') { const d = designerById(id); return { id, pic, strong: d.last, sub: d.first }; }
+  const m = manufacturerById(id);
+  return { id, pic, strong: m.name, sub: m.city ?? originById(m.country).name[lang] };
+}));
+---
+<ul class="circles">
+  {items.map((i) => (
+    <li><a class="circle" href={href(lang, view, i.id)}>
+      <span class="disc">{i.pic && <img src={i.pic.src} class:list={{ photo: !i.pic.placeholder }} alt="" loading="lazy" />}</span>
+      <span><strong style="color:var(--ink)">{i.strong}</strong><span>{i.sub}</span></span>
+    </a></li>
+  ))}
+</ul>

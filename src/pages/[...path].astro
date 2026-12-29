@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { staticPaths, type Route } from '../lib/routes';
+import type { Lang } from '../data/types';
+import Home from '../views/Home.astro';
+import Listing from '../views/Listing.astro';
+import Product from '../views/Product.astro';
+import Makers from '../views/Makers.astro';
+import Maker from '../views/Maker.astro';
+import Sellers from '../views/Sellers.astro';
+import Seller from '../views/Seller.astro';
+import Wanted from '../views/Wanted.astro';
+import Collection from '../views/Collection.astro';
+import Account from '../views/Account.astro';
+import { pageMeta } from '../lib/meta';
+
+export const getStaticPaths = staticPaths;
+const { lang, route } = Astro.props as { lang: Lang; route: Route };
+const views = {
+  home: Home, catalog: Listing, category: Listing, period: Listing, country: Listing, product: Product,
+  designers: Makers, manufacturers: Makers, designer: Maker, manufacturer: Maker,
+  sellers: Sellers, seller: Seller, wanted: Wanted, collection: Collection, account: Account,
+};
+const View = views[route.key.view];
+const id = 'id' in route.key ? route.key.id : undefined;
+const meta = await pageMeta(lang, route.key);
+---
+<Layout lang={lang} route={route} {...meta}>
+  <View lang={lang} view={route.key.view} id={id} crumbs={meta.crumbs} heading={meta.heading} />
+</Layout>

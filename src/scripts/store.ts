@@ -1,0 +1,90 @@
+import type { Condition, Demand } from '../data/types';
+
+/**
+ * Data the visitor creates. Pages only use the DataStore interface, so moving to
+ * Cloudflare means writing one ApiStore (fetch → Worker → D1) and swapping the export.
+ */
+export interface Profile { name: string; type: 'company' | 'private'; country: string; city: string }
+export interface MyOffer { id: string; productId: string; price: number; condition: Condition; note: string; createdAt: string }
+export type MyDemand = Demand;
+export interface Thread {
+  id: string; // contact id + product id
+  kind: 'seller' | 'buyer';
+  name: string;
+  country: string;
+  productId?: string;
+  messages: { at: string; body: string }[];
+}
+export interface Piece {
+  id: string;
+  section: string;
+  productId?: string;
+  own?: { title: string; designer: string; manufacturer: string; year?: number; pattern: string; height?: number; note: string; photo?: string };
+}
+export interface Collection {
+  style: 'white' | 'black' | 'line';
+  cols?: number;
+  scale: boolean;
+  sections: { id: string; name?: string }[];
+  pieces: Piece[];
+}
+
+export interface DataStore {
+  profile(): Promise<Profile | undefined>;
+  saveProfile(p: Profile): Promise<void>;
+  offers(productId?: string): Promise<MyOffer[]>;
+  addOffer(o: Omit<MyOffer, 'id' | 'createdAt'>): Promise<void>;
+  removeOffer(id: string): Promise<void>;
+  demands(productId?: string): Promise<MyDemand[]>;
+  addDemand(d: Omit<MyDemand, 'id' | 'createdAt'>): Promise<void>;
+  removeDemand(id: string): Promise<void>;
+  threads(): Promise<Thread[]>;
+  send(to: Omit<Thread, 'messages'>, body: string): Promise<void>;
+  collection(): Promise<Collection>;
+  saveCollection(c: Collection): Promise<void>;
+}
+
+export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const now = () => new Date().toISOString();
+
+class LocalStore implements DataStore {
+  private get<T>(key: string, fallback: T): T {
+    try {
+      return JSON.parse(localStorage.getItem(`retro4u:v1:${key}`) ?? 'null') ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+  private set(key: string, value: unknown) {
+    localStorage.setItem(`retro4u:v1:${key}`, JSON.stringify(value));
+  }
+
+  async profile() { return this.get<Profile | undefined>('profile', undefined); }
+  async saveProfile(p: Profile) { this.set('profile', p); }
+
+  async offers(productId?: string) { return this.get<MyOffer[]>('offers', []).filter((o) => !productId || o.productId === productId); }
+  async addOffer(o: Omit<MyOffer, 'id' | 'createdAt'>) { this.set('offers', [...(await this.offers()), { ...o, id: uid(), createdAt: now() }]); }
+  async removeOffer(id: string) { this.set('offers', (await this.offers()).filter((o) => o.id !== id)); }
+
+  async demands(productId?: string) { return this.get<MyDemand[]>('demands', []).filter((d) => !productId || d.productId === productId); }
+  async addDemand(d: Omit<MyDemand, 'id' | 'createdAt'>) { this.set('demands', [...(await this.demands()), { ...d, id: uid(), createdAt: now() }]); }
+  async removeDemand(id: string) { this.set('demands', (await this.demands()).filter((d) => d.id !== id)); }
+
+  async threads() { return this.get<Thread[]>('threads', []); }
+  async send(to: Omit<Thread, 'messages'>, body: string) {
+    const all = await this.threads();
+    const thread = all.find((t) => t.id === to.id) ?? { ...to, messages: [] };
+    thread.messages.push({ at: now(), body });
+    this.set('threads', [thread, ...all.filter((t) => t.id !== to.id)]);
+  }
+
+  async collection() {
+    return this.get<Collection>('collection', {
+      style: 'white', scale: false, pieces: [],
+      sections: ['glass', 'ceramics', 'seating', 'lighting', 'storage', 'other'].map((id) => ({ id })),
+    });
+  }
+  async saveCollection(c: Collection) { this.set('collection', c); }
+}
+
+export const store: DataStore = new LocalStore();

@@ -1,0 +1,32 @@
+---
+import type { Lang } from '../data/types';
+import Crumbs from '../components/Crumbs.astro';
+import Icon from '../components/Icon.astro';
+import { ui } from '../lib/i18n';
+import type { Crumb } from '../lib/seo';
+const { lang, crumbs, heading } = Astro.props as { lang: Lang; crumbs: Crumb[]; heading: string };
+const t = ui[lang];
+---
+<div class="wrap" id="collection">
+  <header class="page-head">
+    <Crumbs items={crumbs} /><h1>{heading}</h1><p>{t.collectionText}</p>
+    <div class="btns">
+      <button class="btn" type="button" id="add-catalog"><Icon name="plus" />{t.fromCatalog}</button>
+      <button class="btn ghost" type="button" id="add-own"><Icon name="plus" />{t.ownPiece}</button>
+    </div>
+  </header>
+  <div class="pills" id="sections" role="group" aria-label={t.section}></div>
+  <div class="tools">
+    <button class="btn small ghost" type="button" id="arrange" aria-pressed="false"><Icon name="move" /><span>{t.arrange}</span></button>
+    <label class="tool">{t.sortBy}<select id="sort"><option value="">–</option><option value="year">{t.year}</option><option value="designer">{t.designer}</option><option value="height">{t.height}</option></select></label>
+    <div class="tool"><span>{t.shelfStyle}</span><div class="seg" id="style" role="group" aria-label={t.shelfStyle}>{(['white', 'black', 'line'] as const).map((s) => <button type="button" value={s}>{t[s]}</button>)}</div></div>
+    <div class="tool"><span>{t.perShelf}</span><div class="seg" id="cols" role="group" aria-label={t.perShelf}>{[2, 3, 4, 6].map((n) => <button type="button" value={n}>{n}</button>)}</div></div>
+    <button class="pill" type="button" id="scale" aria-pressed="false">{t.trueScale}</button>
+  </div>
+  <p class="note" id="hint" hidden style="margin-bottom:12px">{t.arrangeHint}</p>
+  <ul class="shelf" id="shelf"></ul>
+  <div class="empty" id="empty" hidden><p>{t.emptyShelf}</p><button class="btn ghost" type="button" id="sample">{t.sample}</button></div>
+  <div class="btns" style="margin-top:28px"><button class="link" type="button" id="rename">{t.renameSection}</button><button class="link" type="button" id="delete">{t.deleteSection}</button></div>
+  <p class="note">{t.demoSaved}</p>
+</div>
+<script>import '../scripts/collection';</script>
