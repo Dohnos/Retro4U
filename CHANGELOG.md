@@ -2,6 +2,15 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.5] - 2026-12-29
+
+### Přidáno
+- Administrace sama překládá české texty do angličtiny u předmětů, kategorií, designérů, výrobců a zemí.
+
+### Změněno
+- Menší vlaječky na celém webu.
+- Menší úvodní průvodce.
+
 ## [0.3.4] - 2026-12-29
 
 ### Změněno

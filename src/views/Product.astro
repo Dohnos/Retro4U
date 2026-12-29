@@ -53,7 +53,7 @@ const similar = products.filter((x) => x.id !== id).sort((a, b) => score(b) - sc
       <p>{p.text[lang]}</p>
       <dl class="specs">
         <dt>{t.year}</dt><dd><a href={href(lang, 'period', String(decade))} title={decadeLabel(decade, lang)}>{p.yearLabel[lang]}</a></dd>
-        <dt>{t.origin}</dt><dd class="with-flag"><Flag code={origin.flag} size={22} /><a href={href(lang, 'country', p.country)}>{origin.name[lang]}</a></dd>
+        <dt>{t.origin}</dt><dd class="with-flag"><Flag code={origin.flag} size={17} /><a href={href(lang, 'country', p.country)}>{origin.name[lang]}</a></dd>
         {p.pattern && <><dt>{t.pattern}</dt><dd>{p.pattern}</dd></>}
         <dt>{t.materials}</dt><dd>{p.materials[lang]}</dd>
         <dt>{t.dimensions}</dt><dd>{t.approx} {size} cm</dd>

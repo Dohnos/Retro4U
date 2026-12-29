@@ -18,7 +18,7 @@ const codes = [...new Set(sellers.map((s) => s.country))];
   <header class="page-head"><Crumbs items={crumbs} /><h1>{heading}</h1><p>{t.sellersText}</p></header>
   <div class="pills" id="countries" role="group" aria-label={t.country} style="margin-bottom:24px">
     <button class="pill" type="button" aria-pressed="true" data-code=""><Icon name="globe" />{t.allCountries}</button>
-    {codes.map((c) => <button class="pill" type="button" aria-pressed="false" data-code={c}><Flag code={c} size={24} />{countryName(c, lang)}</button>)}
+    {codes.map((c) => <button class="pill" type="button" aria-pressed="false" data-code={c}><Flag code={c} size={18} />{countryName(c, lang)}</button>)}
   </div>
   <ul class="cards">
     {sellers.map((s) => (

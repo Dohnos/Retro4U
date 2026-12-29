@@ -19,11 +19,11 @@ function tour() {
   const steps = [
     { title: t.tour1, text: t.tour1t, art: shelf('white', art('jurnikl-692', 52), art('jacobsen-3107', 88), art('hurka-1621', 60)) },
     { title: t.tour2, text: t.tour2t, art: h('div', { class: 'tour-rows' },
-      h('div', {}, avatar('Demo Brno', 'cz', 44), h('strong', {}, '890 €'), h('span', { class: 'chip' }, icon('tag'))),
-      h('div', {}, avatar('Demo Aarhus', 'dk', 44), h('strong', {}, '380 €'), h('span', { class: 'chip' }, icon('tag'))),
-      h('div', { class: 'dark' }, h('span', { class: 'faces' }, flag('fr', 34), flag('nl', 34), flag('cz', 34)), h('strong', {}, '3×'), h('span', { class: 'chip' }, icon('heart')))) },
+      h('div', {}, avatar('Demo Brno', 'cz', 34), h('strong', {}, '890 €'), h('span', { class: 'chip' }, icon('tag'))),
+      h('div', {}, avatar('Demo Aarhus', 'dk', 34), h('strong', {}, '380 €'), h('span', { class: 'chip' }, icon('tag'))),
+      h('div', { class: 'dark' }, h('span', { class: 'faces' }, flag('fr', 26), flag('nl', 26), flag('cz', 26)), h('strong', {}, '3×'), h('span', { class: 'chip' }, icon('heart')))) },
     { title: t.tour3, text: t.tour3t, art: shelf('black', art('vizner-13139', 40), art('halabala-h269', 74), art('jezek-elka', 44)) },
-    { title: t.tour4, text: t.tour4t, art: h('div', { class: 'tour-share' }, h('span', { class: 'orb' }, icon('lock')), h('span', { class: 'orb big' }, icon('shelf')), h('span', { class: 'orb' }, icon('globe')), ...['se', 'it', 'pl', 'gb', 'de', 'cz'].map((c) => flag(c, 30))) },
+    { title: t.tour4, text: t.tour4t, art: h('div', { class: 'tour-share' }, h('span', { class: 'orb' }, icon('lock')), h('span', { class: 'orb big' }, icon('shelf')), h('span', { class: 'orb' }, icon('globe')), ...['se', 'it', 'pl', 'gb', 'de', 'cz'].map((c) => flag(c, 22))) },
   ];
   let at = 0;
   const body = h('div', { class: 'tour-body', 'aria-live': 'polite' });

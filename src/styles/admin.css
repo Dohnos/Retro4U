@@ -21,6 +21,9 @@ button:disabled { opacity: .3; cursor: default; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } .quad { grid-template-columns: 1fr 1fr; } }
+.pair > div { min-width: 0; }
+.tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 6px; font-size: .84rem; color: var(--mute); }
+.tr .link { font-size: inherit; padding: 4px 0; } .tr [role='status']:empty { display: none; }
 .check { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; }
 .check input { width: 22px; height: 22px; accent-color: var(--ink); flex: none; margin: 1px 0 0; }
 .check small { display: block; color: var(--mute); font-weight: 400; }

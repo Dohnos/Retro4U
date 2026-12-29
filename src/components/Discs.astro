@@ -21,7 +21,7 @@ const items = await Promise.all(ids.map(async (id) => {
 <ul class="circles">
   {items.map((i) => (
     <li><a class="circle" href={href(lang, view, i.id)}>
-      {i.face ? <Avatar name={i.strong} pic={i.face} flag={i.flag} size={92} /> : <span class="flagged"><span class="disc">{i.pic && <img src={i.pic.src} class:list={{ photo: i.pic.flat }} alt="" loading="lazy" />}</span><Flag code={i.flag} size={28} /></span>}
+      {i.face ? <Avatar name={i.strong} pic={i.face} flag={i.flag} size={92} /> : <span class="flagged"><span class="disc">{i.pic && <img src={i.pic.src} class:list={{ photo: i.pic.flat }} alt="" loading="lazy" />}</span><Flag code={i.flag} size={22} /></span>}
       <span><strong style="color:var(--ink)">{i.strong}</strong><span>{i.sub}</span></span>
     </a></li>
   ))}

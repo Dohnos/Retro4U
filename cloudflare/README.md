@@ -25,6 +25,7 @@ Tajné údaje nepatří do chatu ani do gitu. Vkládají se příkazem `npx wran
 2. Před importem stáhnout `main`, ať se vezmou i poslední úpravy katalogu.
 3. `src/data/catalog.ts` dnes načítá JSON při sestavení a `src/lib/catalog.ts` a `src/lib/routes.ts` z něj počítají hned při načtení modulu. Čtení z D1 je asynchronní, takže se musí změnit na funkce volané pro každý požadavek.
 4. Administrace: `src/scripts/admin/github.ts` nahradit voláním API. Koncept, formuláře a editor fotek zůstanou. API znovu ověří data přes `src/lib/validate.ts`.
+   Překlad v `src/scripts/admin/translate.ts` může místo MyMemory volat Workers AI, tím odpadne denní limit.
 5. Fotky nahrávat z administrace do Cloudinary s podpisem, který vydá Worker. API secret nesmí do prohlížeče.
 6. Převést stávající fotky ze `src/assets/` do Cloudinary a v datech změnit cestu na `cloudinary:<public id>`.
 

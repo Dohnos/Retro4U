@@ -7,5 +7,5 @@ const { name, flag, pic, size = 64 } = Astro.props as { name: string; flag?: str
 ---
 <span class="avatar" style={`--a:${size}px`} aria-hidden="true">
   {pic ? <img class="face" src={pic.src} srcset={pic.srcset} sizes={`${size}px`} alt="" loading="lazy" /> : <span class="face">{initials(name)}</span>}
-  {flag && <Flag code={flag} size={Math.round(size * .36)} />}
+  {flag && <Flag code={flag} size={Math.round(size * .28)} />}
 </span>

@@ -6,6 +6,7 @@ import { $, avatar, base, flag, h, icon, lang, t, toast } from '../dom';
 import * as draft from './draft';
 import { editPhoto } from './editor';
 import * as github from './github';
+import { hasWords, translate } from './translate';
 
 const a = adminUi[lang];
 const root = $('#admin');
@@ -28,7 +29,7 @@ const usedIds = () => {
 const photoOf = (r: draft.Row): string | undefined => ('photos' in r ? r.photos[0] : 'photo' in r ? r.photo : undefined);
 const thumb = (table: Table, r: draft.Row, size = 56) => {
   const path = photoOf(r);
-  if (table === 'countries') return flag((r as Country).flag, size);
+  if (table === 'countries') return flag((r as Country).flag, Math.round(size * .75));
   if (table === 'designers' || table === 'manufacturers') return avatar(label(r), flagOf((r as Designer).country), size, path && draft.photoUrl(path));
   return h('span', { class: 'thumb', style: `width:${size}px;height:${size}px` }, path ? h('img', { src: draft.photoUrl(path), alt: '', loading: 'lazy' }) : table === 'products' ? h('img', { src: `${base}/illustrations/${r.id}.svg`, alt: '', error: (e) => { (e.target as HTMLImageElement).src = `${base}/illustrations/placeholder.svg`; } }) : icon(r.id in icons ? (r.id as IconName) : 'grid'));
 };
@@ -56,12 +57,58 @@ const area = (value: string | undefined, set: (v: string) => void) => h('textare
 const number = (value: number | undefined, set: (v: number | undefined) => void, attrs = {}) => h('input', { type: 'number', step: 'any', min: 0, inputmode: 'decimal', value: value ?? '', input: (e) => { const v = (e.target as HTMLInputElement).valueAsNumber; set(Number.isFinite(v) ? v : undefined); }, ...attrs });
 const select = (options: [string, string][], value: string, set: (v: string) => void) => h('select', { change: (e) => set((e.target as HTMLSelectElement).value) }, ...options.map(([v, l]) => h('option', { value: v, selected: v === value }, l)));
 const check = (labelText: string, value: boolean, set: (v: boolean) => void, hint?: string) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: value, change: (e) => set((e.target as HTMLInputElement).checked) }), h('span', {}, labelText, hint ? h('small', {}, hint) : undefined));
-const both = (name: string, value: Partial<L10n>, multi = false) => h('div', { class: 'pair' }, ...[lang, other].map((l) => field(`${name} (${l.toUpperCase()})`, (multi ? area : text)(value[l], (v) => { value[l] = v; }))));
+const both = (name: string, value: Partial<L10n>) => h('div', { class: 'pair' }, ...[lang, other].map((l) => field(`${name} (${l.toUpperCase()})`, text(value[l], (v) => { value[l] = v; }))));
+
+/** English for a Czech text that is already somewhere in the catalogue, so the same words stay translated the same way. */
+const known = (cs: string) => {
+  for (const table of draft.tables) for (const r of rows(table)) for (const v of Object.values(r) as Partial<L10n>[]) if (v?.cs === cs && v.en && v.en !== cs) return v.en;
+  return undefined;
+};
+/** Translations still on their way. Saving waits for them. */
+const pending = new Set<Promise<void>>();
+
+/** A text in both languages. English follows the Czech text until somebody writes the English by hand. */
+function translated(name: string, value: Partial<L10n>, multi = false) {
+  const before = value.en;
+  let byHand = false, ticket = 0, source = value.cs;
+  const status = h('span', { role: 'status' });
+  const button = h('button', { type: 'button', class: 'link', click: () => { void start(true); } }, a.trRun);
+  const undo = h('button', { type: 'button', class: 'link', hidden: true, click: () => { put(before!); byHand = true; say(''); } }, a.trUndo);
+  const inputs = Object.fromEntries((['cs', 'en'] as const).map((l) => [l, (multi ? area : text)(value[l], (v) => {
+    value[l] = v;
+    if (l === 'en') { byHand = !!v; ticket++; say(''); }
+  })])) as Record<Lang, HTMLInputElement | HTMLTextAreaElement>;
+  const put = (en: string) => { value.en = en; inputs.en.value = en; };
+  const say = (s: string) => { status.textContent = s; undo.hidden = !before || value.en === before; };
+  const run = async (force: boolean) => {
+    const cs = value.cs ?? '';
+    if (!force && (byHand || cs === source)) return;
+    source = cs;
+    byHand = false;
+    const mine = ++ticket;
+    if (!cs) { put(''); say(''); return; }
+    say(a.trBusy);
+    try {
+      const en = !hasWords(cs) ? cs : known(cs) ?? await translate(cs);
+      if (mine !== ticket) return;
+      put(en);
+      say(a.trDone);
+    } catch (e) {
+      console.warn('Translation failed', e);
+      if (mine !== ticket) return;
+      source = undefined; // the next edit tries again
+      say((e as Error).message === 'limit' ? a.trLimit : a.trFail);
+    }
+  };
+  const start = (force = false) => { const p = run(force).finally(() => pending.delete(p)); pending.add(p); return p; };
+  inputs.cs.addEventListener('change', () => { void start(); });
+  return h('div', { class: 'pair' }, ...[lang, other].map((l) => h('div', {}, field(`${name} (${l.toUpperCase()})`, inputs[l]), l === 'en' ? h('p', { class: 'tr' }, status, button, undo) : undefined)));
+}
 const group = (title: string, ...children: Child[]) => h('section', { class: 'panel' }, h('h2', { style: 'font-size:1.1rem' }, title), ...children);
 const countrySelect = (value: string, set: (v: string) => void) => {
   const holder = h('span', { class: 'flag-select' });
   const s = select([['', ''], ...rows<Country>('countries').map((c): [string, string] => [c.id, c.name[lang]]).sort((x, y) => x[1].localeCompare(y[1], lang))], value, (v) => { set(v); draw(); });
-  const draw = () => { const f = flagOf(s.value); holder.replaceChildren(...(f ? [flag(f, 24)] : []), s); };
+  const draw = () => { const f = flagOf(s.value); holder.replaceChildren(...(f ? [flag(f, 20)] : []), s); };
   draw();
   return holder;
 };
@@ -223,29 +270,29 @@ function formView(table: Table, id: string, parent?: string) {
     const maker = p.manufacturer ? [p.manufacturer] : [];
     body.append(
       group(a.photos, photoField('products', () => folder, () => p.photos, (v) => { p.photos = v; }, 12)),
-      group(a.basics, both(a.name, p.name), h('p', { class: 'note' }, a.otherLang),
+      group(a.basics, translated(a.name, p.name),
         h('div', { class: 'field' }, a.designer, picker('designers', p.designers, 4, () => p.country, () => {})),
         h('div', { class: 'field' }, a.manufacturer, picker('manufacturers', maker, 1, () => p.country, () => { p.manufacturer = maker[0] ?? ''; })),
         field(a.category, select([['', ''], ...tree()], p.category, (v) => { p.category = v; })),
         check(a.featured, !!p.featured, (v) => { p.featured = v; })),
       group(a.origin, field(a.country, countrySelect(p.country, (v) => { p.country = v; })),
         h('div', { class: 'pair' }, field(a.yearFrom, number(p.yearFrom, (v) => { p.yearFrom = v!; }, { min: 1920, max: 1989, step: 1 })), field(a.yearTo, number(p.yearTo, (v) => { p.yearTo = v; }, { min: 1920, max: 2100, step: 1 }))),
-        both(a.yearLabel, p.yearLabel), h('p', { class: 'note' }, a.yearLabelHint)),
+        translated(a.yearLabel, p.yearLabel), h('p', { class: 'note' }, a.yearLabelHint)),
       group(a.details, h('div', { class: 'quad' }, ...([['w', a.width], ['d', a.depth], ['h', a.height], ['diameter', a.diameter]] as const).map(([k, l]) => field(`${l} (${a.cm})`, number(p.size[k], (v) => { if (v === undefined) delete p.size[k]; else p.size[k] = v; })))),
-        field(a.pattern, text(p.pattern, (v) => { p.pattern = v || undefined; })), both(a.materials, p.materials), both(a.text, p.text, true)),
+        field(a.pattern, text(p.pattern, (v) => { p.pattern = v || undefined; })), translated(a.materials, p.materials), translated(a.text, p.text, true)),
       addressField(p));
   } else if (table === 'categories') {
     const c = row as Category;
     body.append(
-      group(a.basics, both(a.name, c.name), h('p', { class: 'note' }, a.otherLang), field(a.parent, select([['', a.topLevel], ...tree(null, 0, fresh ? undefined : id)], c.parent ?? '', (v) => { c.parent = v || null; }))),
+      group(a.basics, translated(a.name, c.name), field(a.parent, select([['', a.topLevel], ...tree(null, 0, fresh ? undefined : id)], c.parent ?? '', (v) => { c.parent = v || null; }))),
       group(a.photo, photoField('categories', () => folder, () => (c.photo ? [c.photo] : []), (v) => { c.photo = v[0]; }, 1)), addressField(c));
   } else if (table === 'countries') {
     const c = row as Country;
     const flags = [...new Set(rows<Country>('countries').map((x) => x.flag))].sort();
     const choice = h('div', { class: 'flag-grid', role: 'group', 'aria-label': a.flag });
-    const drawFlags = () => choice.replaceChildren(...flags.map((f) => h('button', { type: 'button', class: 'ring', 'aria-label': f, 'aria-pressed': String(f === c.flag), click: () => { c.flag = f; drawFlags(); } }, flag(f, 38))));
+    const drawFlags = () => choice.replaceChildren(...flags.map((f) => h('button', { type: 'button', class: 'ring', 'aria-label': f, 'aria-pressed': String(f === c.flag), click: () => { c.flag = f; drawFlags(); } }, flag(f, 30))));
     drawFlags();
-    body.append(group(a.basics, both(a.name, c.name)), group(a.flag, choice), addressField(c));
+    body.append(group(a.basics, translated(a.name, c.name)), group(a.flag, choice), addressField(c));
   } else {
     const m = row as Designer & Manufacturer;
     m.bio ??= l10n();
@@ -255,14 +302,25 @@ function formView(table: Table, id: string, parent?: string) {
       group(a.basics,
         isDesigner ? h('div', { class: 'pair' }, field(a.first, text(m.first, (v) => { m.first = v; })), field(a.last, text(m.last, (v) => { m.last = v; }))) : field(a.name, text(m.name as unknown as string, (v) => { (m as unknown as Manufacturer).name = v; })),
         isDesigner ? h('div', { class: 'pair' }, field(a.born, number(m.born, (v) => { m.born = v; }, { step: 1 })), field(a.died, number(m.died, (v) => { m.died = v; }, { step: 1 }))) : field(a.city, text(m.city, (v) => { m.city = v || undefined; })),
-        field(a.country, countrySelect(m.country, (v) => { m.country = v; })), both(a.bio, m.bio, true),
+        field(a.country, countrySelect(m.country, (v) => { m.country = v; })), translated(a.bio, m.bio, true),
         check(a.verified, !!m.verified, (v) => { m.verified = v; }, a.verifiedHint)));
   }
 
   const errors = h('div', { class: 'admin-errors', role: 'alert', hidden: true });
   const fill = (v?: L10n) => { if (v) { v.en ||= v.cs; v.cs ||= v.en; } };
+  let saving = false;
   const save = async () => {
+    if (saving) return;
+    saving = true;
+    // on a phone the tapped button does not take the focus, so the last field has not reported its change yet
+    (document.activeElement as HTMLElement | null)?.blur();
+    const button = form.querySelector<HTMLButtonElement>('.admin-save .btn')!;
+    button.disabled = true;
+    try { await Promise.all(pending); if (form.isConnected) await store(); } finally { saving = false; button.disabled = false; }
+  };
+  const store = async () => {
     const r = structuredClone(row) as draft.Row & { name?: string | L10n; slug?: L10n };
+    const missing = Object.values(r).some((v) => v && typeof v === 'object' && 'cs' in v && v.cs && !v.en && hasWords(v.cs) && v !== r.slug);
     if (typeof r.name === 'object') fill(r.name);
     if ('materials' in r) { fill(r.materials); fill(r.text); }
     if ('bio' in r) { fill(r.bio); if (!r.bio?.en) delete r.bio; }
@@ -282,7 +340,7 @@ function formView(table: Table, id: string, parent?: string) {
     if (bad.length) { errors.scrollIntoView({ block: 'center' }); return; }
     // drop undefined keys, so that the stored record equals its JSON
     await draft.put(table, r.id, JSON.parse(JSON.stringify(r)));
-    toast(a.saved);
+    toast(missing ? a.savedCs : a.saved);
     go(table);
   };
   const remove = async () => {
@@ -292,10 +350,11 @@ function formView(table: Table, id: string, parent?: string) {
     await draft.put(table, id, null);
     go(table);
   };
-  return h('form', { submit: (e) => { e.preventDefault(); void save(); }, keydown: (e) => { if ((e as KeyboardEvent).key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT') e.preventDefault(); } },
+  const form = h('form', { submit: (e) => { e.preventDefault(); void save(); }, keydown: (e) => { if ((e as KeyboardEvent).key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT') e.preventDefault(); } },
     h('div', { class: 'form-top' }, h('a', { class: 'round', href: `#${table}`, 'aria-label': a.back }, icon('left')), h('h2', {}, fresh ? `${a[table]}: ${a.newRecord.toLowerCase()}` : label(old!))),
-    body, errors,
+    h('p', { class: 'note', style: 'margin-bottom:18px' }, a.trHint), body, errors,
     h('div', { class: 'admin-save' }, h('button', { class: 'btn' }, icon('check'), a.save), h('a', { class: 'btn ghost', href: `#${table}` }, a.cancel), fresh ? undefined : h('button', { class: 'link', type: 'button', click: remove }, a.del)));
+  return form;
 }
 
 /* Publishing */

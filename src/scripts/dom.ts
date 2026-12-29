@@ -44,7 +44,7 @@ export const initials = (name: string) =>
 export function avatar(name: string, country?: string, size = 64, src?: string) {
   return h('span', { class: 'avatar', style: `--a:${size}px`, 'aria-hidden': 'true' },
     src ? h('img', { class: 'face', src, alt: '' }) : h('span', { class: 'face' }, initials(name)),
-    country ? flag(country, Math.round(size * 0.36)) : undefined);
+    country ? flag(country, Math.round(size * .28)) : undefined);
 }
 
 export function toast(text: string) {
@@ -76,7 +76,7 @@ export function formDialog(opts: { title: string; text?: string; fields: Field[]
     if (f.type === 'country') {
       const select = h('select', { name: f.name, required: f.required }, h('option', { value: '' }), ...countryOptions().map(([v, l]) => h('option', { value: v, selected: v === f.value }, l)));
       const holder = h('span', { class: 'flag-select' });
-      const draw = () => holder.replaceChildren(...(select.value ? [flag(select.value, 24)] : []), select);
+      const draw = () => holder.replaceChildren(...(select.value ? [flag(select.value, 20)] : []), select);
       select.addEventListener('change', draw);
       draw();
       return holder;

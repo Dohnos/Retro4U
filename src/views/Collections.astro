@@ -19,7 +19,7 @@ const rows = await Promise.all(collections.map(async (c) => ({ c, pics: await Pr
     <div class="btns"><a class="btn" href={href(lang, 'collection')}><Icon name="shelf" />{t.makeYours}</a></div></header>
   <div class="flags" id="countries" role="group" aria-label={t.country}>
     <button class="flag-pick" type="button" aria-pressed="true" data-code=""><span class="ring"><Icon name="globe" /></span>{t.allCountries}</button>
-    {codes.map((c) => <button class="flag-pick" type="button" aria-pressed="false" data-code={c}><span class="ring"><Flag code={c} size={40} /></span>{countryName(c, lang)}</button>)}
+    {codes.map((c) => <button class="flag-pick" type="button" aria-pressed="false" data-code={c}><span class="ring"><Flag code={c} size={32} /></span>{countryName(c, lang)}</button>)}
   </div>
   <ul class="shelves" id="shelves">
     {rows.map(({ c, pics }) => (
