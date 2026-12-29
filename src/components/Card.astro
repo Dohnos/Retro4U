@@ -24,7 +24,7 @@ const { group } = categoryPath(p.category);
 >
   <a href={href(lang, 'product', p.id)}>
     <div class="stage">
-      <img src={pic.src} srcset={pic.srcset} sizes="(max-width: 640px) 45vw, 25vw" class:list={{ photo: !pic.placeholder }} alt={`${p.name[lang]}, ${designerNames(p, t.unknownDesigner)}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img src={pic.src} srcset={pic.srcset} sizes="(max-width: 640px) 45vw, 25vw" class:list={{ photo: pic.flat }} alt={`${p.name[lang]}, ${designerNames(p, t.unknownDesigner)}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
     </div>
     <div class="cap">
       <h3>{p.name[lang]}</h3>

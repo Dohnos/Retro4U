@@ -2,7 +2,7 @@
 
 Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami a virtuální sbírkou.
 
-**Verze:** 0.1.0 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
+**Verze:** 0.2.0 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Rozhodnutí
 
@@ -16,6 +16,7 @@ Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami 
 | Období a původ | 1920–1989, území EU a také Británie, Švýcarsko a Norsko. Prodejci jen z EU. |
 | Jazyky | Angličtina (hlavní) a čeština. Později francouzština a němčina. |
 | Vzhled | Galerijní, černobílý, kulaté moderní prvky. Police podle sklo-union.eu. |
+| Fotky | Jen vlastní nebo se svolením či volnou licencí. Barevné, s průhledným pozadím. Práva k fotkám H-269 a U-452 vlastník webu potvrdil. |
 | Doména | retro4u.eu, zatím nekoupená. |
 | Hosting | Test na GitHub Pages, později Cloudflare (Workers, D1) a Cloudinary na fotky. |
 
@@ -52,7 +53,8 @@ Nastavení je popsané v `.env.example`.
 ## Plán
 
 - [x] **0.1** Katalog, SEO stránky, nabídky, poptávky, sbírky
-- [ ] **0.2** Vlastní fotky, úpravy podle zpětné vazby
+- [x] **0.2** První vlastní fotky (H-269, U-452)
+- [ ] Fotky zbývajících 8 předmětů
 - [ ] **0.3** Cloudflare: databáze D1, API, přihlášení, `ApiStore` místo `LocalStore`
 - [ ] **0.4** Skutečné zprávy s upozorněním e-mailem, hodnocení prodejců, ochrana proti spamu
 - [ ] **0.5** Správa katalogu, nahrávání fotek do Cloudinary

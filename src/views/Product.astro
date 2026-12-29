@@ -29,7 +29,7 @@ const similar = products.filter((x) => x.id !== id).sort((a, b) => score(b) - sc
   <div style="padding-top:24px"><Crumbs items={crumbs} /></div>
   <article class="product">
     <figure class="view">
-      <div class="stage"><img id="main-pic" src={pics[0].src} srcset={pics[0].srcset} sizes="(max-width: 860px) 90vw, 50vw" class:list={{ photo: !pics[0].placeholder }} alt={`${p.name[lang]}, ${p.designers.map(designerName).join(', ') || t.unknownDesigner}, ${maker.name}`} fetchpriority="high" /></div>
+      <div class="stage"><img id="main-pic" src={pics[0].src} srcset={pics[0].srcset} sizes="(max-width: 860px) 90vw, 50vw" class:list={{ photo: pics[0].flat }} alt={`${p.name[lang]}, ${p.designers.map(designerName).join(', ') || t.unknownDesigner}, ${maker.name}`} fetchpriority="high" /></div>
       {pics[0].placeholder && <figcaption>{t.illustration}</figcaption>}
       {pics.length > 1 && <div class="thumbs">{pics.map((x, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${t.photo} ${i + 1}`} data-src={x.src} data-srcset={x.srcset}><img src={x.src} alt="" loading="lazy" /></button>)}</div>}
     </figure>

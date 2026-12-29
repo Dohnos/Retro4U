@@ -28,7 +28,7 @@ export const GET: APIRoute = async ({ params }) => {
         designerSort: p.designers.length ? designerById(p.designers[0]).last : 'zzz',
         manufacturer: manufacturerById(p.manufacturer).name,
         year: p.yearFrom, yearLabel: p.yearLabel[lang], pattern: p.pattern, height: p.size.h,
-        src: pic.src, photo: !pic.placeholder, section: section(p.category), offers: offersFor(p.id).length,
+        src: pic.src, photo: pic.flat, section: section(p.category), offers: offersFor(p.id).length,
       };
     }),
   );

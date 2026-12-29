@@ -50,7 +50,9 @@ const now = () => new Date().toISOString();
 class LocalStore implements DataStore {
   private get<T>(key: string, fallback: T): T {
     try {
-      return JSON.parse(localStorage.getItem(`retro4u:v1:${key}`) ?? 'null') ?? fallback;
+      // U-450 was renamed to U-452 in 0.2.0; keeps older saved data working
+      const raw = localStorage.getItem(`retro4u:v1:${key}`)?.replaceAll('"jiroutek-u450"', '"jiroutek-u452"');
+      return JSON.parse(raw ?? 'null') ?? fallback;
     } catch {
       return fallback;
     }

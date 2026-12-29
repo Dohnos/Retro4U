@@ -38,7 +38,7 @@ export const sellers: Seller[] = [
 export const offers: Offer[] = [
   { id: 'o1', productId: 'halabala-h269', sellerId: 'demo-gallery-brno', price: 890, condition: 'excellent', note: 'Restored, new grey bouclé upholstery.', createdAt: '2026-12-12' },
   { id: 'o2', productId: 'halabala-h269', sellerId: 'demo-marta-krakow', price: 420, condition: 'restore', note: 'Original fabric, frame is solid.', createdAt: '2026-12-02' },
-  { id: 'o3', productId: 'jiroutek-u450', sellerId: 'demo-gallery-brno', price: 1150, condition: 'very-good', note: 'Original label inside.', createdAt: '2026-11-20' },
+  { id: 'o3', productId: 'jiroutek-u452', sellerId: 'demo-gallery-brno', price: 1150, condition: 'very-good', note: 'Original label inside.', createdAt: '2026-11-20' },
   { id: 'o4', productId: 'jurnikl-692', sellerId: 'demo-glas-berlin', price: 95, condition: 'excellent', note: 'Clear glass, no chips.', createdAt: '2026-12-18' },
   { id: 'o5', productId: 'vizner-13139', sellerId: 'demo-glas-berlin', price: 75, condition: 'very-good', note: 'Light wear on the base.', createdAt: '2026-12-15' },
   { id: 'o6', productId: 'vizner-13139', sellerId: 'demo-marta-krakow', price: 60, condition: 'good', note: 'Tiny bubble in the glass.', createdAt: '2026-10-30' },

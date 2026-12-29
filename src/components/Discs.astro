@@ -17,7 +17,7 @@ const items = await Promise.all(ids.map(async (id) => {
 <ul class="circles">
   {items.map((i) => (
     <li><a class="circle" href={href(lang, view, i.id)}>
-      <span class="disc">{i.pic && <img src={i.pic.src} class:list={{ photo: !i.pic.placeholder }} alt="" loading="lazy" />}</span>
+      <span class="disc">{i.pic && <img src={i.pic.src} class:list={{ photo: i.pic.flat }} alt="" loading="lazy" />}</span>
       <span><strong style="color:var(--ink)">{i.strong}</strong><span>{i.sub}</span></span>
     </a></li>
   ))}

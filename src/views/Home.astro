@@ -12,13 +12,13 @@ import { asset, href } from '../lib/routes';
 import Discs from '../components/Discs.astro';
 const { lang, heading } = Astro.props as { lang: Lang; heading: string };
 const t = ui[lang];
-const order = ['jurnikl-692', 'jacobsen-3107', 'hurka-1621', 'jiroutek-u450', 'bianconi-fazzoletto', 'halabala-h269', 'vizner-13139', 'navratil-vertex'];
-const scale: Record<string, number> = { 'jurnikl-692': .62, 'hurka-1621': .66, 'bianconi-fazzoletto': .6, 'vizner-13139': .52, 'halabala-h269': .74, 'jiroutek-u450': 1, 'jacobsen-3107': .86, 'navratil-vertex': .84 };
+const order = ['jurnikl-692', 'jacobsen-3107', 'hurka-1621', 'jiroutek-u452', 'bianconi-fazzoletto', 'halabala-h269', 'vizner-13139', 'navratil-vertex'];
+const scale: Record<string, number> = { 'jurnikl-692': .62, 'hurka-1621': .66, 'bianconi-fazzoletto': .6, 'vizner-13139': .52, 'halabala-h269': .82, 'jiroutek-u452': .62, 'jacobsen-3107': .86, 'navratil-vertex': .84 };
 const strip = await Promise.all(order.map(async (id) => { const p = products.find((x) => x.id === id)!; return { p, pic: (await pictures(p))[0] }; }));
 const wanted = products.filter((p) => !offersFor(p.id).length && demandsFor(p.id).length).sort((a, b) => demandsFor(b.id).length - demandsFor(a.id).length);
 const cats = await Promise.all(categories.map(async (c) => {
   const first = inCategory(c)[0];
-  const pic = first ? (await pictures(first))[0] : { src: asset(`illustrations/category-${c.id}.svg`), placeholder: true };
+  const pic = first ? (await pictures(first))[0] : { src: asset(`illustrations/category-${c.id}.svg`), placeholder: true, flat: false };
   return { url: href(lang, 'category', c.id), title: c.name[lang], pic };
 }));
 ---
@@ -36,7 +36,7 @@ const cats = await Promise.all(categories.map(async (c) => {
   <div class="strip">
     <ul>
       {strip.map(({ p, pic }) => (
-        <li style={`--s:${scale[p.id]}`}><a href={href(lang, 'product', p.id)}><img src={pic.src} srcset={pic.srcset} sizes="300px" class:list={{ photo: !pic.placeholder }} alt={`${p.name[lang]}, ${designerNames(p, t.unknownDesigner)}`} decoding="async" /></a></li>
+        <li style={`--s:${scale[p.id]}`}><a href={href(lang, 'product', p.id)}><img src={pic.src} srcset={pic.srcset} sizes="300px" class:list={{ photo: pic.flat }} alt={`${p.name[lang]}, ${designerNames(p, t.unknownDesigner)}`} decoding="async" /></a></li>
       ))}
     </ul>
   </div>
@@ -44,7 +44,7 @@ const cats = await Promise.all(categories.map(async (c) => {
 <section class="wrap section">
   <div class="head"><h2>{t.categories}</h2><a href={href(lang, 'catalog')}>{t.allPieces}</a></div>
   <ul class="circles five">
-    {cats.map((c) => <li><a class="circle" href={c.url}><span class="disc"><img src={c.pic.src} class:list={{ photo: !c.pic.placeholder }} alt="" loading="lazy" /></span><strong>{c.title}</strong></a></li>)}
+    {cats.map((c) => <li><a class="circle" href={c.url}><span class="disc"><img src={c.pic.src} class:list={{ photo: c.pic.flat }} alt="" loading="lazy" /></span><strong>{c.title}</strong></a></li>)}
   </ul>
 </section>
 <section class="wrap section">

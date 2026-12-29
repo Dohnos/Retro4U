@@ -17,6 +17,8 @@ export interface Picture {
   src: string;
   srcset?: string;
   placeholder: boolean;
+  /** Opaque photo on a white background: blended into the shelf instead of standing on it. */
+  flat: boolean;
 }
 
 export async function pictures(p: Product): Promise<Picture[]> {
@@ -26,6 +28,7 @@ export async function pictures(p: Product): Promise<Picture[]> {
       src: at(id, 640),
       srcset: widths.map((w) => `${at(id, w)} ${w}w`).join(', '),
       placeholder: false,
+      flat: true,
     }));
   }
   const local = Object.keys(files).filter((f) => f.includes(`/products/${p.id}/`)).sort();
@@ -34,9 +37,9 @@ export async function pictures(p: Product): Promise<Picture[]> {
       local.map(async (f) => {
         const src = files[f].default;
         const img = await getImage({ src, format: 'webp', width: Math.min(640, src.width), widths: widths.filter((w) => w <= src.width) });
-        return { src: img.src, srcset: img.srcSet.attribute || undefined, placeholder: false };
+        return { src: img.src, srcset: img.srcSet.attribute || undefined, placeholder: false, flat: src.format === 'jpg' };
       }),
     );
   }
-  return [{ src: asset(`illustrations/${p.id}.svg`), placeholder: true }];
+  return [{ src: asset(`illustrations/${p.id}.svg`), placeholder: true, flat: false }];
 }

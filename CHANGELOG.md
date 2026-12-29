@@ -2,6 +2,15 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.2.0] - 2026-12-29
+
+### Přidáno
+- Vlastní fotky křesla H-269 a komody U-452 s průhledným pozadím.
+
+### Změněno
+- Skříňka U-450 je nově komoda U-452 v kategorii Sideboardy: nový název, URL, rozměry a popis podle fotky.
+- Křeslo H-269 má období 1933 až 50. léta místo 30. let.
+
 ## [0.1.0] - 2026-12-29
 
 ### Přidáno

@@ -8,7 +8,7 @@ export const products: Product[] = [
   {
     id: 'halabala-h269', slug: { en: 'armchair-h269', cs: 'kreslo-h269' }, name: { en: 'Armchair H-269', cs: 'Křeslo H-269' },
     designers: ['jindrich-halabala'], manufacturer: 'up-zavody', category: 'armchairs', country: 'czechoslovakia',
-    yearFrom: 1930, yearTo: 1939, yearLabel: { en: '1930s', cs: '30. léta' }, pattern: 'H-269',
+    yearFrom: 1933, yearTo: 1959, yearLabel: { en: '1933–1950s', cs: '1933 až 50. léta' }, pattern: 'H-269',
     materials: { en: 'Bent beech, sprung upholstery', cs: 'Ohýbaný buk, pružinové čalounění' }, size: { w: 71, d: 91, h: 71 },
     text: {
       en: 'The sweeping bentwood armrest runs in one line from the back to the floor and carries the whole chair. The low, deep seat made the H-269 a favourite reading chair, and most surviving pieces have been reupholstered at least once.',
@@ -16,13 +16,13 @@ export const products: Product[] = [
     },
   },
   {
-    id: 'jiroutek-u450', slug: { en: 'cabinet-u450', cs: 'skrinka-u450' }, name: { en: 'Cabinet U-450', cs: 'Skříňka U-450' },
-    designers: ['jiri-jiroutek'], manufacturer: 'interier-praha', category: 'cabinets', country: 'czechoslovakia',
-    yearFrom: 1958, yearLabel: { en: '1958', cs: '1958' }, pattern: 'U-450',
-    materials: { en: 'Oak veneer, lacquered fronts, beech legs', cs: 'Dubová dýha, lakovaná čela, bukové nohy' }, size: { w: 110, d: 45, h: 135 },
+    id: 'jiroutek-u452', slug: { en: 'sideboard-u452', cs: 'komoda-u452' }, name: { en: 'Sideboard U-452', cs: 'Komoda U-452' },
+    designers: ['jiri-jiroutek'], manufacturer: 'interier-praha', category: 'sideboards', country: 'czechoslovakia',
+    yearFrom: 1958, yearTo: 1969, yearLabel: { en: '1958–1960s', cs: '1958 až 60. léta' }, pattern: 'U-452',
+    materials: { en: 'Oak veneer, lacquered sliding doors', cs: 'Dubová dýha, lakovaná posuvná dvířka' }, size: { w: 110, d: 45, h: 76 },
     text: {
-      en: 'Part of the modular U series designed for Interiér Praha. A plain veneered body on slanted legs meets a grid of drawers in contrasting colours. Look for the original label inside, which names the plant.',
-      cs: 'Součást modulární řady U pro Interiér Praha. Jednoduchý dýhovaný korpus na šikmých nohách doplňuje mřížka zásuvek v kontrastních barvách. Uvnitř hledejte původní štítek s názvem závodu.',
+      en: 'Part of the Universal series that Jiroutek designed for Interiér Praha in 1958. A plain veneered body on slanted legs is closed by two sliding doors in contrasting colours, here pink and off-white. Doors came in several colours, so check whether the paint is original.',
+      cs: 'Součást řady Universal, kterou Jiroutek navrhl v roce 1958 pro Interiér Praha. Jednoduchý dýhovaný korpus na šikmých nohách uzavírá dvojice posuvných dvířek v kontrastních barvách, tady růžové a krémově bílé. Dvířka se dělala ve více barvách, zkontrolujte proto, jestli je lak původní.',
     },
   },
   {
