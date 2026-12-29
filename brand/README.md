@@ -35,4 +35,4 @@ Anglické verze:
 
 Všechno se vyrábí z `brand/src/`. Změň větu, fotku nebo barvu v `build.mjs` a spusť `node brand/src/build.mjs` (potřebuje Playwright s Chromiem). Přepíše obrázky, manuál i ikony webu. Texty v tomto souboru a na webu (`src/lib/i18n.ts`) uprav ručně.
 
-Tvar loga je v `src/lib/logo.json`, web i manuál ho berou odtud. Písma Unbounded a Instrument Sans mají licenci OFL.
+Tvar loga je v `src/lib/logo.json`, web i manuál ho berou odtud. Kreslí ho `brand/src/outline.py`. Písma Unbounded a Instrument Sans mají licenci OFL.

@@ -18,7 +18,7 @@ const centre = 800, floor = 566;
 const backdrop = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#e2e2e5"/><stop offset=".7" stop-color="#f1f1f3"/><stop offset=".7" stop-color="#c9c9cd"/><stop offset="1" stop-color="#dcdcdf"/></linearGradient></defs>
   <path fill="#fff" d="M0 0h1200v630H0z"/><path fill="url(#s)" d="M0 510h1200v120H0z"/><circle cx="${centre}" cy="311" r="245" fill="#e6e6e9"/>
-  <g transform="translate(70 64) scale(.64)"><path d="${logo.letters}"/><circle cx="${logo.cx}" cy="${logo.cy}" r="${logo.r}"/><path fill="#fff" d="${logo.four}"/></g></svg>`);
+  <path transform="translate(70 62) scale(.62)" d="${logo.wordmark}"/></svg>`);
 
 export const GET: APIRoute = async ({ params }) => {
   const file = source(params.id!);

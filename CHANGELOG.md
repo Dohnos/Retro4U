@@ -2,6 +2,12 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.4] - 2026-12-29
+
+### Změněno
+- Nové logo: 4U je jedna ohnutá linka, která vyjíždí z černého kruhu. Inspirací je područka křesla H-269.
+- Logo je vyměněné na webu, v ikonách, profilové fotce, bannerech, náhledech při sdílení i v manuálu značky.
+
 ## [0.3.3] - 2026-12-29
 
 ### Změněno

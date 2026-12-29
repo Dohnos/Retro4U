@@ -41,7 +41,7 @@ button { cursor: pointer; }
 .top { position: sticky; top: 0; z-index: 20; background: rgb(255 255 255 / .92); backdrop-filter: blur(14px); }
 .top-in { display: flex; align-items: center; gap: 8px; padding: 12px var(--pad); }
 .logo { display: block; margin-right: auto; }
-.mark { display: block; height: 34px; fill: currentColor; } .mark .cut { fill: var(--logo-cut, #fff); }
+.mark { display: block; height: 36px; fill: currentColor; }
 .nav { display: flex; gap: 2px; }
 .nav a { padding: 9px 14px; border-radius: 99px; text-decoration: none; font-weight: 500; font-size: .95rem; white-space: nowrap; }
 .nav a:hover, .round:hover { background: var(--soft); }
@@ -65,7 +65,6 @@ main { display: block; min-height: 60vh; }
 .crumbs a:hover { text-decoration: underline; }
 .foot { margin-top: var(--gap); background: var(--ink); color: #fff; border-radius: var(--r) var(--r) 0 0; padding: 48px var(--pad) 40px; }
 .foot-in { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 32px; max-width: 1448px; margin: auto; }
-.foot .logo { --logo-cut: var(--ink); }
 .foot p { color: #b9b9bd; max-width: 40ch; margin-top: 14px; }
 .foot li a { display: inline-block; padding: 5px 0; text-decoration: none; }
 .foot li a:hover { text-decoration: underline; }

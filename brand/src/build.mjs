@@ -15,10 +15,13 @@ const data = (path, type) => `data:${type};base64,${readFileSync(path).toString(
 const chair = data('src/assets/products/halabala-h269/1.webp', 'image/webp');
 const sideboard = data('src/assets/products/jiroutek-u452/1.webp', 'image/webp');
 
-const wordmark = (ink, cut, attrs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${logo.width} ${logo.height}" ${attrs}><path fill="${ink}" d="${logo.letters}"/><circle fill="${ink}" cx="${logo.cx}" cy="${logo.cy}" r="${logo.r}"/><path fill="${cut}" d="${logo.four}"/></svg>`;
-const symbol = (ink, cut, attrs = '', d = logo.symbol) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" ${attrs}><circle fill="${ink}" cx="50" cy="50" r="50"/><path fill="${cut}" d="${d}"/></svg>`;
+const wordmark = (ink, attrs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${logo.width} ${logo.height}" ${attrs}><path fill="${ink}" d="${logo.wordmark}"/></svg>`;
+const symbol = (ink, attrs = '', d = logo.symbol) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" ${attrs}><path fill="${ink}" d="${d}"/></svg>`;
 /** Full square for places that cut the corners themselves. k = size of the 4U. */
-const square = (k) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="${INK}" d="M0 0h100v100H0z"/><path fill="#fff" transform="translate(50 50) scale(${k}) translate(-50 -50)" d="${logo.symbol}"/></svg>`;
+const square = (k) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="${INK}" d="M0 0h100v100H0z"/><path fill="#fff" transform="translate(50 50) scale(${k}) translate(-50 -50)" d="${logo.line}"/></svg>`;
+
+/** For icons that cannot follow the dark mode: the line is white inside the circle, not cut out. */
+const plate = (d) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><clipPath id="p"><circle cx="50" cy="50" r="50"/></clipPath><g clip-path="url(#p)"><path fill="${INK}" d="M0 0h100v100H0z"/><path fill="#fff" d="${d}"/></g></svg>`;
 
 const face = (family, file, range) => `@font-face{font-family:${family};font-weight:200 900;src:url(${data(`node_modules/@fontsource-variable/${file}`, 'font/woff2')});unicode-range:${range}}`;
 const latin = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215';
@@ -45,21 +48,21 @@ const banners = {};
 for (const l of ['cs', 'en']) {
   // Phones cut the sides: everything important stays in the middle 1120 px (291–1411)
   banners[`facebook-cover-${l}`] = [1702, 630, `<div class="b" style="width:1702px;height:630px"><i class="shelf" style="height:118px"></i>
-    <div style="left:340px;top:92px;width:560px">${wordmark(INK, '#fff', 'height="92"')}<h2 style="font-size:37px;margin-top:38px">${slogan[l]}</h2></div>
+    <div style="left:340px;top:92px;width:560px">${wordmark(INK, 'height="92"')}<h2 style="font-size:37px;margin-top:38px">${slogan[l]}</h2></div>
     ${disc(940, 74, 410, '#e6e6e9')}${piece(chair, 912, 62, 464)}${piece(sideboard, 1430, 66, 420)}</div>`];
   // The profile picture can cover the middle of the bottom edge
   banners[`pinterest-cover-${l}`] = [1600, 900, `<div class="b dark" style="width:1600px;height:900px"><i class="shelf" style="height:150px"></i>
-    <div style="left:110px;top:150px;width:660px">${wordmark('#fff', INK, 'height="122"')}<h2 style="font-size:43px;margin-top:52px">${slogan[l]}</h2></div>
+    <div style="left:110px;top:150px;width:660px">${wordmark('#fff', 'height="122"')}<h2 style="font-size:43px;margin-top:52px">${slogan[l]}</h2></div>
     ${disc(850, 92, 650, '#fff')}${piece(chair, 830, 78, 690)}</div>`];
 }
 // One picture across three posts. The profile shows 3:4, so 34 px at the sides of each post are hidden there.
 const panorama = `<div class="b" style="width:3240px;height:1350px"><i class="shelf" style="height:270px"></i>
   ${disc(120, 178, 840, '#e6e6e9')}${piece(chair, 90, 150, 900)}
-  <div style="left:1200px;bottom:178px">${symbol(INK, '#fff', 'width="840"')}</div>
+  <div style="left:1200px;bottom:178px">${symbol(INK, 'width="840"')}</div>
   ${disc(2280, 178, 840, '#e6e6e9')}${piece(sideboard, 2250, 158, 900)}</div>`;
 
 // Preview of a link to the website, no language
-const share = `<div class="b" style="width:1200px;height:630px"><i class="shelf" style="height:120px"></i><div style="left:80px;top:64px">${wordmark(INK, '#fff', 'height="104"')}</div>
+const share = `<div class="b" style="width:1200px;height:630px"><i class="shelf" style="height:120px"></i><div style="left:80px;top:64px">${wordmark(INK, 'height="104"')}</div>
   ${disc(130, 74, 370, '#e6e6e9')}${piece(chair, 105, 62, 420)}${disc(690, 74, 370, '#e6e6e9')}${piece(sideboard, 652, 66, 446)}</div>`;
 
 for (const d of ['logo', 'social']) mkdirSync(`brand/${d}`, { recursive: true });
@@ -75,17 +78,17 @@ async function shoot(html, width, height, file, { transparent = false, clip } = 
 }
 
 /* Logo */
-const versions = { black: [INK, '#fff'], white: ['#fff', INK] };
-await Promise.all(Object.entries(versions).flatMap(([name, [ink, cut]]) => {
-  writeFileSync(`brand/logo/logo-${name}.svg`, wordmark(ink, cut));
-  writeFileSync(`brand/logo/symbol-${name}.svg`, symbol(ink, cut));
-  return [shoot(wordmark(ink, cut), 2400, Math.round(2400 * logo.height / logo.width), `brand/logo/logo-${name}.png`, { transparent: true }),
-    shoot(symbol(ink, cut), 1200, 1200, `brand/logo/symbol-${name}.png`, { transparent: true })];
+const versions = { black: INK, white: '#fff' };
+await Promise.all(Object.entries(versions).flatMap(([name, ink]) => {
+  writeFileSync(`brand/logo/logo-${name}.svg`, wordmark(ink));
+  writeFileSync(`brand/logo/symbol-${name}.svg`, symbol(ink));
+  return [shoot(wordmark(ink), 2400, Math.round(2400 * logo.height / logo.width), `brand/logo/logo-${name}.png`, { transparent: true }),
+    shoot(symbol(ink), 1200, 1200, `brand/logo/symbol-${name}.png`, { transparent: true })];
 }));
 
 /* Website icons */
-writeFileSync('public/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><style>circle{fill:${INK}}path{fill:#fff}@media(prefers-color-scheme:dark){circle{fill:#fff}path{fill:${INK}}}</style><circle cx="50" cy="50" r="50"/><path d="${logo.tiny}"/></svg>\n`);
-const tiny = await Promise.all([16, 32, 48].map((n) => shoot(symbol(INK, '#fff', '', logo.tiny), n, n, undefined, { transparent: true })));
+writeFileSync('public/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><style>path{fill:${INK}}@media(prefers-color-scheme:dark){path{fill:#fff}}</style><path d="${logo.tiny}"/></svg>\n`);
+const tiny = await Promise.all([16, 32, 48].map((n) => shoot(plate(logo.lineTiny), n, n, undefined, { transparent: true })));
 const head = Buffer.alloc(6 + 16 * tiny.length);
 head.writeUInt16LE(1, 2);
 head.writeUInt16LE(tiny.length, 4);
@@ -98,14 +101,14 @@ tiny.forEach((png, i) => {
 writeFileSync('public/favicon.ico', Buffer.concat([head, ...tiny]));
 await Promise.all([
   shoot(square(1), 180, 180, 'public/apple-touch-icon.png'),
-  ...[192, 512].map((n) => shoot(symbol(INK, '#fff'), n, n, `public/icon-${n}.png`, { transparent: true })),
+  ...[192, 512].map((n) => shoot(plate(logo.line), n, n, `public/icon-${n}.png`, { transparent: true })),
   shoot(square(.8), 512, 512, 'public/icon-maskable-512.png'),
   shoot(share, 1200, 630, 'public/share.png'),
 ]);
 
 /* Social networks */
 const shots = Object.fromEntries(await Promise.all([
-  shoot(square(.88), 1080, 1080, 'brand/social/profile.png').then((p) => ['profile', p]),
+  shoot(square(.9), 1080, 1080, 'brand/social/profile.png').then((p) => ['profile', p]),
   ...Object.entries(banners).map(async ([name, [w, h, html]]) => [name, await shoot(html, w, h, `brand/social/${name}.png`)]),
   ...[1, 2, 3].map(async (n) => [`ig${n}`, await shoot(panorama, 3240, 1350, `brand/social/instagram-${n}.png`, { clip: { x: (n - 1) * 1080, y: 0, width: 1080, height: 1350 } })]),
 ]));

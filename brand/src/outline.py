@@ -1,34 +1,61 @@
-"""Draws src/lib/logo.json from the Unbounded font (OFL). Run from the project root, needs: pip install fonttools brotli"""
+"""Draws src/lib/logo.json: the word from the Unbounded font (OFL) and the 4U made of one bent line.
+
+Run from the project root, needs: pip install fonttools brotli skia-pathops
+"""
 import json
-from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
+import pathops
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
-F='node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2'
-def font(w): return instantiateVariableFont(TTFont(F),{'wght':w})
-f=font(600);gs=f.getGlyphSet();cm=f.getBestCmap();upm=f['head'].unitsPerEm
-cap=f['OS/2'].sCapHeight;print('upm',upm,'cap',cap)
-S=100/cap                      # cap height = 100
-def bounds(gs,g):
-    b=BoundsPen(gs);gs[g].draw(b);return b.bounds
-def draw(gs,g,s,x,y,k=1):
-    p=SVGPathPen(gs,ntos=lambda v:('%.2f'%v).rstrip('0').rstrip('.'));gs[g].draw(TransformPen(p,(s*k,0,0,-s,x,y)));return p.getCommands()
+from fontTools.svgLib.path import parse_path
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 
-f7=font(820);g7=f7.getGlyphSet();G=[cm[ord('4')],cm[ord('U')]];B=[bounds(g7,g) for g in G]
-K=.83 # heavier weight, narrowed: taller letters fit the circle and keep the stroke of the wordmark
-def mark(h,cx,cy,space=.07):
-    """White 4U, centred as one shape. h = cap height."""
-    s=h/(B[0][3]-B[0][1]);w=[(b[2]-b[0])*s*K for b in B];x=cx-(w[0]+w[1]+space*h)/2
-    return draw(g7,G[0],s,x-B[0][0]*s*K,cy+h/2+B[0][1]*s,K)+draw(g7,G[1],s,x+w[0]+space*h-B[1][0]*s*K,cy+h/2,K),round(w[0]+w[1]+space*h,1)
-D=172;R=D/2;cy=R;base=cy+50;track=-.05*upm
-x=0;letters=[]
-for i,ch in enumerate('Retro'):
-    g=cm[ord(ch)];b=bounds(gs,g)
-    if i==0: x=-b[0]*S
-    letters.append(draw(gs,g,S,x,base));end=x+b[2]*S
-    x+=(gs[g].width+track)*S
-cx=end+10+R
-four,w=mark(69,cx,cy);sym,w2=mark(40,50,50);tiny,w3=mark(43.5,50,50,.1)
-print(w/D,w2,w3)
-json.dump(dict(width=round(cx+R,2),height=D,letters=' '.join(letters),cx=round(cx,2),cy=cy,r=R,four=four,symbol=sym,tiny=tiny),open('src/lib/logo.json','w'),indent=1)
+# In a 100 x 100 box. The line leaves the circle at the top, that is why it continues above 0.
+LINE = 'M42.5 58.5H19C15 58.5 13.3 54.8 16 51.5L35 26.5C37.7 22.8 42.5 24.5 42.5 29.5V58.5C42.5 69.5 49.5 77 59.5 77S76.5 69.5 76.5 58.5V-80'
+CIRCLE = 'M50 0A50 50 0 0 1 50 100A50 50 0 0 1 50 0Z'
+WIDTH, WIDTH_TINY = 12.5, 13
+
+number = lambda v: ('%.2f' % v).rstrip('0').rstrip('.')
+def svg(path, s=1, x=0, y=0):
+    pen = SVGPathPen(None, ntos=number)
+    path.draw(TransformPen(pen, (s, 0, 0, s, x, y)))
+    return pen.getCommands()
+def path(d):
+    p = pathops.Path()
+    parse_path(d, p.getPen())
+    return p
+def line(width):
+    p = path(LINE)
+    p.stroke(width, pathops.LineCap.BUTT_CAP, pathops.LineJoin.ROUND_JOIN, 4)
+    p.simplify(fix_winding=True)
+    return p
+def disc(width):
+    """The circle with the line cut out of it."""
+    return pathops.op(path(CIRCLE), line(width), pathops.PathOp.DIFFERENCE, fix_winding=True)
+
+font = instantiateVariableFont(TTFont('node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2'), {'wght': 600})
+glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
+upm = font['head'].unitsPerEm
+S = 100 / font['OS/2'].sCapHeight  # capital letters are 100 high
+D = 180                            # circle next to them
+base = D / 2 + 50
+x, letters = 0, []
+for i, ch in enumerate('Retro'):
+    g = cmap[ord(ch)]
+    b = BoundsPen(glyphs)
+    glyphs[g].draw(b)
+    if i == 0:
+        x = -b.bounds[0] * S
+    pen = SVGPathPen(glyphs, ntos=number)
+    glyphs[g].draw(TransformPen(pen, (S, 0, 0, -S, x, base)))
+    letters.append(pen.getCommands())
+    end = x + b.bounds[2] * S
+    x += (glyphs[g].width - .05 * upm) * S
+left = end + 11
+json.dump({
+    'width': round(left + D, 2), 'height': D,
+    'wordmark': ' '.join(letters) + svg(disc(WIDTH), D / 100, left, 0),
+    'symbol': svg(disc(WIDTH)), 'tiny': svg(disc(WIDTH_TINY)),
+    'line': svg(line(WIDTH)), 'lineTiny': svg(line(WIDTH_TINY)),
+}, open('src/lib/logo.json', 'w'), indent=1)

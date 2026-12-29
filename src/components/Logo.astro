@@ -1,5 +1,5 @@
 ---
-/** The wordmark as outlines, so it looks the same before the font loads. Colours: currentColor and --logo-cut. */
+/** The logo as outlines, so it looks the same before the font loads. Takes the text colour, the 4U is cut out. */
 import logo from '../lib/logo.json';
 ---
-<svg class="mark" viewBox={`0 0 ${logo.width} ${logo.height}`} aria-hidden="true"><path d={logo.letters} /><circle cx={logo.cx} cy={logo.cy} r={logo.r} /><path class="cut" d={logo.four} /></svg>
+<svg class="mark" viewBox={`0 0 ${logo.width} ${logo.height}`} aria-hidden="true"><path d={logo.wordmark} /></svg>
