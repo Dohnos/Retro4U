@@ -8,5 +8,5 @@
 - Před prací stáhni `main`: správce do něj commituje změny katalogu z administrace.
 - Katalog je v `src/data/catalog/*.json` (odsazení jedna mezera). Pravidla hlídá `src/lib/validate.ts`.
 - Data návštěvníka čti a zapisuj jen přes rozhraní `DataStore` v `src/scripts/store.ts`.
-- Vzhled je černobílý, bez barevného akcentu.
+- Vzhled je černobílý, bez barevného akcentu. Pravidla značky jsou v `brand/`, logo na webu kresli přes `src/components/Logo.astro`.
 - Před odesláním spusť `npm run build`.

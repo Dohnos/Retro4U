@@ -2,6 +2,17 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.2] - 2026-12-29
+
+### Přidáno
+- Manuál značky, logo v SVG a PNG, bannery na Facebook, Instagram a Pinterest a texty do bio ve složce `brand/`.
+- Ikony webu pro prohlížeče a telefony.
+
+### Změněno
+- Nové logo: v kruhu je celé 4U, ne jen čtyřka.
+- Nová věta značky na úvodní stránce.
+- Náhled odkazu při sdílení webu má logo.
+
 ## [0.3.1] - 2026-12-29
 
 ### Přidáno

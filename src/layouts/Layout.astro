@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import type { Lang } from '../data/types';
+import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import { langs, ui } from '../lib/i18n';
 import { absolute, asset, href, type Route } from '../lib/routes';
@@ -13,7 +14,7 @@ interface Props {
   image?: string;
   ld?: object[];
 }
-const { lang, title, description, route, image = asset('og/default.png'), ld = [] } = Astro.props;
+const { lang, title, description, route, image = asset('share.png'), ld = [] } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'en' ? 'cs' : 'en';
 const key = route?.key as { view: Parameters<typeof href>[1]; id?: string } | undefined;
@@ -42,7 +43,10 @@ const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
     <meta property="og:image" content={absolute(image)} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href={asset('favicon.ico')} sizes="32x32" />
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <link rel="manifest" href={asset('site.webmanifest')} />
     <link rel="sitemap" href={asset('sitemap.xml')} />
     {ld.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
   </head>
@@ -51,7 +55,7 @@ const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
     <p class="demo">{t.demo}</p>
     <header class="top">
       <div class="top-in">
-        <a class="logo" href={href(lang, 'home')} aria-label="Retro4U">Retro<i>4</i>U</a>
+        <a class="logo" href={href(lang, 'home')} aria-label="Retro4U"><Logo /></a>
         <nav class="nav" aria-label={t.menu}>
           {nav.map((n) => <a href={n.url} aria-current={key?.view === n.view ? 'page' : undefined}>{n.label}</a>)}
         </nav>
@@ -72,7 +76,7 @@ const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
     <footer class="foot">
       <div class="foot-in">
         <div>
-          <a class="logo" href={href(lang, 'home')} aria-label="Retro4U">Retro<i>4</i>U</a>
+          <a class="logo" href={href(lang, 'home')} aria-label="Retro4U"><Logo /></a>
           <p>{t.tagline}. {t.footer}</p>
         </div>
         <ul>{nav.slice(0, 4).map((n) => <li><a href={n.url}>{n.label}</a></li>)}</ul>
