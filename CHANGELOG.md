@@ -2,6 +2,11 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.8] - 2026-12-30
+
+### Přidáno
+- Krátké úvodní video na hlavní stránce, nad nadpisem. Přehraje se jednou, u nového návštěvníka až po zavření průvodce. Telefon stahuje menší verzi. Kdo má v zařízení vypnuté animace, vidí jen obrázek.
+
 ## [0.3.7] - 2026-12-30
 
 ### Přidáno

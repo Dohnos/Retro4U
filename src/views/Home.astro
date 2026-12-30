@@ -6,7 +6,7 @@ import { products } from '../data/catalog';
 import { childrenOf, demandsFor, designerNames, inCategory, offersFor, topDesigners, topManufacturers } from '../lib/catalog';
 import { ui } from '../lib/i18n';
 import { picture, pictures } from '../lib/images';
-import { href } from '../lib/routes';
+import { asset, href } from '../lib/routes';
 import Discs from '../components/Discs.astro';
 const { lang, heading } = Astro.props as { lang: Lang; heading: string };
 const t = ui[lang];
@@ -20,6 +20,12 @@ const cats = await Promise.all(childrenOf(null).map(async (c) => ({
 })));
 ---
 <section class="hero">
+  <div class="wrap">
+    <video class="hero-film" width="1280" height="720" poster={asset('video/hero.webp')} muted playsinline disablepictureinpicture preload="auto" aria-label={t.heroFilm}>
+      <source src={asset('video/hero-small.mp4')} type="video/mp4" media="(max-width: 700px)" />
+      <source src={asset('video/hero.mp4')} type="video/mp4" />
+    </video>
+  </div>
   <div class="wrap hero-text">
     <h1>{heading}</h1>
     <div>

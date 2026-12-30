@@ -77,3 +77,11 @@ function tour() {
 $('#guide').addEventListener('click', tour);
 /* Product pages are often opened from a search engine, so the guide does not get in the way there. */
 if (!seen() && document.body.dataset.tour === 'auto') tour();
+
+/* The film on the home page plays once, and only when the visitor can see it: not behind the guide, not with animations turned off. */
+const film = document.querySelector<HTMLVideoElement>('.hero-film');
+if (film && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const play = () => { film.play().catch(() => { /* the browser saves power, the picture stays */ }); };
+  const guide = document.querySelector('dialog.tour');
+  if (guide) guide.addEventListener('close', play); else play();
+}
