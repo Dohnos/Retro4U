@@ -1,0 +1,6 @@
+---
+/** Icon of the menu and footer set. One file for all of them, so the browser downloads it once. */
+import { asset } from '../lib/routes';
+const { name } = Astro.props as { name: string };
+---
+<svg class="menu-icon" viewBox="0 0 100 100" aria-hidden="true"><use href={`${asset('icons.svg')}#${name}`} /></svg>

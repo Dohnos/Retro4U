@@ -3,6 +3,7 @@ import '../styles/global.css';
 import type { Lang } from '../data/types';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
+import MenuIcon from '../components/MenuIcon.astro';
 import { langs, ui } from '../lib/i18n';
 import { absolute, asset, href, type Route } from '../lib/routes';
 
@@ -21,6 +22,13 @@ const key = route?.key as { view: Parameters<typeof href>[1]; id?: string } | un
 const to = (l: Lang) => (key ? href(l, key.view, key.id) : href(l, 'home'));
 const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true' && route?.index;
 const nav = (['catalog', 'designers', 'manufacturers', 'wanted', 'sellers', 'collections', 'collection'] as const).map((view) => ({ view, url: href(lang, view), label: t[view] }));
+const link = (view: 'wishlist' | 'account' | (typeof nav)[number]['view']) => ({ view, url: href(lang, view), label: t[view] });
+const menu = [...nav, link('wishlist'), link('account')];
+const groups = [
+  { title: t.footDiscover, links: [link('catalog'), link('designers'), link('manufacturers'), link('collections')] },
+  { title: t.footTrade, links: [link('sellers'), link('wanted')], guide: true },
+  { title: t.footYou, links: [link('collection'), link('wishlist'), link('account')] },
+];
 const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
 ---
 <!doctype html>
@@ -69,20 +77,30 @@ const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
     <div class="sheet" id="menu" popover>
       <button class="round" popovertarget="menu" popovertargetaction="hide" aria-label={t.close}><Icon name="close" /></button>
       <nav aria-label={t.menu}>
-        {nav.map((n) => <a href={n.url}>{n.label}</a>)}
-        <a href={href(lang, 'wishlist')}>{t.wishlist}</a>
-        <a href={href(lang, 'account')}>{t.account}</a>
+        {menu.map((n) => <a href={n.url} aria-current={key?.view === n.view ? 'page' : undefined}><MenuIcon name={n.view} />{n.label}</a>)}
       </nav>
     </div>
     <main id="main"><slot /></main>
     <footer class="foot">
+      <div class="foot-photo"><img src={asset('footer.webp')} alt="" width="1400" height="933" loading="lazy" decoding="async" /></div>
       <div class="foot-in">
-        <div>
+        <p class="foot-quote">{t.quote}</p>
+        <div class="foot-links">
+          {groups.map((g) => (
+            <div>
+              <h2>{g.title}</h2>
+              <ul>
+                {g.links.map((n) => <li><a href={n.url}><MenuIcon name={n.view} />{n.label}</a></li>)}
+                {g.guide && <li><button type="button" id="guide"><MenuIcon name="guide" />{t.guide}</button></li>}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div class="foot-end">
           <a class="logo" href={href(lang, 'home')} aria-label="Retro4U"><Logo /></a>
           <p>{t.tagline}. {t.footer}</p>
+          <a class="foot-admin" href={href(lang, 'admin')} rel="nofollow"><MenuIcon name="admin" />{t.admin}</a>
         </div>
-        <ul>{nav.slice(0, 4).map((n) => <li><a href={n.url}>{n.label}</a></li>)}</ul>
-        <ul>{nav.slice(4).map((n) => <li><a href={n.url}>{n.label}</a></li>)}<li><a href={href(lang, 'wishlist')}>{t.wishlist}</a></li><li><a href={href(lang, 'account')}>{t.account}</a></li><li><button type="button" id="guide">{t.guide}</button></li><li><a href={href(lang, 'admin')} rel="nofollow">{t.admin}</a></li></ul>
       </div>
     </footer>
     <script>import '../scripts/site';</script>

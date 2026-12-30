@@ -58,6 +58,7 @@ const en = {
   tour3: 'Put your collection on a shelf', tour3t: 'Sort pieces into sections, drag them into order and see them in true scale. Your own photos work too.',
   tour4: 'Show it, or keep it to yourself', tour4t: 'You decide whether the collection is private or public. An account is free and you need it only for offers, requests and messages.',
   legend: 'Who made it', world: 'All of Europe', admin: 'Administration', filterBy: 'Show', noneHere: 'Nothing here yet.', yourThings: 'Your pieces',
+  quote: 'Good design never gets old. It just changes hands.', footDiscover: 'Discover', footTrade: 'Buy and sell', footYou: 'For you',
   footer: 'We do not handle payments. Buyer and seller agree directly.', language: 'Česky',
 };
 
@@ -117,6 +118,7 @@ const cs: typeof en = {
   tour3: 'Postavte si sbírku na polici', tour3t: 'Rozdělte kusy do sekcí, přetáhněte je do pořadí a prohlédněte si je ve skutečném poměru. Můžete přidat i vlastní fotky.',
   tour4: 'Ukažte ji, nebo si ji nechte pro sebe', tour4t: 'Sami rozhodnete, jestli bude sbírka soukromá, nebo veřejná. Účet je zdarma a potřebujete ho jen k nabídkám, poptávkám a zprávám.',
   legend: 'Kdo za ním stojí', world: 'Celá Evropa', admin: 'Správa', filterBy: 'Zobrazit', noneHere: 'Zatím tu nic není.', yourThings: 'Vaše předměty',
+  quote: 'Dobrý design nestárne. Jen mění majitele.', footDiscover: 'Objevujte', footTrade: 'Kupujte a prodávejte', footYou: 'Pro vás',
   footer: 'Platby neřešíme. Kupující a prodejce se domlouvají přímo.', language: 'English',
 };
 
