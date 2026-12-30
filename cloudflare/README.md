@@ -1,6 +1,6 @@
 # Přesun na Cloudflare a Cloudinary
 
-Postup pro verze 0.4 až 0.6. Nic z toho zatím není hotové, kromě návrhu databáze (`schema.sql`) a importu katalogu (`npm run db:seed`). Obojí je ověřené jen v SQLite, ne v opravdové D1.
+Postup pro verze 0.4 až 0.6. Hotový je návrh databáze (`schema.sql`), import katalogu (`npm run db:seed`) a API pro sbírku a wishlist (`worker/`, testy `npm run test:api`). Vše je ověřené jen v SQLite, ne v opravdové D1, a nic z toho zatím není nasazené.
 
 ## Co připraví vlastník webu
 
@@ -50,14 +50,32 @@ Na co si dát pozor:
 
 ## Krok 2 (0.5): účty, nabídky, poptávky a sbírky
 
-1. Napsat `ApiStore` podle rozhraní `DataStore` v `src/scripts/store.ts` a vyměnit export. Přihlášení bude potřebovat další krok pro kód z e-mailu.
-2. Doplnit schéma: tabulky pro přihlašovací kódy a relace, sloupec `cols` u `collections`.
+1. Přihlášení: tabulka pro kódy z e-mailu a adresy pro odeslání a ověření kódu. Po ověření vytvořit řádek v `sessions` (jen otisk, funkce `hash` ve `worker/session.ts`) a poslat cookie `__Host-session` s `Secure; HttpOnly; SameSite=Lax; Path=/`.
+2. Napsat `ApiStore` podle rozhraní `DataStore` v `src/scripts/store.ts` s `online = true` a vyměnit export. Texty u sbírky a wishlistu se tím samy přepnou.
 3. Ukázková data v `src/data/market.ts` nahradit dotazy do D1. Čte je `src/lib/catalog.ts`, `src/lib/routes.ts` a `src/views/Sellers.astro`.
 4. Pravidla hlídat na serveru, ne jen v prohlížeči: nabídka, poptávka a zpráva jen s účtem, poptávka jen u předmětu bez nabídky, každý mění jen svoje.
 5. Soukromou sbírku nesmí API vydat nikomu jinému než majiteli. Veřejné ukázat ve Sbírkách všem, i s fotkami vlastních kusů.
 6. E-maily uživatelů nikdy neposílat na stránku ani jiným uživatelům.
-7. Nabídnout převod dat, která už má návštěvník v `localStorage`.
-8. Wishlist (tabulka `wishes`): bez přihlášení zůstává v prohlížeči, po přihlášení se sloučí s účtem bez duplicit, jako dnes `adoptWishes` ve `store.ts`. API ho vydá jen jeho majiteli.
+7. Nabídnout převod dat, která už má návštěvník v `localStorage`, i z místních účtů (klíče `accounts`, `collection:<id>`, `wishlist:<id>`).
+8. Zapojit připravené API, viz níže.
+
+### Připravené API pro sbírku a wishlist
+
+| Adresa | Co dělá |
+|---|---|
+| `GET /api/collection` | Vrátí sbírku přihlášeného a její `revision`, nebo `null` |
+| `PUT /api/collection` | Uloží celou sbírku. Pošle se s `revision`, ze které prohlížeč vycházel. Když mezitím uložilo jiné zařízení, vrátí 409 a nic nezmění. |
+| `GET /api/wishes` | Wishlist od nejnovějšího |
+| `POST /api/wishes` | Přidá jeden nebo více předmětů, co už na seznamu je, nechá být |
+| `DELETE /api/wishes/<id>` | Odebere předmět |
+
+- Zapojení: ve `wrangler.jsonc` nastavit `main` na `cloudflare/worker/index.ts`, `d1_databases` s názvem `DB` a k `assets` přidat `"binding": "ASSETS"` a `"run_worker_first": ["/api/*"]`. V kroku 1 mezitím vznikne Worker s Astro adaptérem, pak API připojit do něj.
+- Uživatel se bere vždy z přihlášení, nikdy z požadavku. API nevydá cizí ani veřejnou sbírku, adresu pro veřejné sbírky je potřeba dopsat.
+- Bez přihlášení zůstává sbírka i wishlist v prohlížeči. Po přihlášení je `ApiStore` přesune: sbírku načte, spojí přes `mergeCollections` ze `src/lib/collection.ts` a uloží, wishlist pošle přes `POST /api/wishes`. Místní kopii smazat až po úspěšném uložení.
+- Při odpovědi 409 sbírku znovu načíst a říct to uživateli.
+- Web ukládá po každé změně. `ApiStore` má ukládání krátce sdružit, ať se při rovnání neposílá celá sbírka mnohokrát.
+- Fotky vlastních kusů se zatím ukládají přímo do databáze, nejvýš 400 kB na fotku a 10 MB na celou sbírku. Před ostrým provozem je nahrávat do Cloudinary a ukládat jen `cloudinary:<public id>`, API to už přijímá.
+- D1 dovolí v jedné hodnotě 2 MB, proto se předměty posílají po částech do 1,5 MB.
 
 ## Krok 3 (0.6): zprávy
 
@@ -69,5 +87,5 @@ Upozornění na zprávu e-mailem, hodnocení prodejců, omezení počtu požadav
 - změna v administraci je na webu vidět bez přestavby a bez klíče ke GitHubu,
 - dva různé účty si na dvou zařízeních vymění zprávu a uvidí nabídku toho druhého,
 - cizí účet nedostane soukromou sbírku, cizí wishlist ani cizí e-mail,
-- wishlist je po přihlášení stejný na telefonu i na počítači,
+- sbírka i wishlist jsou po přihlášení stejné na telefonu i na počítači,
 - sedí adresy stránek, sitemap a strukturovaná data jako ve verzi 0.3.

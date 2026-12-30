@@ -23,13 +23,16 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   const on = b.getAttribute('aria-pressed') !== 'true';
   try { await store.setWish(b.dataset.wish!, on); } catch { return toast(t.storageFull); }
-  toast(on ? t.wishAdded : t.wishRemoved);
+  toast(!on ? t.wishRemoved : (await store.profile()) ? t.wishAdded : `${t.wishAdded}. ${t.mayVanish}`);
   wishesChanged();
 });
 document.addEventListener('retro4u:wishes', hearts);
 document.addEventListener('retro4u:account', hearts);
 // another tab of the same browser
-addEventListener('storage', (e) => { if (!e.key || e.key.startsWith('retro4u:v1:wishlist')) wishesChanged(); });
+addEventListener('storage', (e) => {
+  if (!e.key || e.key.startsWith('retro4u:v1:wishlist')) wishesChanged();
+  if (!e.key || /^retro4u:v1:(profile$|signedOut$|collection)/.test(e.key)) document.dispatchEvent(new Event('retro4u:account'));
+});
 hearts();
 
 const SEEN = 'retro4u:v1:tour';

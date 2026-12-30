@@ -2,7 +2,7 @@
 
 Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami a virtuální sbírkou.
 
-**Verze:** 0.3.18 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
+**Verze:** 0.3.19 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Rozhodnutí
 
@@ -30,6 +30,7 @@ Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami 
 | Právě v nabídce | Čtyři předměty s naposledy přidanou nabídkou. Když žádná nabídka není, čtyři nejnovější předměty. Datum přidání předmětu je v poli `addedAt`, administrace ho vyplní sama. |
 | Filtry | Tlačítko Filtry otevře okno, na telefonu vyjede zdola. Je v katalogu, v kategoriích, obdobích, zemích a u autorů a výrobců s více předměty. V každé skupině jde vybrat jedna možnost a ostatní skupiny nabídnou jen to, co k ní existuje. Pod tlačítkem Filtry je nápověda se šipkou a po jednom příkladu autora, výrobce a země z aktuálního seznamu, po použití filtru nebo hledání zmizí. Hledání v okně prochází všechny možnosti: autory, výrobce, země i podkategorie. Počty jsou v tmavém kruhu. Výběr je v adrese a přenese se i do podkategorie. |
 | Citát o lidské práci | „Navrhli lidé. Dávno před AI. Čím víc toho vytvoří AI, tím větší cenu má to, co vytvořil člověk.“ Anglicky „Designed by people. Long before AI. The more AI creates, the more human work is worth.“ Mluví o předmětech v katalogu, ne o webu: ten AI používá. Kresbu (`public/quote.webp`) vytvořila AI podle vlastní fotky H-269. Na telefonu se při scrollování postupně dokreslí na prázdný papír (`public/quote-blank.webp`), na počítači je hned celá. Obrázky na sítě jsou v `brand/social/quote-*.jpg`. |
+| Sbírka a wishlist podle účtu | Každý účet má vlastní. Bez přihlášení jsou uložené jen v prohlížeči a web upozorní, že se můžou smazat. Po přihlášení se sloučí s účtem bez duplicit (`src/lib/collection.ts`) a sbírka zůstane soukromá. |
 | Vlaječka EU | U věty pod nadpisem hlavní stránky. Obrázek `public/eu.webp` vytvořila AI. Prodejci jsou z EU, designéři a výrobci z celé Evropy, proto věta říká „evropští“. Nesmí působit jako záštita EU a není součástí loga. |
 | Ikony kategorií | 41 ikon v `public/categories.svg` (vytvořila AI, převedené na vektory). Název symbolu je id kategorie, seznam je v `src/lib/category-icon.ts`. Správce může v administraci vybrat jinou (pole `icon`). Vlastní fotka kategorie má vždy přednost, nová kategorie bez ikony si půjčí ikonu nadřazené. |
 | Ikony menu a patička | Sada linkových ikon v `public/icons.svg` a fotka křesla H-269 v `public/footer.webp`, obojí vytvořila AI, fotku podle vlastní fotky. Citát v patičce je vlastní, ne od konkrétní osoby: „Dobrý design nestárne. Jen mění majitele.“ |
@@ -55,6 +56,7 @@ Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami 
 | `src/assets/` | Fotky předmětů, designérů, výrobců a kategorií |
 | `brand/` | Manuál značky, logo, bannery na sítě a texty do bio |
 | `cloudflare/README.md` | Postup přesunu na Cloudflare a Cloudinary |
+| `cloudflare/worker/` | Připravené API pro sbírku a wishlist přihlášeného uživatele, zatím nenasazené |
 | `cloudflare/schema.sql` | Návrh databáze. Data katalogu do ní připraví `npm run db:seed`. |
 
 ## Příkazy
@@ -64,6 +66,7 @@ npm install
 npm run dev      # vývoj na http://localhost:4321
 npm run build    # kontrola typů a sestavení do dist/
 npm run db:seed  # katalog jako SQL pro Cloudflare D1
+npm run test:api # testy API pro sbírku a wishlist
 ```
 
 Nastavení je popsané v `.env.example`.
@@ -86,7 +89,7 @@ Nastavení je popsané v `.env.example`.
 ## Omezení ukázky
 
 - Nabídky, poptávky, zprávy, wishlist a sbírka zůstávají v prohlížeči toho, kdo je zadal. Zprávy se nikomu neodesílají.
-- Účet je jen v prohlížeči a nemá heslo. Skutečné ověření musí hlídat server.
+- Účet je jen v prohlížeči a nemá heslo. Dokud neběží databáze, může se smazat i to, co má v účtu přihlášený uživatel. Nabídky, poptávky a zprávy sdílejí všechny účty jednoho prohlížeče. Skutečné ověření musí hlídat server.
 - Veřejná sbírka se sdílí odkazem, ve kterém je celá uložená (bez fotek vlastních kusů). Mezi Sbírkami ji zatím vidí jen její majitel.
 - Prodejci, ceny, hodnocení a poptávky jsou smyšlené.
 - Rozměry předmětů pocházejí z inzerátů prodejců a jsou přibližné. Výrobce servisu Elka uvádějí zdroje různě (Pirkenhammer, Lesov).

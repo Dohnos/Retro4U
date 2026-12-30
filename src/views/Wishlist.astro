@@ -1,11 +1,14 @@
 ---
 import type { Lang } from '../data/types';
+import SaveNotice from '../components/SaveNotice.astro';
 import Crumbs from '../components/Crumbs.astro';
+import { ui } from '../lib/i18n';
 import type { Crumb } from '../lib/seo';
-const { crumbs, heading } = Astro.props as { lang: Lang; crumbs: Crumb[]; heading: string };
+const { lang, crumbs, heading } = Astro.props as { lang: Lang; crumbs: Crumb[]; heading: string };
 ---
 <div class="wrap">
-  <header class="page-head"><Crumbs items={crumbs} /><h1>{heading}</h1><p id="wish-note"></p></header>
+  <header class="page-head"><Crumbs items={crumbs} /><h1>{heading}</h1><p>{ui[lang].wishPrivate}</p></header>
+  <SaveNotice lang={lang} what="wishlist" />
   <div id="wishlist"></div>
 </div>
 <script>import '../scripts/wishlist';</script>

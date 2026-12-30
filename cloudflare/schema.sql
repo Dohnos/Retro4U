@@ -89,6 +89,13 @@ CREATE TABLE users (
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Signed-in devices. Only a SHA-256 of the cookie is stored, expires_at is in Unix seconds.
+CREATE TABLE sessions (
+  token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX sessions_user ON sessions(user_id);
+
 CREATE TABLE offers (
   id TEXT PRIMARY KEY,
   product_id TEXT NOT NULL REFERENCES products(id), seller_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -140,19 +147,25 @@ CREATE TABLE collections (
   title TEXT, about TEXT,
   visibility TEXT NOT NULL DEFAULT 'private' CHECK (visibility IN ('private', 'public')),
   style TEXT NOT NULL DEFAULT 'white' CHECK (style IN ('white', 'black', 'line')), true_scale INTEGER NOT NULL DEFAULT 0,
+  cols INTEGER CHECK (cols BETWEEN 1 AND 12), -- pieces on one shelf, NULL = by the screen
+  revision TEXT NOT NULL, -- changes with every save, so two devices do not overwrite each other
   updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX collections_public ON collections(visibility, updated_at);
+-- Ids of sections and pieces come from the browser, so they are unique only inside one collection.
 CREATE TABLE collection_sections (
-  id TEXT PRIMARY KEY, collection_id TEXT NOT NULL REFERENCES collections(id) ON DELETE CASCADE,
-  -- name chosen by the owner, or a catalogue category, or both
-  name TEXT, category_id TEXT REFERENCES categories(id), position INTEGER NOT NULL,
-  CHECK (name IS NOT NULL OR category_id IS NOT NULL)
+  collection_id TEXT NOT NULL REFERENCES collections(id) ON DELETE CASCADE, id TEXT NOT NULL,
+  -- name chosen by the owner, or a catalogue category, or both. Neither = one of the oldest sections, named by its id
+  name TEXT, category_id TEXT REFERENCES categories(id) ON DELETE SET NULL, position INTEGER NOT NULL,
+  PRIMARY KEY (collection_id, id)
 );
 -- Either a catalogue piece, or the owner's own piece with its own details.
 CREATE TABLE collection_pieces (
-  id TEXT PRIMARY KEY, section_id TEXT NOT NULL REFERENCES collection_sections(id) ON DELETE CASCADE, position INTEGER NOT NULL,
+  collection_id TEXT NOT NULL, id TEXT NOT NULL, section_id TEXT NOT NULL, position INTEGER NOT NULL,
   product_id TEXT REFERENCES products(id) ON DELETE SET NULL,
-  title TEXT, designer TEXT, manufacturer TEXT, year INTEGER, pattern TEXT, height REAL, note TEXT, photo TEXT, country TEXT
+  title TEXT, designer TEXT, manufacturer TEXT, year INTEGER, pattern TEXT, height REAL, note TEXT, photo TEXT, country TEXT,
+  PRIMARY KEY (collection_id, id),
+  FOREIGN KEY (collection_id, section_id) REFERENCES collection_sections(collection_id, id) ON DELETE CASCADE
 );
-CREATE INDEX collection_pieces_section ON collection_pieces(section_id, position);
+CREATE INDEX collection_pieces_section ON collection_pieces(collection_id, section_id);
+CREATE INDEX collection_pieces_product ON collection_pieces(product_id);

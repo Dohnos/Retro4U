@@ -1,0 +1,16 @@
+---
+/** Says where the visitor's list is saved, and warns a guest that it may be lost. */
+import type { Lang } from '../data/types';
+import { ui } from '../lib/i18n';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; what: 'collection' | 'wishlist' }
+const { lang, what } = Astro.props;
+const t = ui[lang];
+---
+<aside class="save-guest" id="save-guest" hidden>
+  <Icon name="alert" />
+  <div><strong>{what === 'collection' ? t.guestCollection : t.guestWishlist}</strong><p>{t.guestSave}</p></div>
+  <div class="btns"><button class="btn small" type="button" id="guest-register">{t.register}</button><button class="btn small ghost" type="button" id="guest-sign-in">{t.signIn}</button></div>
+</aside>
+<p class="note save-note" id="save-note" hidden></p>
+<script>import '../scripts/save-notice';</script>

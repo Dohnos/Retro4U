@@ -2,6 +2,17 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.19] - 2026-12-30
+
+### Přidáno
+- Upozornění na stránkách Moje sbírka a Wishlist: bez přihlášení se uložený obsah může smazat. Stejné upozornění je i po přidání předmětu.
+- Příprava pro Cloudflare: Worker, který ukládá sbírku a wishlist přihlášeného uživatele do databáze (`cloudflare/worker/`), a jeho testy (`npm run test:api`). Zatím není nasazený.
+
+### Změněno
+- Sbírka a wishlist patří ke konkrétnímu účtu. Po přihlášení nebo registraci se do něj přesune to, co si návštěvník uložil předtím. Po odhlášení nejsou vidět.
+- V jednom prohlížeči může být více účtů, registrace s jiným e-mailem už nepřepíše ten předchozí.
+- Databáze: relace přihlášení, počet předmětů na polici, ochrana proti přepsání z druhého zařízení a ID sekcí a předmětů jedinečná jen v rámci jedné sbírky.
+
 ## [0.3.18] - 2026-12-30
 
 ### Přidáno

@@ -7,7 +7,7 @@ import { statsEl } from './stats';
 import { store, uid, type Collection, type Piece, type Section } from './store';
 
 const items = await catalog();
-const c: Collection = await store.collection();
+let c: Collection = await store.collection();
 let arranging = false;
 const shelves = $('#shelves');
 
@@ -115,9 +115,17 @@ function render() {
   $('#collection-title').textContent = c.title ?? '';
 }
 
+/** Signing in or out, here or in another tab, changes whose collection this is. */
+async function reload() {
+  c = await store.collection();
+  render();
+}
+document.addEventListener('retro4u:account', reload);
+
 /** The collection leaves this browser only after this dialog. */
 async function publish() {
   if (!(await requireAccount())) return;
+  await reload();
   formDialog({
     title: t.editCollection, text: t.publicText, submit: c.visibility === 'public' ? t.save : t.publish,
     fields: [{ name: 'title', label: t.collectionTitle, required: true, value: c.title }, { name: 'about', label: t.about, type: 'textarea', value: c.about }],
@@ -136,6 +144,7 @@ $('#visibility').addEventListener('click', async (e) => {
 $('#edit-collection').addEventListener('click', publish);
 const currentLink = async () => {
   const me = await requireAccount();
+  if (me) await reload();
   return me && shareUrl(me, c);
 };
 $('#share').addEventListener('click', async () => {

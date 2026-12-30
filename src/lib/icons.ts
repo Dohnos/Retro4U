@@ -36,6 +36,7 @@ export const icons = {
   brush: '<path d="M20 4 10.5 13.5"/><path d="M9.5 13c-2.5 0-3.5 1.5-3.5 3.500S4.5 19.5 3.5 20c4 1 9 .5 9-3.5 0-1.5-1-3.5-3-3.500z"/>',
   up: '<path d="m5 14.5 7-7 7 7"/>',
   down: '<path d="m5 9.5 7 7 7-7"/>',
+  alert: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.200M12 16.2v.1"/>',
   check: '<path d="m5 12.5 4.5 4.500L19 7.5"/>',
   upload: '<path d="M12 16V5M7.5 9 12 4.5 16.5 9M5 19.500h14"/>',
 } as const;

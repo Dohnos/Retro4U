@@ -64,7 +64,7 @@ $('#add-demand').addEventListener('click', async () => {
 
 $('#collect').addEventListener('click', async () => {
   await collect((await catalog()).find((i) => i.id === id)!);
-  toast(t.inCollection);
+  toast((await store.profile()) ? t.inCollection : `${t.inCollection}. ${t.mayVanish}`);
 });
 
 document.querySelectorAll<HTMLButtonElement>('.thumbs button').forEach((b, _, all) => b.addEventListener('click', () => {

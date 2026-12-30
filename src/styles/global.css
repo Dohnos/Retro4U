@@ -466,3 +466,10 @@ dialog.tour { border: 0; border-radius: 30px; padding: 0; width: min(420px, calc
 .bars .bar { width: min(100%, 24px); height: calc(var(--v) * 120px); background: var(--ink); border-radius: 4px 4px 0 0; }
 .bars .n { font-size: .84rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .bars .tick { display: block; border-top: 1px solid var(--line); padding-top: 6px; text-align: center; font-size: .78rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+
+/* Where the collection and the wishlist are saved */
+.save-guest { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; margin-bottom: 22px; padding: 16px 18px; border: 1.5px solid var(--ink); border-radius: var(--r); }
+.save-guest[hidden] { display: none; }
+.save-guest > .icon { width: 30px; height: 30px; } .save-guest p { margin-top: 3px; font-size: .92rem; color: var(--mute); max-width: 74ch; }
+.save-note { margin-bottom: 18px; }
+@media (max-width: 860px) { .save-guest { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .save-guest .btns { grid-column: 1 / -1; margin-top: 6px; } }
