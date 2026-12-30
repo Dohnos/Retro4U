@@ -2,6 +2,11 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.13] - 2026-12-30
+
+### Přidáno
+- Na telefonu vede v patičce od citátu ke křeslu tenká kreslená šipka.
+
 ## [0.3.12] - 2026-12-30
 
 ### Změněno
