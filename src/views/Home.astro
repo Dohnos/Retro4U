@@ -3,10 +3,11 @@ import type { Lang } from '../data/types';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import { products } from '../data/catalog';
-import { childrenOf, demandsFor, designerNames, inCategory, offersFor, topDesigners, topManufacturers } from '../lib/catalog';
+import { childrenOf, demandsFor, designerNames, offersFor, topDesigners, topManufacturers } from '../lib/catalog';
 import { ui } from '../lib/i18n';
-import { picture, pictures } from '../lib/images';
+import { pictures } from '../lib/images';
 import { asset, href } from '../lib/routes';
+import CategoryIcon from '../components/CategoryIcon.astro';
 import Discs from '../components/Discs.astro';
 const { lang, heading } = Astro.props as { lang: Lang; heading: string };
 const t = ui[lang];
@@ -15,9 +16,6 @@ const featured = products.filter((p) => p.featured);
 const scale = ({ size: { w = 0, h } }: (typeof products)[number]) => Math.min(.88, .5 + h / 210) * (w > h * 1.3 ? .74 : 1);
 const strip = await Promise.all((featured.length ? featured : products).slice(0, 10).map(async (p) => ({ p, pic: (await pictures(p))[0] })));
 const wanted = products.filter((p) => !offersFor(p.id).length && demandsFor(p.id).length).sort((a, b) => demandsFor(b.id).length - demandsFor(a.id).length).slice(0, 4);
-const cats = await Promise.all(childrenOf(null).map(async (c) => ({
-  url: href(lang, 'category', c.id), title: c.name[lang], pic: (await picture(c.photo)) ?? (await pictures(inCategory(c.id)[0]))[0],
-})));
 ---
 <section class="hero">
   <div class="wrap">
@@ -53,7 +51,7 @@ const cats = await Promise.all(childrenOf(null).map(async (c) => ({
 <section class="wrap section">
   <div class="head"><h2>{t.categories}</h2><a href={href(lang, 'catalog')}>{t.allPieces}</a></div>
   <ul class="circles five">
-    {cats.map((c) => <li><a class="circle" href={c.url}><span class="disc"><img src={c.pic.src} class:list={{ photo: c.pic.flat }} alt="" loading="lazy" /></span><strong>{c.title}</strong></a></li>)}
+    {childrenOf(null).map((c) => <li><a class="circle" href={href(lang, 'category', c.id)}><span class="disc"><CategoryIcon id={c.id} /></span><strong>{c.name[lang]}</strong></a></li>)}
   </ul>
 </section>
 <section class="wrap section">

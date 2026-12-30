@@ -3,9 +3,9 @@ import type { Lang } from '../data/types';
 import Avatar from '../components/Avatar.astro';
 import Card from '../components/Card.astro';
 import Crumbs from '../components/Crumbs.astro';
+import CategoryIcon from '../components/CategoryIcon.astro';
 import Icon from '../components/Icon.astro';
 import { categoryTrail, offers, productById, rating, sellerById } from '../lib/catalog';
-import { icons, type IconName } from '../lib/icons';
 import { formatDate, ui } from '../lib/i18n';
 import { place, type Crumb } from '../lib/seo';
 const { lang, id, crumbs, heading } = Astro.props as { lang: Lang; id: string; crumbs: Crumb[]; heading: string };
@@ -13,7 +13,6 @@ const t = ui[lang];
 const s = sellerById(id);
 const mine = offers.filter((o) => o.sellerId === id);
 const kinds = [...new Map(mine.map((o) => { const c = categoryTrail(productById(o.productId).category)[0]; return [c.id, c]; })).values()];
-const icon = (id: string) => (id in icons ? id : 'grid') as IconName;
 const num = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
 ---
 <div class="wrap">
@@ -30,7 +29,7 @@ const num = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
     <div><Icon name="user" /><dt>{t.since}</dt><dd>{s.since}</dd></div>
   </dl>
   <section class="section"><div class="head"><h2>{t.active}</h2></div>
-    {kinds.length > 1 && <div class="pills" id="kinds" role="group" aria-label={t.filterBy} style="margin-bottom:20px"><button class="pill" type="button" aria-pressed="true" data-kind=""><Icon name="grid" />{t.all}</button>{kinds.map((c) => <button class="pill" type="button" aria-pressed="false" data-kind={c.id}><Icon name={icon(c.id)} />{c.name[lang]}</button>)}</div>}
+    {kinds.length > 1 && <div class="pills" id="kinds" role="group" aria-label={t.filterBy} style="margin-bottom:20px"><button class="pill" type="button" aria-pressed="true" data-kind=""><Icon name="grid" />{t.all}</button>{kinds.map((c) => <button class="pill" type="button" aria-pressed="false" data-kind={c.id}><CategoryIcon id={c.id} />{c.name[lang]}</button>)}</div>}
     <ul class="shelf" id="goods">{mine.map((o) => <Card lang={lang} p={productById(o.productId)} />)}</ul></section>
   <section class="section"><div class="head"><h2>{t.reviews}</h2></div>
     <ul class="cards">{s.reviews.map((r) => <li class="card"><p class="star" role="img" aria-label={`${r.rating} / 5`}>{Array.from({ length: r.rating }, () => <Icon name="star" />)}</p><p>{r.text[lang]}</p><p class="mute">{r.author}, {formatDate(r.date, lang)}</p></li>)}</ul>

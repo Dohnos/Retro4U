@@ -1,11 +1,11 @@
 ---
 import type { Lang } from '../data/types';
 import Card from '../components/Card.astro';
+import CategoryIcon from '../components/CategoryIcon.astro';
 import Crumbs from '../components/Crumbs.astro';
 import Flag from '../components/Flag.astro';
 import Icon from '../components/Icon.astro';
 import { categoryTrail, childrenOf, decadeLabel, inCategory, productsInDecade, usedCountries, usedDecades, usedDesigners, usedManufacturers } from '../lib/catalog';
-import { icons, type IconName } from '../lib/icons';
 import { ui } from '../lib/i18n';
 import { listingProducts } from '../lib/meta';
 import { href } from '../lib/routes';
@@ -19,7 +19,6 @@ const trail = view === 'category' ? categoryTrail(id!) : [];
 const inside = childrenOf(view === 'category' ? id! : null);
 const parent = inside.length ? trail.at(-1) : trail.at(-2);
 const pills = view === 'catalog' || view === 'category' ? (inside.length ? inside : childrenOf(parent?.id ?? null)) : [];
-const categoryIcon = (c: string): IconName => (c in icons ? (c as IconName) : 'grid');
 /** The whole tree as options, indented by depth. */
 const tree = (from: string | null, depth = 0): { id: string; label: string }[] =>
   childrenOf(from).flatMap((c) => [{ id: c.id, label: `${'\u00a0\u00a0\u00a0'.repeat(depth)}${c.name[lang]}` }, ...tree(c.id, depth + 1)]);
@@ -29,7 +28,7 @@ const tree = (from: string | null, depth = 0): { id: string; label: string }[] =
   {pills.length > 0 && (
     <nav class="pills" aria-label={t.categories} style="margin-bottom:20px">
       {parent && <a class="pill" href={href(lang, 'category', parent.id)} aria-current={id === parent.id ? 'page' : undefined}>{t.all} <small>{inCategory(parent.id).length}</small></a>}
-      {pills.map((c) => <a class="pill" href={href(lang, 'category', c.id)} aria-current={id === c.id ? 'page' : undefined}>{!c.parent && <Icon name={categoryIcon(c.id)} />}{c.name[lang]} <small>{inCategory(c.id).length}</small></a>)}
+      {pills.map((c) => <a class="pill" href={href(lang, 'category', c.id)} aria-current={id === c.id ? 'page' : undefined}><CategoryIcon id={c.id} />{c.name[lang]} <small>{inCategory(c.id).length}</small></a>)}
     </nav>
   )}
   {view === 'period' && <nav class="pills" aria-label={t.period} style="margin-bottom:20px">{usedDecades.map((d) => <a class="pill" href={href(lang, 'period', String(d))} aria-current={id === String(d) ? 'page' : undefined}>{decadeLabel(d, lang)} <small>{productsInDecade(d).length}</small></a>)}</nav>}

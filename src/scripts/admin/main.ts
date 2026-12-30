@@ -1,6 +1,6 @@
 import type { Category, Country, Designer, L10n, Lang, Manufacturer, Product, Table } from '../../data/types';
 import { adminUi } from '../../lib/i18n';
-import { icons, type IconName } from '../../lib/icons';
+import { categoryIcon } from '../../lib/category-icon';
 import { slugify, type Problem } from '../../lib/validate';
 import { $, avatar, base, flag, h, icon, lang, t, toast } from '../dom';
 import * as draft from './draft';
@@ -27,11 +27,19 @@ const usedIds = () => {
   return { products: new Set(p.map((x) => x.id)), designers: new Set(p.flatMap((x) => x.designers)), manufacturers: new Set(p.map((x) => x.manufacturer)), categories: c, countries: new Set(p.map((x) => x.country)) } as Record<Table, Set<string>>;
 };
 const photoOf = (r: draft.Row): string | undefined => ('photos' in r ? r.photos[0] : 'photo' in r ? r.photo : undefined);
+const categoryFace = (id: string) => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'cat-icon');
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = `<use href="${base}/categories.svg#${categoryIcon(id, (i) => (find('categories', i) as Category | undefined)?.parent)}"/>`;
+  return svg;
+};
 const thumb = (table: Table, r: draft.Row, size = 56) => {
   const path = photoOf(r);
   if (table === 'countries') return flag((r as Country).flag, Math.round(size * .75));
   if (table === 'designers' || table === 'manufacturers') return avatar(label(r), flagOf((r as Designer).country), size, path && draft.photoUrl(path));
-  return h('span', { class: 'thumb', style: `width:${size}px;height:${size}px` }, path ? h('img', { src: draft.photoUrl(path), alt: '', loading: 'lazy' }) : table === 'products' ? h('img', { src: `${base}/illustrations/${r.id}.svg`, alt: '', error: (e) => { (e.target as HTMLImageElement).src = `${base}/illustrations/placeholder.svg`; } }) : icon(r.id in icons ? (r.id as IconName) : 'grid'));
+  return h('span', { class: 'thumb', style: `width:${size}px;height:${size}px` }, path ? h('img', { src: draft.photoUrl(path), alt: '', loading: 'lazy' }) : table === 'products' ? h('img', { src: `${base}/illustrations/${r.id}.svg`, alt: '', error: (e) => { (e.target as HTMLImageElement).src = `${base}/illustrations/placeholder.svg`; } }) : categoryFace(r.id));
 };
 /** "manufacturer x-y" or "name.en" from the validator → the label of the field */
 const fieldName = (detail = '') => {
@@ -285,7 +293,7 @@ function formView(table: Table, id: string, parent?: string) {
     const c = row as Category;
     body.append(
       group(a.basics, translated(a.name, c.name), field(a.parent, select([['', a.topLevel], ...tree(null, 0, fresh ? undefined : id)], c.parent ?? '', (v) => { c.parent = v || null; }))),
-      group(a.photo, photoField('categories', () => folder, () => (c.photo ? [c.photo] : []), (v) => { c.photo = v[0]; }, 1)), addressField(c));
+      group(a.photo, photoField('categories', () => folder, () => (c.photo ? [c.photo] : []), (v) => { c.photo = v[0]; }, 1), h('p', { class: 'note' }, a.categoryIconHint)), addressField(c));
   } else if (table === 'countries') {
     const c = row as Country;
     const flags = [...new Set(rows<Country>('countries').map((x) => x.flag))].sort();

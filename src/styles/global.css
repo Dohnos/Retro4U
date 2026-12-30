@@ -164,6 +164,10 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmln
 .circle .disc { width: 92px; height: 92px; flex: none; border-radius: 50%; background: var(--soft); display: grid; place-items: center; overflow: hidden; transition: background .2s; }
 .circle .disc img { height: 64%; width: 64%; object-fit: contain; }
 .circle .disc img.photo { mix-blend-mode: multiply; }
+.cat-icon { width: 24px; height: 24px; flex: none; fill: currentColor; }
+.pill .cat-photo { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.circle .disc .cat-icon { width: 56%; height: 56%; color: var(--ink); }
+.thumb .cat-icon { width: 62%; height: 62%; }
 .circle:hover .disc { background: #dcdcdf; }
 .circle strong, .circle span { display: block; line-height: 1.3; overflow-wrap: anywhere; }
 .circle span { color: var(--mute); font-size: .92rem; }

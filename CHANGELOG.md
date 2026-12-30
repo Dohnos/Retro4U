@@ -2,6 +2,14 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.14] - 2026-12-30
+
+### Přidáno
+- Všech 41 kategorií a podkategorií má svou ikonu: na úvodní stránce, ve filtrech katalogu, u prodejců i v administraci.
+
+### Změněno
+- Na úvodní stránce mají kategorie ikonu místo fotky prvního předmětu. Ikonu nahradí jen fotka nahraná ke kategorii v administraci.
+
 ## [0.3.13] - 2026-12-30
 
 ### Přidáno
