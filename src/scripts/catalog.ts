@@ -32,6 +32,8 @@ const groups = [...box.querySelectorAll<HTMLElement>('[data-group]')].map((el) =
 const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-narrow]')];
 const paths = new Map(links.map((a) => [a, a.pathname]));
 const LONG = 12;
+/** Examples that show what the filters can do, until the visitor uses them. */
+const hint = document.querySelector<HTMLElement>('#hint');
 
 const state: Record<string, string> = {};
 const params = new URLSearchParams(location.search);
@@ -87,6 +89,7 @@ function apply() {
   }));
   const any = active.length > 0 || !!search.value.trim();
   document.querySelectorAll<HTMLElement>('.reset').forEach((b) => { b.hidden = !any; });
+  if (hint) hint.hidden = any;
 
   const query = (skip?: string) => {
     const qs = new URLSearchParams([['q', search.value.trim()], ...groups.map((g) => [g.name, g.name === skip ? '' : state[g.name] ?? ''])].filter(([, v]) => v)).toString();
@@ -126,6 +129,11 @@ $('#open-filters').addEventListener('click', () => {
   // a phone would cover the options with its keyboard
   if (matchMedia('(hover: hover)').matches) finder.focus();
 });
+hint?.querySelectorAll<HTMLElement>('[data-example]').forEach((b) => b.addEventListener('click', () => {
+  state[b.dataset.example!] = b.dataset.pick!;
+  apply();
+  $('#open-filters').focus({ preventScroll: true });
+}));
 box.addEventListener('close', () => { if (finder.value) { finder.value = ''; apply(); } });
 finder.addEventListener('input', () => { apply(); box.querySelector('.filter-groups')!.scrollTop = 0; });
 finder.addEventListener('keydown', (e) => {

@@ -2,7 +2,7 @@
 
 Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami a virtuální sbírkou.
 
-**Verze:** 0.3.17 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
+**Verze:** 0.3.18 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Rozhodnutí
 
@@ -28,7 +28,7 @@ Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami 
 | Logo | Slovo Retro a černý kruh, kterým prochází 4U jako jedna ohnutá linka podle područky křesla H-269. Linka je průhledná a nahoře vyjíždí z kruhu ven. |
 | Police v úvodu | Až 10 předmětů, které správce vybere a seřadí v administraci na záložce Úvodní stránka (pole `featured`, 1–10). Bez výběru se ukážou nejnovější. |
 | Právě v nabídce | Čtyři předměty s naposledy přidanou nabídkou. Když žádná nabídka není, čtyři nejnovější předměty. Datum přidání předmětu je v poli `addedAt`, administrace ho vyplní sama. |
-| Filtry | Tlačítko Filtry otevře okno, na telefonu vyjede zdola. Je v katalogu, v kategoriích, obdobích, zemích a u autorů a výrobců s více předměty. V každé skupině jde vybrat jedna možnost a ostatní skupiny nabídnou jen to, co k ní existuje. Hledání v okně prochází všechny možnosti: autory, výrobce, země i podkategorie. Počty jsou v tmavém kruhu. Výběr je v adrese a přenese se i do podkategorie. |
+| Filtry | Tlačítko Filtry otevře okno, na telefonu vyjede zdola. Je v katalogu, v kategoriích, obdobích, zemích a u autorů a výrobců s více předměty. V každé skupině jde vybrat jedna možnost a ostatní skupiny nabídnou jen to, co k ní existuje. Pod tlačítkem Filtry je nápověda se šipkou a po jednom příkladu autora, výrobce a země z aktuálního seznamu, po použití filtru nebo hledání zmizí. Hledání v okně prochází všechny možnosti: autory, výrobce, země i podkategorie. Počty jsou v tmavém kruhu. Výběr je v adrese a přenese se i do podkategorie. |
 | Citát o lidské práci | „Navrhli lidé. Dávno před AI. Čím víc toho vytvoří AI, tím větší cenu má to, co vytvořil člověk.“ Anglicky „Designed by people. Long before AI. The more AI creates, the more human work is worth.“ Mluví o předmětech v katalogu, ne o webu: ten AI používá. Kresbu (`public/quote.webp`) vytvořila AI podle vlastní fotky H-269. Na telefonu se při scrollování postupně dokreslí na prázdný papír (`public/quote-blank.webp`), na počítači je hned celá. Obrázky na sítě jsou v `brand/social/quote-*.jpg`. |
 | Vlaječka EU | U věty pod nadpisem hlavní stránky. Obrázek `public/eu.webp` vytvořila AI. Prodejci jsou z EU, designéři a výrobci z celé Evropy, proto věta říká „evropští“. Nesmí působit jako záštita EU a není součástí loga. |
 | Ikony kategorií | 41 ikon v `public/categories.svg` (vytvořila AI, převedené na vektory). Název symbolu je id kategorie, seznam je v `src/lib/category-icon.ts`. Správce může v administraci vybrat jinou (pole `icon`). Vlastní fotka kategorie má vždy přednost, nová kategorie bez ikony si půjčí ikonu nadřazené. |

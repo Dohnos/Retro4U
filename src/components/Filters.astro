@@ -22,11 +22,29 @@ const groups: { name: string; label: string; options: Option[] }[] = [
   { name: 'country', label: t.origin, options: usedCountries.filter((c) => items.some((p) => p.country === c.id)).map((c) => ({ value: c.id, label: c.name[lang], flag: c.flag })) },
   { name: 'sale', label: t.availability, options: [{ value: '1', label: t.available }, { value: '0', label: t.notAvailable }] },
 ].filter((g) => g.options.length && (g.name !== view || view === 'category'));
+/** One example from each kind of filter, each leading to different pieces where possible. */
+const has: Record<string, (p: Product, v: string) => boolean> = {
+  designer: (p, v) => p.designers.includes(v), manufacturer: (p, v) => p.manufacturer === v, country: (p, v) => p.country === v,
+};
+const covered = new Set<string>();
+const examples = groups.filter((g) => has[g.name]).flatMap((g) => {
+  const fresh = (v: string) => items.filter((p) => has[g.name](p, v) && !covered.has(p.id)).length;
+  const [best] = g.options.filter((o) => !items.every((p) => has[g.name](p, o.value))).sort((a, b) => fresh(b.value) - fresh(a.value));
+  if (!best) return [];
+  items.filter((p) => has[g.name](p, best.value)).forEach((p) => covered.add(p.id));
+  return [{ ...best, group: g.name, kind: g.label }];
+});
 ---
 <form class="finder" id="filters" role="search">
   <label class="find"><Icon name="search" /><input type="search" name="q" placeholder={t.searchHint} aria-label={t.search} autocomplete="off" /></label>
   <button class="btn" type="button" id="open-filters" aria-haspopup="dialog"><Icon name="filter" />{t.filters}<small class="num" id="active" hidden></small></button>
 </form>
+{examples.length > 0 && (
+  <div class="hint" id="hint">
+    <p>{t.filterHint}<svg viewBox="0 0 64 46" aria-hidden="true"><path pathLength="1" d="M3 38c21 4 42-3 47-31" /><path pathLength="1" d="M41 15.500c4-2.200 7-5.300 9.200-9.500 1.700 4.200 4.300 7.500 8 9.800" /></svg></p>
+    <div class="pills">{examples.map((o) => <button class="pill" type="button" data-example={o.group} data-pick={o.value}>{o.flag && <Flag code={o.flag} size={20} />}<span><i>{o.kind}</i> {o.label}</span></button>)}</div>
+  </div>
+)}
 <div class="status">
   <p aria-live="polite">{t.results} <span class="num" id="count">{items.length}</span></p>
   <div class="pills" id="chosen"></div>

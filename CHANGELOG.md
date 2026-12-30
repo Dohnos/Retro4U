@@ -2,6 +2,11 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.18] - 2026-12-30
+
+### Přidáno
+- Nápověda pod filtry: kreslená šipka k tlačítku Filtry a rychlé příklady designéra, výrobce a země. Klepnutím se příklad rovnou použije.
+
 ## [0.3.17] - 2026-12-30
 
 ### Přidáno
