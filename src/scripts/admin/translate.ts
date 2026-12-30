@@ -42,6 +42,9 @@ export function split(line: string): string[] {
   return out;
 }
 
+/** Written in capitals although the Czech text is not. Short ones are left alone, they may be abbreviations such as USA. */
+const shouts = (from: string, to: string) => /\p{Ll}/u.test(from) && !/\p{Ll}/u.test(to) && (to.match(/\p{Lu}/gu)?.length ?? 0) > 4;
+
 async function online(text: string, signal: AbortSignal): Promise<string> {
   const res = await fetch(`https://api.mymemory.translated.net/get?${new URLSearchParams({ q: text, langpair: 'cs|en' })}`, { signal, referrerPolicy: 'no-referrer' });
   if (res.status === 429) throw new Error('limit');
@@ -50,13 +53,15 @@ async function online(text: string, signal: AbortSignal): Promise<string> {
   const found: string = data.responseData?.translatedText ?? '';
   if (data.quotaFinished || /^MYMEMORY WARNING/i.test(found)) throw new Error('limit');
   if (Number(data.responseStatus) !== 200 || !found) throw new Error(String(data.responseDetails || 'empty'));
+  // the memory of the service also holds texts typed in capitals, another entry is often written normally
+  const best = shouts(text, found) ? data.matches?.find((m: { match: number; translation: string }) => m.match >= .95 && !shouts(text, m.translation))?.translation ?? found : found;
   // the service escapes some characters
-  return new DOMParser().parseFromString(found, 'text/html').documentElement.textContent!.trim();
+  return new DOMParser().parseFromString(best, 'text/html').documentElement.textContent!.trim();
 }
 
 /** Keeps the first letter and the final full stop the way they are in the Czech text. */
 export function tidy(from: string, to: string) {
-  let s = to;
+  let s = shouts(from, to) ? to.toLowerCase().replace(/\p{L}/u, (c) => c.toUpperCase()) : to;
   if (!/[.!?…]$/.test(from)) s = s.replace(/(?<!\.)\.$/, '');
   if (/^\p{Lu}/u.test(from)) s = s.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
   else if (/^\p{Ll}/u.test(from)) s = s.replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());

@@ -2,7 +2,7 @@
 
 Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami a virtuální sbírkou.
 
-**Verze:** 0.3.5 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
+**Verze:** 0.3.6 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Rozhodnutí
 
@@ -60,7 +60,7 @@ Nastavení je popsané v `.env.example`.
 - Adresa `/admin/` a `/cs/admin/`, odkaz je v patičce.
 - Změny se ukládají jako koncept v prohlížeči správce. Tlačítko Publikovat z nich udělá jeden commit do `main` a GitHub web znovu sestaví.
 - K publikování je potřeba přístupový klíč GitHubu jen pro tento repozitář s právem Contents: Read and write. Bez klíče si stránku může otevřít kdokoli, ale nic nezmění.
-- Angličtina se překládá sama z češtiny u všech dvojjazyčných polí kromě adresy (`src/scripts/admin/translate.ts`). Stejný text, který už v katalogu je, se překládá stejně. Jinak překládá prohlížeč (Chrome a Edge na počítači), nebo služba MyMemory (zdarma, bez klíče, asi 5 000 znaků denně). Ručně napsanou angličtinu překlad nepřepíše.
+- Angličtina se překládá sama z češtiny u všech dvojjazyčných polí kromě adresy (`src/scripts/admin/translate.ts`). Stejný text, který už v katalogu je, se překládá stejně. Jinak překládá prohlížeč (Chrome a Edge na počítači), nebo služba MyMemory (zdarma, bez klíče, asi 5 000 znaků denně na jednu internetovou adresu). Po přesunu na Cloudflare ji nahradí Workers AI. Ručně napsanou angličtinu překlad nepřepíše.
 - Editor fotek umí ořez, otočení, narovnání, odstranění pozadí, štětec, stín a světlo. Vše běží v prohlížeči, fotky se nikam neposílají.
 - Pozadí odstraňuje model U²-Net (Apache 2.0) z projektu rembg. Stahuje ho `scripts/fetch-models.mjs` při sestavení, v gitu není.
 - Kategorie jdou vnořovat do libovolné hloubky.
@@ -86,7 +86,7 @@ Nastavení je popsané v `.env.example`.
 - [x] **0.2** První vlastní fotky (H-269, U-452)
 - [x] **0.3** Administrace s editorem fotek, účty, sdílení sbírek, vlaječky, průvodce
 - [ ] Fotky zbývajících 8 předmětů, portréty designérů a loga výrobců
-- [ ] **0.4** Cloudflare: katalog v D1, administrace zapisuje přímo do databáze, fotky v Cloudinary
+- [ ] **0.4** Cloudflare: katalog v D1, administrace zapisuje přímo do databáze, fotky v Cloudinary, překlad přes Workers AI
 - [ ] **0.5** Skutečné účty, nabídky a poptávky, `ApiStore` místo `LocalStore`, veřejné sbírky pro všechny
 - [ ] **0.6** Zprávy s upozorněním e-mailem, hodnocení prodejců, ochrana proti spamu
 - [ ] **1.0** Spuštění na retro4u.eu
