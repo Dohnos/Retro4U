@@ -2,6 +2,11 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.15] - 2026-12-30
+
+### Přidáno
+- Ve správě kategorie jde nad fotkou vybrat nebo změnit ikonu a vrátit se k výchozí.
+
 ## [0.3.14] - 2026-12-30
 
 ### Přidáno

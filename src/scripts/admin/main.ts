@@ -1,6 +1,6 @@
 import type { Category, Country, Designer, L10n, Lang, Manufacturer, Product, Table } from '../../data/types';
 import { adminUi } from '../../lib/i18n';
-import { categoryIcon } from '../../lib/category-icon';
+import { categoryIcon, categoryIcons } from '../../lib/category-icon';
 import { slugify, type Problem } from '../../lib/validate';
 import { $, avatar, base, flag, h, icon, lang, t, toast } from '../dom';
 import * as draft from './draft';
@@ -27,14 +27,15 @@ const usedIds = () => {
   return { products: new Set(p.map((x) => x.id)), designers: new Set(p.flatMap((x) => x.designers)), manufacturers: new Set(p.map((x) => x.manufacturer)), categories: c, countries: new Set(p.map((x) => x.country)) } as Record<Table, Set<string>>;
 };
 const photoOf = (r: draft.Row): string | undefined => ('photos' in r ? r.photos[0] : 'photo' in r ? r.photo : undefined);
-const categoryFace = (id: string) => {
+const drawing = (name: string) => {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'cat-icon');
   svg.setAttribute('viewBox', '0 0 100 100');
   svg.setAttribute('aria-hidden', 'true');
-  svg.innerHTML = `<use href="${base}/categories.svg#${categoryIcon(id, (i) => (find('categories', i) as Category | undefined)?.parent)}"/>`;
+  svg.innerHTML = `<use href="${base}/categories.svg#${name}"/>`;
   return svg;
 };
+const categoryFace = (id: string) => drawing(categoryIcon(id, (i) => find<Category>('categories', i)));
 const thumb = (table: Table, r: draft.Row, size = 56) => {
   const path = photoOf(r);
   if (table === 'countries') return flag((r as Country).flag, Math.round(size * .75));
@@ -44,7 +45,7 @@ const thumb = (table: Table, r: draft.Row, size = 56) => {
 /** "manufacturer x-y" or "name.en" from the validator → the label of the field */
 const fieldName = (detail = '') => {
   const key = detail.split(/[ .]/)[0];
-  const names: Record<string, string> = { name: a.name, slug: a.address, id: a.address, yearLabel: a.yearLabel, manufacturer: a.manufacturer, category: a.category, country: a.country, designer: a.designer, last: a.last, flag: a.flag, en: a.address, cs: a.address };
+  const names: Record<string, string> = { name: a.name, slug: a.address, id: a.address, yearLabel: a.yearLabel, manufacturer: a.manufacturer, category: a.category, icon: a.icon, country: a.country, designer: a.designer, last: a.last, flag: a.flag, en: a.address, cs: a.address };
   return names[key] ?? '';
 };
 const problemText = (p: Problem, withName = true) => {
@@ -195,6 +196,23 @@ function photoField(table: Exclude<Table, 'countries'>, id: () => string, get: (
 
 /* Lists */
 const filters: Partial<Record<Table, string>> = { designers: 'used', manufacturers: 'used' };
+/** All drawings to pick from. The picked one is kept in the record only when it differs from the default. */
+function iconField(c: Category) {
+  const box = h('div', { class: 'icon-grid', role: 'group', 'aria-label': a.icon });
+  const reset = h('button', { class: 'link', type: 'button', click: () => { c.icon = undefined; draw(); } }, a.iconDefault);
+  const draw = () => {
+    const now = categoryIcon(c.id || ' ', (i) => (i === (c.id || ' ') ? c : find<Category>('categories', i)));
+    for (const b of box.children) b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.icon === now));
+    reset.hidden = !c.icon;
+  };
+  box.append(...[...categoryIcons].map((name) => {
+    const title = find<Category>('categories', name)?.name[lang] ?? name;
+    return h('button', { type: 'button', 'data-icon': name, 'aria-label': title, title, click: () => { c.icon = name === c.id ? undefined : name; draw(); } }, drawing(name));
+  }));
+  draw();
+  return { el: group(a.icon, h('p', { class: 'note' }, a.iconHint), box, reset), draw };
+}
+
 const queries: Partial<Record<Table, string>> = {};
 function listView(table: Table) {
   if (table === 'categories') return categoryView();
@@ -291,9 +309,11 @@ function formView(table: Table, id: string, parent?: string) {
       addressField(p));
   } else if (table === 'categories') {
     const c = row as Category;
+    const icons = iconField(c);
     body.append(
-      group(a.basics, translated(a.name, c.name), field(a.parent, select([['', a.topLevel], ...tree(null, 0, fresh ? undefined : id)], c.parent ?? '', (v) => { c.parent = v || null; }))),
-      group(a.photo, photoField('categories', () => folder, () => (c.photo ? [c.photo] : []), (v) => { c.photo = v[0]; }, 1), h('p', { class: 'note' }, a.categoryIconHint)), addressField(c));
+      group(a.basics, translated(a.name, c.name), field(a.parent, select([['', a.topLevel], ...tree(null, 0, fresh ? undefined : id)], c.parent ?? '', (v) => { c.parent = v || null; icons.draw(); }))),
+      icons.el,
+      group(a.photo, photoField('categories', () => folder, () => (c.photo ? [c.photo] : []), (v) => { c.photo = v[0]; }, 1)), addressField(c));
   } else if (table === 'countries') {
     const c = row as Country;
     const flags = [...new Set(rows<Country>('countries').map((x) => x.flag))].sort();

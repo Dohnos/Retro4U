@@ -1,3 +1,4 @@
+import { categoryIcons } from './category-icon';
 import type { CatalogData, Category, Lang, Table } from '../data/types';
 
 /**
@@ -39,6 +40,7 @@ export function validateCatalog(d: CatalogData): Problem[] {
   for (const c of d.categories) {
     names('categories', c);
     photo('categories', c.id, c.photo);
+    if (c.icon && !categoryIcons.has(c.icon)) add('categories', c.id, 'missing-ref', `icon ${c.icon}`);
     if (c.parent && !ids.categories.has(c.parent)) add('categories', c.id, 'missing-ref', c.parent);
     const seen = new Set([c.id]);
     for (let p = c.parent; p; p = byId.get(p)?.parent ?? null) {

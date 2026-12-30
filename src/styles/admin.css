@@ -45,6 +45,11 @@ button:disabled { opacity: .3; cursor: default; }
 .photo-acts { display: flex; justify-content: center; }
 .flag-grid { display: flex; flex-wrap: wrap; gap: 6px; }
 .flag-grid .ring { padding: 0; cursor: pointer; } .flag-grid [aria-pressed='true'] { border-color: var(--ink); }
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 8px; }
+.icon-grid button { display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 1.5px solid transparent; border-radius: 18px; background: var(--soft); color: var(--ink); }
+.icon-grid button:hover { border-color: #a9a9ad; } .icon-grid [aria-pressed='true'] { background: var(--ink); color: #fff; }
+.icon-grid .cat-icon { width: 60%; height: 60%; }
+.icon-grid + .link { justify-self: start; }
 .admin-errors { border: 1.5px solid var(--ink); border-radius: 22px; padding: 16px 20px; margin-top: 16px; }
 .admin-errors ul, .numbered { list-style: disc; padding-left: 20px; } .numbered { list-style: decimal; display: grid; gap: 6px; }
 .admin-save { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 0; margin-top: 18px; background: linear-gradient(transparent, #fff 14px); z-index: 5; }

@@ -1,5 +1,5 @@
 ---
-/** Face of a category: its own uploaded photo, otherwise the drawing from the category set. */
+/** Face of a category: its own uploaded photo, otherwise its icon. */
 import { categoryById } from '../lib/catalog';
 import { categoryIcon } from '../lib/category-icon';
 import { picture } from '../lib/images';
@@ -9,4 +9,4 @@ const pic = await picture(categoryById(id).photo);
 ---
 {pic
   ? <img class:list={['cat-photo', { photo: pic.flat }]} src={pic.src} alt="" loading="lazy" />
-  : <svg class="cat-icon" viewBox="0 0 100 100" aria-hidden="true"><use href={`${asset('categories.svg')}#${categoryIcon(id, (i) => categoryById(i).parent)}`} /></svg>}
+  : <svg class="cat-icon" viewBox="0 0 100 100" aria-hidden="true"><use href={`${asset('categories.svg')}#${categoryIcon(id, categoryById)}`} /></svg>}

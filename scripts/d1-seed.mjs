@@ -16,7 +16,7 @@ const l10n = (key, v) => ({ [`${key}_en`]: v?.en, [`${key}_cs`]: v?.cs });
 insert('countries', read('countries').map((c) => ({ id: c.id, flag: c.flag, ...l10n('slug', c.slug), ...l10n('name', c.name) })));
 const categories = read('categories');
 const depth = (c) => (c.parent ? 1 + depth(categories.find((x) => x.id === c.parent)) : 0);
-insert('categories', [...categories].sort((a, b) => depth(a) - depth(b)).map((c) => ({ id: c.id, parent_id: c.parent, position: c.order, ...l10n('slug', c.slug), ...l10n('name', c.name), photo: c.photo })));
+insert('categories', [...categories].sort((a, b) => depth(a) - depth(b)).map((c) => ({ id: c.id, parent_id: c.parent, position: c.order, ...l10n('slug', c.slug), ...l10n('name', c.name), icon: c.icon, photo: c.photo })));
 insert('designers', read('designers').map((d) => ({ id: d.id, first: d.first, last: d.last, born: d.born, died: d.died, country_id: d.country, ...l10n('bio', d.bio), photo: d.photo, verified: !!d.verified })));
 insert('manufacturers', read('manufacturers').map((m) => ({ id: m.id, name: m.name, city: m.city, country_id: m.country, ...l10n('bio', m.bio), photo: m.photo, verified: !!m.verified })));
 const products = read('products');

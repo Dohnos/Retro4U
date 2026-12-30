@@ -14,7 +14,7 @@ CREATE TABLE countries (
 CREATE TABLE categories (
   id TEXT PRIMARY KEY, parent_id TEXT REFERENCES categories(id) ON DELETE RESTRICT,
   position INTEGER NOT NULL DEFAULT 0,
-  slug_en TEXT NOT NULL, slug_cs TEXT NOT NULL, name_en TEXT NOT NULL, name_cs TEXT NOT NULL, photo TEXT,
+  slug_en TEXT NOT NULL, slug_cs TEXT NOT NULL, name_en TEXT NOT NULL, name_cs TEXT NOT NULL, icon TEXT, photo TEXT,
   CHECK (parent_id IS NOT id)
 );
 CREATE UNIQUE INDEX categories_slug_en ON categories(ifnull(parent_id, ''), slug_en);

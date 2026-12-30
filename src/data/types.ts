@@ -10,6 +10,9 @@ export interface Category {
   order: number;
   slug: L10n;
   name: L10n;
+  /** Drawing picked in the admin, a name from src/lib/category-icon.ts. Without it the category has its default one. */
+  icon?: string;
+  /** Shown instead of the icon. */
   photo?: string;
 }
 
