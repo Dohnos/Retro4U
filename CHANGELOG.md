@@ -2,6 +2,14 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.9] - 2026-12-30
+
+### Přidáno
+- Tlačítko u úvodního videa, které ho zastaví a po skončení pustí znovu.
+
+### Změněno
+- Nové úvodní video: na komodě stojí hračka kočky, mezi křeslem a komodou visí lustr a žena si na závěr sedne do křesla.
+
 ## [0.3.8] - 2026-12-30
 
 ### Přidáno

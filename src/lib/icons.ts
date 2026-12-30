@@ -1,5 +1,7 @@
 /** 24 px line icons. Shared by the Icon component and the browser scripts. */
 export const icons = {
+  play: '<path d="M8 5.5v13l10.5-6.5z"/>',
+  pause: '<path d="M9 6v12M15 6v12"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   menu: '<path d="M4 8h16M4 16h16"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',

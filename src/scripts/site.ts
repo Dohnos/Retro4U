@@ -80,8 +80,16 @@ if (!seen() && document.body.dataset.tour === 'auto') tour();
 
 /* The film on the home page plays once, and only when the visitor can see it: not behind the guide, not with animations turned off. */
 const film = document.querySelector<HTMLVideoElement>('.hero-film');
-if (film && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const play = () => { film.play().catch(() => { /* the browser saves power, the picture stays */ }); };
+if (film) {
+  const button = $('.film .round');
+  const play = () => { film.play().catch(() => { /* the browser saves power, the picture and the button stay */ }); };
+  const draw = () => {
+    button.replaceChildren(icon(film.paused ? 'play' : 'pause'));
+    button.setAttribute('aria-label', film.paused ? t.playFilm : t.pauseFilm);
+  };
+  ['play', 'pause', 'ended'].forEach((e) => film.addEventListener(e, draw));
+  button.addEventListener('click', () => (film.paused ? play() : film.pause()));
   const guide = document.querySelector('dialog.tour');
-  if (guide) guide.addEventListener('close', play); else play();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
+  else if (guide) guide.addEventListener('close', play); else play();
 }

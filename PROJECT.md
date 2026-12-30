@@ -2,7 +2,7 @@
 
 Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami a virtuální sbírkou.
 
-**Verze:** 0.3.8 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
+**Verze:** 0.3.9 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Rozhodnutí
 
@@ -21,7 +21,7 @@ Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami 
 | Statistiky sbírky | Počet kusů, autoři, značky, roky podle desetiletí a země s vlajkami. U veřejné sbírky je vidí všichni. |
 | Wishlist | Soukromý seznam přes srdíčko u předmětu. Bez účtu je v prohlížeči, po přihlášení se přidá k seznamu v účtu. Poptávka je něco jiného, tu vidí prodejci. |
 | Hlavní stránka | Pořadí: kategorie, právě v nabídce (4), výrobci (10), designéři (10), nejhledanější (4), jak to funguje, sbírka. Výrobci a designéři podle počtu předmětů v katalogu. |
-| Úvodní video | Nad nadpisem hlavní stránky, 5 s, bez zvuku a textu, přehraje se jednou. Vytvořila ho AI podle vlastních fotek H-269 a U-452. Soubory jsou v `public/video/`, pro telefon menší verze. |
+| Úvodní video | Nad nadpisem hlavní stránky, 7 s, bez zvuku a textu, přehraje se jednou a jde zastavit nebo pustit znovu. Vytvořila ho AI podle vlastních fotek H-269 a U-452 a podle fotek hračky a lustru, které dodal vlastník webu. Ty dvě fotky na webu ani v repozitáři nejsou. Lustr je 3D model vložený do videa dodatečně, proto jde měnit jeho velikost i místo. Soubory jsou v `public/video/`, pro telefon menší verze. |
 | Období a původ | 1920–1989, území EU a také Británie, Švýcarsko a Norsko. Prodejci jen z EU. |
 | Jazyky | Angličtina (hlavní) a čeština. Později francouzština a němčina. |
 | Vzhled | Galerijní, černobílý, kulaté moderní prvky. Police podle sklo-union.eu. |
