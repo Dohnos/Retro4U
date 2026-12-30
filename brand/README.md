@@ -13,6 +13,8 @@ Pravidla jsou v [Retro4U-manual-znacky.pdf](Retro4U-manual-znacky.pdf).
 | Facebook, úvodní fotka | `social/facebook-cover-cs.png` nebo `-en.png` |
 | Pinterest, obálka profilu | `social/pinterest-cover-cs.png` nebo `-en.png` |
 | Instagram, tři příspěvky vedle sebe | `social/instagram-3.png`, pak `-2.png`, nakonec `-1.png` |
+| Příspěvek s citátem, Instagram a Facebook | `social/quote-instagram-cs.jpg` nebo `-en.jpg` |
+| Příspěvek s citátem, Pinterest | `social/quote-pinterest-cs.jpg` nebo `-en.jpg` |
 | Web, tisk, faktury | `logo/` (SVG, PNG s průhledným pozadím) |
 
 ## Bio

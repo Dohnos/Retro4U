@@ -45,7 +45,8 @@ CREATE TABLE products (
   year_label_en TEXT NOT NULL, year_label_cs TEXT NOT NULL,
   pattern TEXT, materials_en TEXT, materials_cs TEXT, text_en TEXT, text_cs TEXT,
   width REAL, depth REAL, height REAL NOT NULL CHECK (height > 0), diameter REAL,
-  featured INTEGER NOT NULL DEFAULT 0 CHECK (featured IN (0, 1))
+  featured INTEGER NOT NULL DEFAULT 0 CHECK (featured BETWEEN 0 AND 10), -- place on the home page, 0 = not there
+  added_at TEXT
 );
 CREATE INDEX products_category ON products(category_id);
 CREATE INDEX products_manufacturer ON products(manufacturer_id);

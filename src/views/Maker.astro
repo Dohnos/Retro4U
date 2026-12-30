@@ -3,7 +3,9 @@ import type { Lang } from '../data/types';
 import Avatar from '../components/Avatar.astro';
 import Card from '../components/Card.astro';
 import Crumbs from '../components/Crumbs.astro';
+import Filters from '../components/Filters.astro';
 import { designerById, manufacturerById, originById, usedCountries } from '../lib/catalog';
+import { ui } from '../lib/i18n';
 import { picture } from '../lib/images';
 import { listingProducts } from '../lib/meta';
 import { href } from '../lib/routes';
@@ -26,5 +28,7 @@ const facts = d ? (d.born ? `${d.born}–${d.died ?? ''}` : '') : (m?.city ?? ''
     </div>
     {(d ?? m)!.bio?.[lang] && <p style="color:var(--ink)">{(d ?? m)!.bio![lang]}</p>}
   </header>
-  <ul class="shelf">{items.map((p) => <Card lang={lang} p={p} eager />)}</ul>
+  {items.length > 1 && <Filters lang={lang} items={items} view={view} id={id} />}
+  <ul class="shelf" id="list">{items.map((p) => <Card lang={lang} p={p} eager />)}</ul>
+  <p class="empty" id="none" hidden>{ui[lang].noResults}</p>
 </div>

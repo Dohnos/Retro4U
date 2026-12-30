@@ -2,6 +2,21 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.16] - 2026-12-30
+
+### Přidáno
+- V úvodu citát „Navrhli lidé. Dávno před AI.“ s malou kresbou křesla H-269. Obrázky s citátem na Instagram, Facebook a Pinterest jsou v `brand/social/`.
+- Filtry i v kategoriích, podkategoriích, obdobích, zemích a u autorů a výrobců s více předměty. Otevřou se v okně a nabídnou jen možnosti, které k výběru existují.
+- V administraci záložka Úvodní stránka: výběr a pořadí až 10 předmětů na polici v úvodu.
+
+### Změněno
+- Kratší text v úvodu a logo v horní liště bez symbolu EU.
+- Právě v nabídce řadí podle naposledy přidané nabídky. Bez nabídek ukáže nejnovější předměty.
+- Počty u kategorií a filtrů jsou v tmavém kruhu.
+
+### Opraveno
+- Lupa v horní liště po otevření katalogu rovnou zaměří vyhledávací pole.
+
 ## [0.3.15] - 2026-12-30
 
 ### Přidáno

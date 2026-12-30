@@ -3,6 +3,7 @@ export const icons = {
   play: '<path d="M8 5.5v13l10.5-6.5z"/>',
   pause: '<path d="M9 6v12M15 6v12"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  filter: '<path d="M3.5 7.500h9M18.5 7.500h2M3.5 16.500h2M11.5 16.500h9"/><circle cx="15.5" cy="7.5" r="2.7"/><circle cx="8.5" cy="16.5" r="2.7"/>',
   menu: '<path d="M4 8h16M4 16h16"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/>',

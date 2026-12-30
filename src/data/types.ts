@@ -68,8 +68,10 @@ export interface Product {
   text: L10n;
   /** Paths inside src/assets, or "cloudinary:<public id>". The first one is the main photo. */
   photos: string[];
-  /** Shown on the shelf at the top of the home page. */
-  featured?: boolean;
+  /** Place on the shelf at the top of the home page, from 1 to 10. `true` in older drafts means shown, with no order. */
+  featured?: number | boolean;
+  /** Day the piece was added in the admin, YYYY-MM-DD. */
+  addedAt?: string;
 }
 
 export interface CatalogData {

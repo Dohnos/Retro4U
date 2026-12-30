@@ -38,7 +38,7 @@
   "photos": [
    "products/halabala-h269/1.webp"
   ],
-  "featured": true
+  "featured": 1
  },
  {
   "id": "jiroutek-u452",
@@ -79,7 +79,7 @@
   "photos": [
    "products/jiroutek-u452/1.webp"
   ],
-  "featured": true
+  "featured": 2
  },
  {
   "id": "navratil-vertex",
@@ -115,7 +115,7 @@
    "cs": "Skořepina z jednoho kusu sklolaminátu na štíhlém ocelovém rámu. U pěkných kusů jsou pod povrchem stále vidět skleněná vlákna. Zkontrolujte úchyty pod sedákem, jestli nejsou prasklé."
   },
   "photos": [],
-  "featured": true
+  "featured": 3
  },
  {
   "id": "hurka-1621",
@@ -154,7 +154,7 @@
    "cs": "Malá lampa v lehkém a optimistickém duchu bruselského Expa. Původní elektroinstalaci je před používáním potřeba nechat vyměnit elektrikářem."
   },
   "photos": [],
-  "featured": true
+  "featured": 4
  },
  {
   "id": "jurnikl-692",
@@ -191,7 +191,7 @@
    "cs": "Těžké lisované sklo s výrazným reliéfem, který zachytí světlo z každé strany. Stejná forma sloužila pro více barev, sběratelé proto často skládají celou sadu."
   },
   "photos": [],
-  "featured": true
+  "featured": 5
  },
  {
   "id": "vizner-13139",
@@ -229,7 +229,7 @@
    "cs": "Kompaktní válec s opakujícími se optickými čočkami, které z jediného stonku udělají vzor. Dobrý první kus do sbírky českého lisovaného skla."
   },
   "photos": [],
-  "featured": true
+  "featured": 6
  },
  {
   "id": "jezek-elka",
@@ -263,8 +263,7 @@
    "en": "The set that won the Grand Prix for ceramics at Expo 58 in Brussels. Its leaning silhouette became a symbol of the Brussels style. Complete sets with undamaged lids and handles are the most sought after.",
    "cs": "Servis, který na Expo 58 v Bruselu získal Grand Prix za keramiku. Jeho nakloněná silueta se stala symbolem bruselského stylu. Nejžádanější jsou kompletní sady s nepoškozenými víčky a uchy."
   },
-  "photos": [],
-  "featured": false
+  "photos": []
  },
  {
   "id": "jacobsen-3107",
@@ -302,7 +301,7 @@
    "cs": "Jeden kus tvarované překližky s úzkým pasem na čtyřech ocelových nohách. Je lehká, stohovatelná a často kopírovaná, proto zkontrolujte značku výrobce pod sedákem."
   },
   "photos": [],
-  "featured": true
+  "featured": 7
  },
  {
   "id": "bianconi-fazzoletto",
@@ -339,7 +338,7 @@
    "cs": "Čtverec skla zachycený ve vzduchu jako padající kapesník, což je i význam italského názvu. Vyráběla se v několika velikostech a technikách. Starší kusy mívají na dně leptanou signaturu."
   },
   "photos": [],
-  "featured": true
+  "featured": 8
  },
  {
   "id": "braun-sk4",
@@ -377,7 +376,6 @@
    "en": "White metal, wooden sides and a clear lid at a time when radios still pretended to be furniture. The public nicknamed it Snow White’s Coffin. Lids scratch easily and originals raise the price.",
    "cs": "Bílý kov, dřevěné boky a průhledné víko v době, kdy se rádia ještě tvářila jako nábytek. Lidé mu přezdívali Sněhurčina rakev. Víka se snadno škrábou a originál zvyšuje cenu."
   },
-  "photos": [],
-  "featured": false
+  "photos": []
  }
 ]

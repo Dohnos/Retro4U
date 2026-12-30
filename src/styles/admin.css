@@ -98,3 +98,7 @@ dialog.editor[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) aut
   .editor header { grid-column: 1 / -1; } .ed-tools { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 28px; padding: 24px; }
   .ed-panel { width: 100%; margin: 0; }
 }
+.home-list { counter-reset: place; } .home-list > li { counter-increment: place; }
+.home-list > li > div::before { content: counter(place); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #1c1c1e; color: #fff; font-size: .78rem; font-weight: 600; }
+.home-list li > div > span.thumb { flex: none; } .home-list li > div > span:nth-child(2) { flex: 1; min-width: 0; }
+@media (max-width: 480px) { .home-list small { display: none; } .home-list > li > div { gap: 9px; } }

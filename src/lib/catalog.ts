@@ -64,6 +64,12 @@ export const designerNames = (p: Product, unknown: string) =>
   p.designers.length ? p.designers.map(designerName).join(', ') : unknown;
 
 export const offersFor = (id: string) => offers.filter((o) => o.productId === id).sort((a, b) => a.price - b.price);
+/** Pieces for the home page. Offers added last come first. */
+export const newestOffered = [...new Set([...offers].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((o) => o.productId))].map(productById);
+/** Pieces without a date are older than those with one, among them the last in the file is the newest. */
+export const newestProducts = [...products].reverse().sort((a, b) => (b.addedAt ?? '').localeCompare(a.addedAt ?? ''));
+/** Picked in the admin, in its order. */
+export const picked = products.filter((p) => p.featured).sort((a, b) => Number(a.featured) - Number(b.featured));
 export const demandsFor = (id: string) => demands.filter((d) => d.productId === id);
 export const rating = (id: string) => {
   const r = sellerById(id).reviews;

@@ -15,6 +15,13 @@ const data = (path, type) => `data:${type};base64,${readFileSync(path).toString(
 const chair = data('src/assets/products/halabala-h269/1.webp', 'image/webp');
 const sideboard = data('src/assets/products/jiroutek-u452/1.webp', 'image/webp');
 
+const drawing = data('brand/src/quote.webp', 'image/webp');
+/** Quote about human work, the same as on the home page. */
+const quote = {
+  cs: ['Navrhli lidé. Dávno před\u00a0AI.', 'Čím víc toho vytvoří AI, tím větší cenu má to, co\u00a0vytvořil člověk.'],
+  en: ['Designed by people. Long before\u00a0AI.', 'The more AI creates, the\u00a0more human work is\u00a0worth.'],
+};
+
 const wordmark = (ink, attrs = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${logo.width} ${logo.height}" ${attrs}><path fill="${ink}" d="${logo.wordmark}"/></svg>`;
 const symbol = (ink, attrs = '', d = logo.symbol) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" ${attrs}><path fill="${ink}" d="${d}"/></svg>`;
 /** Full square for places that cut the corners themselves. k = size of the 4U. */
@@ -55,6 +62,15 @@ for (const l of ['cs', 'en']) {
     <div style="left:110px;top:150px;width:660px">${wordmark('#fff', 'height="122"')}<h2 style="font-size:43px;margin-top:52px">${slogan[l]}</h2></div>
     ${disc(850, 92, 650, '#fff')}${piece(chair, 830, 78, 690)}</div>`];
 }
+// Quote with the drawing: a post for Instagram and Facebook, a taller one for Pinterest
+const quotes = {};
+for (const l of ['cs', 'en']) for (const [net, w, h, top] of [['instagram', 1080, 1350, 74], ['pinterest', 1000, 1500, 96]]) {
+  quotes[`quote-${net}-${l}`] = [w, h, `<div class="b" style="width:${w}px;height:${h}px;background:url(${drawing}) 50% 100%/cover">
+    <div style="left:80px;top:${top}px">${wordmark(INK, 'height="58"')}</div>
+    <h1 style="left:80px;top:${top + 128}px;width:${w - 150}px;font-size:${net === 'pinterest' ? 66 : 70}px">${quote[l][0]}</h1>
+    <p style="left:80px;top:${top + 320}px;width:${w - 320}px;font-size:37px;line-height:1.36;text-wrap:balance">${quote[l][1]}</p></div>`];
+}
+
 // One picture across three posts. The profile shows 3:4, so 34 px at the sides of each post are hidden there.
 const panorama = `<div class="b" style="width:3240px;height:1350px"><i class="shelf" style="height:270px"></i>
   ${disc(120, 178, 840, '#e6e6e9')}${piece(chair, 90, 150, 900)}
@@ -67,11 +83,11 @@ const share = `<div class="b" style="width:1200px;height:630px"><i class="shelf"
 
 for (const d of ['logo', 'social']) mkdirSync(`brand/${d}`, { recursive: true });
 const browser = await chromium.launch();
-async function shoot(html, width, height, file, { transparent = false, clip } = {}) {
+async function shoot(html, width, height, file, { transparent = false, clip, type } = {}) {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.setContent(`<style>${base}body>svg{width:${width}px;height:${height}px}</style>${html}`);
   await page.evaluate(() => document.fonts.ready);
-  const png = await page.screenshot({ omitBackground: transparent, clip });
+  const png = await page.screenshot({ omitBackground: transparent, clip, ...(type && { type, quality: 93 }) });
   await page.close();
   if (file) writeFileSync(file, png);
   return png;
@@ -112,6 +128,8 @@ const shots = Object.fromEntries(await Promise.all([
   ...Object.entries(banners).map(async ([name, [w, h, html]]) => [name, await shoot(html, w, h, `brand/social/${name}.png`)]),
   ...[1, 2, 3].map(async (n) => [`ig${n}`, await shoot(panorama, 3240, 1350, `brand/social/instagram-${n}.png`, { clip: { x: (n - 1) * 1080, y: 0, width: 1080, height: 1350 } })]),
 ]));
+
+await Promise.all(Object.entries(quotes).map(([name, [w, h, html]]) => shoot(html, w, h, `brand/social/${name}.jpg`, { type: 'jpeg' })));
 
 /* Manual */
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });

@@ -2,7 +2,7 @@
 
 Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami a virtuální sbírkou.
 
-**Verze:** 0.3.15 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
+**Verze:** 0.3.16 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Rozhodnutí
 
@@ -20,13 +20,17 @@ Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami 
 | Sekce sbírky | Sbírka začíná prázdná. Sekce má vlastní název, nebo je z kategorií katalogu. Podkategorie stojí na vlastních policích pod společným nadpisem hlavní kategorie. |
 | Statistiky sbírky | Počet kusů, autoři, značky, roky podle desetiletí a země s vlajkami. U veřejné sbírky je vidí všichni. |
 | Wishlist | Soukromý seznam přes srdíčko u předmětu. Bez účtu je v prohlížeči, po přihlášení se přidá k seznamu v účtu. Poptávka je něco jiného, tu vidí prodejci. |
-| Hlavní stránka | Pořadí: kategorie, právě v nabídce (4), výrobci (10), designéři (10), nejhledanější (4), jak to funguje, sbírka. Výrobci a designéři podle počtu předmětů v katalogu. |
+| Hlavní stránka | Pořadí: úvod s citátem, police s vybranými předměty, kategorie, právě v nabídce (4), výrobci (10), designéři (10), nejhledanější (4), jak to funguje, sbírka. Výrobci a designéři podle počtu předmětů v katalogu. |
 | Úvodní video | Nad nadpisem hlavní stránky, 7 s, bez zvuku a textu, přehraje se jednou a jde zastavit nebo pustit znovu. Vytvořila ho AI podle vlastních fotek H-269 a U-452 a podle fotek hračky a lustru, které dodal vlastník webu. Ty dvě fotky na webu ani v repozitáři nejsou. Lustr je 3D model vložený do videa dodatečně, proto jde měnit jeho velikost i místo. Soubory jsou v `public/video/`, pro telefon menší verze. |
 | Období a původ | 1920–1989, území EU a také Británie, Švýcarsko a Norsko. Prodejci jen z EU. |
 | Jazyky | Angličtina (hlavní) a čeština. Později francouzština a němčina. |
 | Vzhled | Galerijní, černobílý, kulaté moderní prvky. Police podle sklo-union.eu. |
 | Logo | Slovo Retro a černý kruh, kterým prochází 4U jako jedna ohnutá linka podle područky křesla H-269. Linka je průhledná a nahoře vyjíždí z kruhu ven. |
-| Vlaječka EU | Malá vedle loga v horní liště a u věty pod nadpisem hlavní stránky. Obrázek `public/eu.webp` vytvořila AI. Prodejci jsou z EU, designéři a výrobci z celé Evropy, proto věta říká „evropští“. Nesmí působit jako záštita EU a není součástí loga. |
+| Police v úvodu | Až 10 předmětů, které správce vybere a seřadí v administraci na záložce Úvodní stránka (pole `featured`, 1–10). Bez výběru se ukážou nejnovější. |
+| Právě v nabídce | Čtyři předměty s naposledy přidanou nabídkou. Když žádná nabídka není, čtyři nejnovější předměty. Datum přidání předmětu je v poli `addedAt`, administrace ho vyplní sama. |
+| Filtry | Tlačítko Filtry otevře okno, na telefonu vyjede zdola. Je v katalogu, v kategoriích, obdobích, zemích a u autorů a výrobců s více předměty. V každé skupině jde vybrat jedna možnost a ostatní skupiny nabídnou jen to, co k ní existuje. Počty jsou v tmavém kruhu. Výběr je v adrese a přenese se i do podkategorie. |
+| Citát o lidské práci | „Navrhli lidé. Dávno před AI. Čím víc toho vytvoří AI, tím větší cenu má to, co vytvořil člověk.“ Anglicky „Designed by people. Long before AI. The more AI creates, the more human work is worth.“ Mluví o předmětech v katalogu, ne o webu: ten AI používá. Kresbu vedle něj (`public/quote.webp`) vytvořila AI podle vlastní fotky H-269. Obrázky na sítě jsou v `brand/social/quote-*.jpg`. |
+| Vlaječka EU | U věty pod nadpisem hlavní stránky. Obrázek `public/eu.webp` vytvořila AI. Prodejci jsou z EU, designéři a výrobci z celé Evropy, proto věta říká „evropští“. Nesmí působit jako záštita EU a není součástí loga. |
 | Ikony kategorií | 41 ikon v `public/categories.svg` (vytvořila AI, převedené na vektory). Název symbolu je id kategorie, seznam je v `src/lib/category-icon.ts`. Správce může v administraci vybrat jinou (pole `icon`). Vlastní fotka kategorie má vždy přednost, nová kategorie bez ikony si půjčí ikonu nadřazené. |
 | Ikony menu a patička | Sada linkových ikon v `public/icons.svg` a fotka křesla H-269 v `public/footer.webp`, obojí vytvořila AI, fotku podle vlastní fotky. Citát v patičce je vlastní, ne od konkrétní osoby: „Dobrý design nestárne. Jen mění majitele.“ |
 | Věta značky | Kupujte, prodávejte, sbírejte evropské retro a veďte si svou sbírku. |

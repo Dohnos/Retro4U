@@ -1,0 +1,54 @@
+---
+/** Search and filters above a list of cards. The list is rendered by the view as #list, the logic is in scripts/catalog.ts. */
+import type { Lang, Product } from '../data/types';
+import CategoryIcon from './CategoryIcon.astro';
+import Flag from './Flag.astro';
+import Icon from './Icon.astro';
+import { categoryTrail, childrenOf, decadeLabel, designerName, topDesigners, topManufacturers, usedCountries, usedDecades } from '../lib/catalog';
+import { ui } from '../lib/i18n';
+/** `view` and `id` say what the page already narrows down, so that filter is left out. */
+interface Props { lang: Lang; items: Product[]; view: string; id?: string }
+const { lang, items, view, id } = Astro.props;
+const t = ui[lang];
+const inItems = new Set(items.flatMap((p) => categoryTrail(p.category).map((c) => c.id)));
+interface Option { value: string; label: string; parent?: string; icon?: boolean; flag?: string }
+const tree = (from: string | null, parent = ''): Option[] =>
+  childrenOf(from).filter((c) => inItems.has(c.id)).flatMap((c) => [{ value: c.id, label: c.name[lang], parent, icon: true }, ...tree(c.id, c.id)]);
+const groups: { name: string; label: string; options: Option[] }[] = [
+  { name: 'category', label: t.category, options: tree(view === 'category' ? id! : null) },
+  { name: 'designer', label: t.designer, options: topDesigners.filter((d) => items.some((p) => p.designers.includes(d.id))).map((d) => ({ value: d.id, label: designerName(d.id) })) },
+  { name: 'manufacturer', label: t.manufacturer, options: topManufacturers.filter((m) => items.some((p) => p.manufacturer === m.id)).map((m) => ({ value: m.id, label: m.name })) },
+  { name: 'period', label: t.period, options: usedDecades.map((d) => ({ value: String(d), label: decadeLabel(d, lang) })) },
+  { name: 'country', label: t.origin, options: usedCountries.filter((c) => items.some((p) => p.country === c.id)).map((c) => ({ value: c.id, label: c.name[lang], flag: c.flag })) },
+  { name: 'sale', label: t.availability, options: [{ value: '1', label: t.available }, { value: '0', label: t.notAvailable }] },
+].filter((g) => g.options.length && (g.name !== view || view === 'category'));
+---
+<form class="finder" id="filters" role="search">
+  <label class="find"><Icon name="search" /><input type="search" name="q" placeholder={t.searchHint} aria-label={t.search} autocomplete="off" /></label>
+  <button class="btn" type="button" id="open-filters" aria-haspopup="dialog"><Icon name="filter" />{t.filters}<small class="num" id="active" hidden></small></button>
+</form>
+<div class="status">
+  <p aria-live="polite">{t.results} <span class="num" id="count">{items.length}</span></p>
+  <div class="pills" id="chosen"></div>
+  <button class="link reset" type="button" hidden>{t.reset}</button>
+</div>
+<dialog class="form filter-box" id="filter-box" aria-labelledby="filter-title">
+  <div class="form-head"><h2 id="filter-title">{t.filters}</h2><button type="button" class="round" data-close aria-label={t.close}><Icon name="close" /></button></div>
+  <div class="filter-groups">
+    {groups.map((g) => (
+      <section data-group={g.name} role="group" aria-labelledby={`f-${g.name}`}>
+        <h3 id={`f-${g.name}`}>{g.label}</h3>
+        <div class="pills">
+          {g.options.map((o) => (
+            <button class:list={['pill', { sub: o.parent }]} type="button" aria-pressed="false" data-value={o.value} data-parent={o.parent}>
+              {o.icon && <CategoryIcon id={o.value} />}{o.flag && <Flag code={o.flag} size={20} />}<span>{o.label}</span> <small></small>
+            </button>
+          ))}
+          <button class="link more" type="button" hidden>{t.showMore}</button>
+        </div>
+      </section>
+    ))}
+  </div>
+  <div class="filter-end"><button class="link reset" type="button" hidden>{t.reset}</button><button class="btn" type="button" data-close>{t.show}<small class="num" id="found">{items.length}</small></button></div>
+</dialog>
+<script>import '../scripts/catalog';</script>

@@ -74,6 +74,7 @@ export function validateCatalog(d: CatalogData): Problem[] {
     }
     for (const x of p.designers ?? []) if (!ids.designers.has(x)) add('products', p.id, 'missing-ref', `designer ${x}`);
     if (!(p.yearFrom >= 1920 && p.yearFrom <= 1989) || (p.yearTo !== undefined && p.yearTo < p.yearFrom)) add('products', p.id, 'years');
+    if (p.addedAt && !/^\d{4}-\d{2}-\d{2}$/.test(p.addedAt)) add('products', p.id, 'required', 'addedAt');
     if (!(p.size?.h > 0)) add('products', p.id, 'size');
     for (const x of p.photos ?? []) photo('products', p.id, x);
   }

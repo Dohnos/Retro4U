@@ -272,6 +272,39 @@ function categoryView() {
   return h('div', {}, h('p', { style: 'margin-bottom:14px' }, h('a', { class: 'btn', href: '#categories/new' }, icon('plus'), a.add)), branch(null));
 }
 
+/* Home page: pieces on the shelf under the opening text */
+const PLACES = 10;
+const onHome = () => rows<Product>('products').filter((p) => p.featured).sort((x, y) => Number(x.featured) - Number(y.featured));
+function homeView() {
+  const chosen = onHome();
+  const save = async (list: Product[]) => {
+    for (const p of rows<Product>('products')) {
+      const place = list.findIndex((x) => x.id === p.id) + 1;
+      if (Number(p.featured ?? 0) === place && typeof p.featured !== 'boolean') continue;
+      const { featured: _, ...rest } = p;
+      await draft.put('products', p.id, place ? { ...rest, featured: place } : rest);
+    }
+    render();
+  };
+  const move = (i: number, by: number) => { const list = [...chosen]; list.splice(i + by, 0, ...list.splice(i, 1)); save(list); };
+  const face = (p: Product) => [thumb('products', p, 48), h('span', {}, h('strong', {}, label(p)), h('small', {}, describe('products', p)))];
+  const list = h('ul', { class: 'admin-list' });
+  const input = h('input', { type: 'search', placeholder: a.search, 'aria-label': a.homeAdd, input: () => suggest() });
+  const suggest = () => {
+    const words = plain(input.value).split(' ').filter(Boolean);
+    list.replaceChildren(...rows<Product>('products').filter((p) => !chosen.includes(p) && words.every((w) => plain(`${label(p)} ${describe('products', p)}`).includes(w))).slice(0, 20)
+      .map((p) => h('li', {}, h('div', {}, ...face(p), h('button', { class: 'round', type: 'button', 'aria-label': `${a.add}: ${label(p)}`, click: () => save([...chosen, p]) }, icon('plus'))))));
+  };
+  const full = chosen.length >= PLACES;
+  if (!full) suggest();
+  return h('div', {}, h('p', { class: 'note', style: 'margin-bottom:14px' }, a.homeHint),
+    chosen.length ? h('ol', { class: 'admin-list home-list' }, ...chosen.map((p, i) => h('li', {}, h('div', {}, ...face(p), h('span', { class: 'cat-acts' },
+      h('button', { class: 'round', type: 'button', 'aria-label': `${a.up}: ${label(p)}`, disabled: i === 0, click: () => move(i, -1) }, icon('up')),
+      h('button', { class: 'round', type: 'button', 'aria-label': `${a.down}: ${label(p)}`, disabled: i === chosen.length - 1, click: () => move(i, 1) }, icon('down')),
+      h('button', { class: 'round', type: 'button', 'aria-label': `${t.remove}: ${label(p)}`, click: () => save(chosen.filter((x) => x !== p)) }, icon('close'))))))) : h('p', { class: 'mute' }, a.homeEmpty),
+    h('h2', { style: 'font-size:1.25rem;margin:34px 0 14px' }, a.homeAdd), full ? h('p', { class: 'mute' }, a.homeFull) : h('div', { class: 'picker' }, input, list));
+}
+
 /* Record forms */
 function formView(table: Table, id: string, parent?: string) {
   const old = find(table, id);
@@ -279,7 +312,7 @@ function formView(table: Table, id: string, parent?: string) {
   if (!fresh && !old) return h('div', { class: 'empty' }, h('p', {}, t.notFound), h('a', { class: 'btn', href: `#${table}` }, a.back));
   const l10n = (): L10n => ({ en: '', cs: '' });
   const blank: Record<Table, () => unknown> = {
-    products: () => ({ id: '', slug: l10n(), name: l10n(), designers: [], manufacturer: '', category: '', country: 'czechoslovakia', yearFrom: undefined, yearLabel: l10n(), materials: l10n(), size: {}, text: l10n(), photos: [], featured: false }),
+    products: () => ({ id: '', slug: l10n(), name: l10n(), designers: [], manufacturer: '', category: '', country: 'czechoslovakia', yearFrom: undefined, yearLabel: l10n(), materials: l10n(), size: {}, text: l10n(), photos: [] }),
     categories: () => ({ id: '', parent: parent ?? null, order: 999, slug: l10n(), name: l10n() }),
     designers: () => ({ id: '', first: '', last: '', country: 'czechoslovakia', bio: l10n(), verified: true }),
     manufacturers: () => ({ id: '', name: '', country: 'czechoslovakia', bio: l10n(), verified: true }),
@@ -299,8 +332,7 @@ function formView(table: Table, id: string, parent?: string) {
       group(a.basics, translated(a.name, p.name),
         h('div', { class: 'field' }, a.designer, picker('designers', p.designers, 4, () => p.country, () => {})),
         h('div', { class: 'field' }, a.manufacturer, picker('manufacturers', maker, 1, () => p.country, () => { p.manufacturer = maker[0] ?? ''; })),
-        field(a.category, select([['', ''], ...tree()], p.category, (v) => { p.category = v; })),
-        check(a.featured, !!p.featured, (v) => { p.featured = v; })),
+        field(a.category, select([['', ''], ...tree()], p.category, (v) => { p.category = v; }))),
       group(a.origin, field(a.country, countrySelect(p.country, (v) => { p.country = v; })),
         h('div', { class: 'pair' }, field(a.yearFrom, number(p.yearFrom, (v) => { p.yearFrom = v!; }, { min: 1920, max: 1989, step: 1 })), field(a.yearTo, number(p.yearTo, (v) => { p.yearTo = v; }, { min: 1920, max: 2100, step: 1 }))),
         translated(a.yearLabel, p.yearLabel), h('p', { class: 'note' }, a.yearLabelHint)),
@@ -362,6 +394,7 @@ function formView(table: Table, id: string, parent?: string) {
     if (r.slug && typeof r.name === 'object') for (const l of ['en', 'cs'] as const) r.slug[l] = slugify(r.slug[l] || r.name[l]);
     if (fresh) r.id = freeId(table, table === 'products' ? `${find<Designer>('designers', (r as Product).designers[0])?.last ?? ''} ${(r.name as L10n).en}` : table === 'countries' || table === 'categories' ? (r.name as L10n).en : label(r));
     if (table === 'categories' && (fresh || (r as Category).parent !== (old as Category).parent)) (r as Category).order = 1 + Math.max(0, ...rows<Category>('categories').filter((c) => c.parent === (r as Category).parent && c.id !== r.id).map((c) => c.order));
+    if (fresh && table === 'products') (r as Product).addedAt = new Date().toISOString().slice(0, 10);
     const bad = draft.check(table, r);
     errors.hidden = !bad.length;
     errors.replaceChildren(h('strong', {}, a.fix), h('ul', {}, ...[...new Set(bad.map((p) => problemText(p, false)))].map((x) => h('li', {}, x))));
@@ -426,12 +459,13 @@ function publishView() {
 
 function render() {
   const [table = 'products', id, parent] = location.hash.slice(1).split('/') as [string, string?, string?];
-  const at = (draft.tables as string[]).includes(table) || table === 'publish' ? table : 'products';
+  const at = (draft.tables as string[]).includes(table) || table === 'publish' || table === 'home' ? table : 'products';
   const n = draft.changes().length;
   root.replaceChildren(
     h('nav', { class: 'pills admin-tabs', 'aria-label': t.admin }, ...draft.tables.map((x) => h('a', { class: 'pill', href: `#${x}`, 'aria-current': x === at ? 'page' : undefined }, a[x], h('small', {}, String(draft.data[x].length)))),
+      h('a', { class: 'pill', href: '#home', 'aria-current': at === 'home' ? 'page' : undefined }, a.home, h('small', {}, String(onHome().length))),
       h('a', { class: 'pill', href: '#publish', 'aria-current': at === 'publish' ? 'page' : undefined }, icon('upload'), a.publish, n ? h('span', { class: 'badge' }, String(n)) : undefined)),
-    at === 'publish' ? publishView() : id ? formView(at as Table, id, parent) : listView(at as Table));
+    at === 'publish' ? publishView() : at === 'home' ? homeView() : id ? formView(at as Table, id, parent) : listView(at as Table));
 }
 let where = location.hash;
 addEventListener('hashchange', () => { render(); if (where !== location.hash) scrollTo(0, 0); where = location.hash; });

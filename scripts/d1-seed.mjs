@@ -23,7 +23,7 @@ const products = read('products');
 insert('products', products.map((p) => ({
   id: p.id, ...l10n('slug', p.slug), ...l10n('name', p.name), manufacturer_id: p.manufacturer, category_id: p.category, country_id: p.country,
   year_from: p.yearFrom, year_to: p.yearTo, ...l10n('year_label', p.yearLabel), pattern: p.pattern, ...l10n('materials', p.materials), ...l10n('text', p.text),
-  width: p.size.w, depth: p.size.d, height: p.size.h, diameter: p.size.diameter, featured: !!p.featured,
+  width: p.size.w, depth: p.size.d, height: p.size.h, diameter: p.size.diameter, featured: Number(p.featured ?? 0), added_at: p.addedAt,
 })));
 insert('product_designers', products.flatMap((p) => p.designers.map((d, position) => ({ product_id: p.id, designer_id: d, position }))));
 insert('product_photos', products.flatMap((p) => p.photos.map((path, position) => ({ product_id: p.id, position, path }))));
