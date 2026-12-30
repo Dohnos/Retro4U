@@ -2,6 +2,16 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.17] - 2026-12-30
+
+### Přidáno
+- Karta s citátem a velkou kresbou křesla H-269 na úvodní stránce. Na telefonu se kresba při scrollování postupně dokreslí.
+- Hledání v okně filtrů: autoři, výrobci, země, období i podkategorie, výsledky se mění při psaní.
+
+### Odstraněno
+- Černá lišta s upozorněním na ukázkovou verzi.
+- Malá kresba vedle úvodního textu, nahradila ji karta.
+
 ## [0.3.16] - 2026-12-30
 
 ### Přidáno

@@ -8,6 +8,7 @@ import { store } from './store';
 const form = $<HTMLFormElement>('#filters');
 const search = form.elements.namedItem('q') as HTMLInputElement;
 const box = $<HTMLDialogElement>('#filter-box');
+const finder = $<HTMLInputElement>('#find-option');
 const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const local = new Set((await store.offers()).map((o) => o.productId));
 
@@ -24,7 +25,7 @@ const cards = [...document.querySelectorAll<HTMLElement>('#list > .piece')].map(
 });
 
 const groups = [...box.querySelectorAll<HTMLElement>('[data-group]')].map((el) => ({
-  el, name: el.dataset.group!, more: el.querySelector<HTMLElement>('.more')!, open: false,
+  el, name: el.dataset.group!, label: plain(el.querySelector('h3')!.textContent!), more: el.querySelector<HTMLElement>('.more')!, open: false,
   options: [...el.querySelectorAll<HTMLElement>('[data-value]')].map((b) => ({ el: b, value: b.dataset.value!, parent: b.dataset.parent, label: b.querySelector('span')!.textContent!, count: b.querySelector('small')! })),
 }));
 /** Subcategories on top of the page that lead further into the same list. */
@@ -48,6 +49,9 @@ const matches = (skip?: string) => {
 
 function apply() {
   const shown = new Set(matches());
+  // words typed in the box look through every option, also the closed subcategories
+  const typed = plain(finder.value).split(/\s+/).filter(Boolean);
+  const named = (s: string) => typed.every((w) => ` ${s}`.includes(` ${w}`));
   for (const c of cards) c.el.hidden = !shown.has(c);
   for (const g of groups) {
     const among = matches(g.name);
@@ -59,8 +63,8 @@ function apply() {
     for (const o of g.options) {
       const n = among.filter((c) => c.has[g.name].includes(o.value)).length;
       const on = state[g.name] === o.value;
-      const offered = on || (n > 0 && (o.parent === undefined || trail.has(o.parent)));
-      const over = offered && !on && !g.open && ++seen > LONG;
+      const offered = typed.length ? n > 0 && (named(plain(o.label)) || (named(g.label) && !o.parent)) : on || (n > 0 && (o.parent === undefined || trail.has(o.parent)));
+      const over = offered && !on && !g.open && !typed.length && ++seen > LONG;
       more ||= over;
       o.el.hidden = !offered || over;
       o.el.setAttribute('aria-pressed', String(on));
@@ -69,6 +73,8 @@ function apply() {
     g.more.hidden = !more;
     g.el.hidden = g.options.every((o) => o.el.hidden);
   }
+
+  $('#no-option').hidden = groups.some((g) => !g.el.hidden);
 
   const active = groups.filter((g) => state[g.name]);
   $('#count').textContent = $('#found').textContent = String(shown.size);
@@ -107,6 +113,7 @@ box.addEventListener('click', (e) => {
   // a second tap on a subcategory returns to the category above it
   const next = state[g.name] === o.value ? o.parent : o.value;
   if (next) state[g.name] = next; else delete state[g.name];
+  finder.value = '';
   apply();
 });
 document.querySelectorAll('.reset').forEach((b) => b.addEventListener('click', () => {
@@ -114,7 +121,18 @@ document.querySelectorAll('.reset').forEach((b) => b.addEventListener('click', (
   search.value = '';
   apply();
 }));
-$('#open-filters').addEventListener('click', () => box.showModal());
+$('#open-filters').addEventListener('click', () => {
+  box.showModal();
+  // a phone would cover the options with its keyboard
+  if (matchMedia('(hover: hover)').matches) finder.focus();
+});
+box.addEventListener('close', () => { if (finder.value) { finder.value = ''; apply(); } });
+finder.addEventListener('input', () => { apply(); box.querySelector('.filter-groups')!.scrollTop = 0; });
+finder.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !finder.value.trim()) return;
+  e.preventDefault();
+  groups.flatMap((g) => g.options).find((o) => !o.el.hidden && o.el.getAttribute('aria-pressed') !== 'true')?.el.click();
+});
 search.addEventListener('input', apply);
 form.addEventListener('submit', (e) => { e.preventDefault(); search.blur(); });
 // the browser moves the focus to the address fragment by itself, so the field has to wait for that

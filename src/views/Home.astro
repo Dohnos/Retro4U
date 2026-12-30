@@ -34,10 +34,6 @@ const wanted = products.filter((p) => !offersFor(p.id).length && demandsFor(p.id
     </div>
     <div>
       <p>{t.heroLead}</p>
-      <figure class="human">
-        <img src={asset('quote.webp')} alt={t.humanPhoto} width="600" height="456" decoding="async" />
-        <blockquote><p><strong>{t.human1}</strong></p><p>{t.human2}</p></blockquote>
-      </figure>
       <div class="btns">
         <a class="btn" href={href(lang, 'catalog')}>{t.browse}</a>
         <a class="btn ghost" href={href(lang, 'collection')}>{t.openCollection}</a>
@@ -51,6 +47,12 @@ const wanted = products.filter((p) => !offersFor(p.id).length && demandsFor(p.id
       ))}
     </ul>
   </div>
+</section>
+<section class="wrap section">
+  <figure class="human" data-blank={asset('quote-blank.webp')}>
+    <picture><source srcset={asset('quote-small.webp')} media="(max-width: 760px)" width="860" height="1075" /><img src={asset('quote.webp')} alt={t.humanPhoto} width="1440" height="1800" loading="lazy" decoding="async" /></picture>
+    <blockquote><h2>{t.human1}</h2><p>{t.human2}</p></blockquote>
+  </figure>
 </section>
 <section class="wrap section">
   <div class="head"><h2>{t.categories}</h2><a href={href(lang, 'catalog')}>{t.allPieces}</a></div>
@@ -88,4 +90,4 @@ const wanted = products.filter((p) => !offersFor(p.id).length && demandsFor(p.id
     <a class="btn" href={href(lang, 'collection')}><Icon name="shelf" />{t.openCollection}</a>
   </div>
 </section>
-<script>import '../scripts/home';</script>
+<script>import '../scripts/home'; import '../scripts/drawing';</script>

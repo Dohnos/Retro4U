@@ -4,7 +4,6 @@ export const langs: Lang[] = ['en', 'cs'];
 
 const en = {
   tagline: 'European retro design, 1920–1989',
-  demo: 'Demo preview. Sellers, prices and reviews are fictional.',
   skip: 'Skip to content', menu: 'Menu', close: 'Close', previous: 'Previous', next: 'Next', search: 'Search', searchHint: 'Designer, maker, model…',
   catalog: 'Catalogue', designers: 'Designers', designer: 'Designer', manufacturers: 'Manufacturers', manufacturer: 'Manufacturer',
   sellers: 'Sellers', wanted: 'Wanted', collection: 'My collection', account: 'Account', home: 'Home',
@@ -15,8 +14,8 @@ const en = {
   /** Description for search engines, the page itself shows heroLead. */
   heroText: 'A catalogue of European design from 1920 to 1989. See who designed a piece and who sells it. Nobody does? Tell sellers you are looking for it.',
   heroLead: 'A catalogue of European design from 1920 to 1989.',
-  human1: 'Designed by people. Long before AI.', human2: 'The more AI creates, the more human work is worth.', humanPhoto: 'Pencil drawing of a bentwood armchair with a pencil beside it',
-  newest: 'Newest pieces', filters: 'Filters', show: 'Show', showMore: 'Show more',
+  human1: 'Designed\u00a0by\u00a0people. Long\u00a0before\u00a0AI.', human2: 'The more AI creates, the more human work is worth.', humanPhoto: 'Pencil drawing of a bentwood armchair with a pencil beside it',
+  newest: 'Newest pieces', filters: 'Filters', findOption: 'Find a designer, manufacturer, country…', noOption: 'No such option for this selection.', show: 'Show', showMore: 'Show more',
   browse: 'Browse the catalogue', openCollection: 'Arrange a collection',
   forSale: 'For sale now', all: 'All', allPieces: 'All pieces', categories: 'Categories', mostWanted: 'Most wanted', mostWantedText: 'Nobody offers these right now. Have one at home?',
   how: 'How it works',
@@ -68,7 +67,6 @@ const en = {
 
 const cs: typeof en = {
   tagline: 'Evropský retro design 1920–1989',
-  demo: 'Ukázková verze. Prodejci, ceny a hodnocení jsou smyšlené.',
   skip: 'Přejít na obsah', menu: 'Menu', close: 'Zavřít', previous: 'Předchozí', next: 'Další', search: 'Hledat', searchHint: 'Designér, výrobce, model…',
   catalog: 'Katalog', designers: 'Designéři', designer: 'Designér', manufacturers: 'Výrobci', manufacturer: 'Výrobce',
   sellers: 'Prodejci', wanted: 'Poptávky', collection: 'Moje sbírka', account: 'Účet', home: 'Domů',
@@ -78,8 +76,8 @@ const cs: typeof en = {
   heroEu: 'Evropští prodejci, designéři a výrobci na jednom místě.',
   heroText: 'Katalog evropského designu z let 1920 až 1989. U předmětu zjistíte, kdo ho navrhl a kdo ho prodává. Když ho nikdo nenabízí, můžete ho poptat.',
   heroLead: 'Katalog evropského designu z\u00a0let\u00a01920\u00a0až\u00a01989.',
-  human1: 'Navrhli lidé. Dávno před AI.', human2: 'Čím víc toho vytvoří AI, tím větší cenu má to, co vytvořil člověk.', humanPhoto: 'Kresba křesla s ohýbanými područkami, vedle ní tužka',
-  newest: 'Nejnovější předměty', filters: 'Filtry', show: 'Zobrazit', showMore: 'Zobrazit další',
+  human1: 'Navrhli\u00a0lidé. Dávno\u00a0před\u00a0AI.', human2: 'Čím víc toho vytvoří AI, tím větší cenu má to, co\u00a0vytvořil člověk.', humanPhoto: 'Kresba křesla s ohýbanými područkami, vedle ní tužka',
+  newest: 'Nejnovější předměty', filters: 'Filtry', findOption: 'Najít designéra, výrobce, zemi…', noOption: 'Nic takového k výběru není.', show: 'Zobrazit', showMore: 'Zobrazit další',
   browse: 'Prohlédnout katalog', openCollection: 'Uspořádat sbírku',
   forSale: 'Právě v nabídce', all: 'Vše', allPieces: 'Všechny předměty', categories: 'Kategorie', mostWanted: 'Nejhledanější', mostWantedText: 'Tyto kusy teď nikdo nenabízí. Nemáte je doma?',
   how: 'Jak to funguje',

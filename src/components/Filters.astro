@@ -34,13 +34,15 @@ const groups: { name: string; label: string; options: Option[] }[] = [
 </div>
 <dialog class="form filter-box" id="filter-box" aria-labelledby="filter-title">
   <div class="form-head"><h2 id="filter-title">{t.filters}</h2><button type="button" class="round" data-close aria-label={t.close}><Icon name="close" /></button></div>
+  <label class="find"><Icon name="search" /><input type="search" id="find-option" placeholder={t.findOption} aria-label={t.findOption} autocomplete="off" /></label>
   <div class="filter-groups">
+    <p class="mute" id="no-option" role="status" hidden>{t.noOption}</p>
     {groups.map((g) => (
       <section data-group={g.name} role="group" aria-labelledby={`f-${g.name}`}>
         <h3 id={`f-${g.name}`}>{g.label}</h3>
         <div class="pills">
           {g.options.map((o) => (
-            <button class:list={['pill', { sub: o.parent }]} type="button" aria-pressed="false" data-value={o.value} data-parent={o.parent}>
+            <button class:list={['pill', { deep: o.parent }]} type="button" aria-pressed="false" data-value={o.value} data-parent={o.parent}>
               {o.icon && <CategoryIcon id={o.value} />}{o.flag && <Flag code={o.flag} size={20} />}<span>{o.label}</span> <small></small>
             </button>
           ))}
