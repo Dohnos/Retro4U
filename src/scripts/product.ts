@@ -3,7 +3,8 @@ import type { Condition } from '../data/types';
 import { countryName, money } from '../lib/i18n';
 import { requireAccount } from './auth';
 import { $, catalog, flag, formDialog, h, lang, t, toast } from './dom';
-import { store, uid } from './store';
+import { collect } from './pieces';
+import { store } from './store';
 
 const root = $('#product');
 const id = root.dataset.id!;
@@ -62,13 +63,7 @@ $('#add-demand').addEventListener('click', async () => {
 });
 
 $('#collect').addEventListener('click', async () => {
-  const [collection, items] = await Promise.all([store.collection(), catalog()]);
-  if (!collection.pieces.some((p) => p.productId === id)) {
-    const wanted = items.find((i) => i.id === id)!.section;
-    const section = collection.sections.some((s) => s.id === wanted) ? wanted : collection.sections[0].id;
-    collection.pieces.push({ id: uid(), section, productId: id });
-    await store.saveCollection(collection);
-  }
+  await collect((await catalog()).find((i) => i.id === id)!);
   toast(t.inCollection);
 });
 

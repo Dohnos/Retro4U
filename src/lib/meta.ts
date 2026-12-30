@@ -106,6 +106,8 @@ export async function pageMeta(lang: Lang, key: RouteKey): Promise<Meta> {
       return make(t.admin, t.admin, t.admin, []);
     case 'collection':
       return make(t.collection, cs ? 'Virtuální police pro vaši sbírku' : 'Virtual shelves for your collection', t.collectionText, []);
+    case 'wishlist':
+      return make(t.wishlist, t.wishlist, t.wishGuest, []);
     case 'account':
       return make(t.account, t.account, t.accountText, []);
   }

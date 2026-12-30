@@ -2,6 +2,7 @@
 import type { Lang } from '../data/types';
 import Avatar from '../components/Avatar.astro';
 import Card from '../components/Card.astro';
+import Categories from '../components/Categories.astro';
 import Crumbs from '../components/Crumbs.astro';
 import Icon from '../components/Icon.astro';
 import { collections, productById } from '../lib/catalog';
@@ -12,12 +13,14 @@ const { lang, id, crumbs, heading } = Astro.props as { lang: Lang; id: string; c
 const t = ui[lang];
 const c = collections.find((x) => x.id === id)!;
 ---
+<Categories lang={lang} />
 <div class="wrap">
   <header class="page-head">
     <Crumbs items={crumbs} />
     <div class="owner"><Avatar name={c.owner} flag={c.country} size={84} /><div><h1>{heading}</h1><p>{c.owner}, {countryName(c.country, lang)}</p></div></div>
     <p style="color:var(--ink)">{c.about[lang]}</p>
   </header>
-  <ul class="shelf" data-style={c.style}>{c.products.map((x) => <Card lang={lang} p={productById(x)} eager />)}</ul>
+  <div id="collector" data-style={c.style}><ul class="shelf" data-style={c.style}>{c.products.map((x) => <Card lang={lang} p={productById(x)} eager />)}</ul></div>
   <p class="section"><a class="btn" href={href(lang, 'collection')}><Icon name="shelf" />{t.makeYours}</a></p>
 </div>
+<script>import '../scripts/collector';</script>

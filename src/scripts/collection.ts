@@ -1,19 +1,20 @@
 import { requireAccount } from './auth';
 import { $, catalog, formDialog, h, icon, lang, t, toast, type Values } from './dom';
-import { pieceBody, pieceView, sectionName, type PieceView } from './pieces';
+import type { IconName } from '../lib/icons';
+import { addSection, categories, categoryPath, drawSections, groups, isMain, pieceBody, pieceView, placeFor, sectionName, type Group, type PieceView } from './pieces';
 import { shareUrl } from './share';
-import { store, uid, type Collection, type Piece } from './store';
+import { statsEl } from './stats';
+import { store, uid, type Collection, type Piece, type Section } from './store';
 
 const items = await catalog();
 const c: Collection = await store.collection();
-let current = sessionStorage.getItem('retro4u:section') ?? c.sections[0].id;
 let arranging = false;
-const shelf = $('#shelf');
-
-const inSection = () => c.pieces.filter((p) => p.section === current);
-const section = () => c.sections.find((s) => s.id === current)!;
+const shelves = $('#shelves');
 
 const view = (p: Piece) => pieceView(p, items);
+const inSection = (id: string) => c.pieces.filter((p) => p.section === id);
+/** Pieces in the order in which they stand on the page. */
+const inOrder = () => groups(c).flatMap((g) => g.sections.flatMap((s) => inSection(s.id))).filter(view);
 
 async function save() {
   try {
@@ -25,62 +26,85 @@ async function save() {
   }
 }
 
-/** Puts the pieces of the open section into the given order; other sections stay put. */
-function reorder(ids: string[]) {
+/** Puts the pieces of one section into the given order; other sections stay put. */
+function reorder(section: string, ids: string[]) {
   const own = ids.map((id) => c.pieces.find((p) => p.id === id)!);
-  c.pieces = [...c.pieces.filter((p) => p.section !== current), ...own];
+  c.pieces = [...c.pieces.filter((p) => !ids.includes(p.id)), ...own];
+  own.forEach((p) => { p.section = section; });
 }
+
+const tool = (name: IconName, label: string, click: () => void, disabled = false) => h('button', { class: 'round', type: 'button', 'aria-label': label, title: label, disabled, click }, icon(name));
 
 function pieceEl(p: Piece, v: PieceView, max: number) {
   const body = pieceBody(v, max);
   const li = h('li', { class: 'piece', 'data-id': p.id }, arranging ? h('div', {}, ...body) : h('button', { type: 'button', click: () => openViewer(p.id) }, ...body));
   if (arranging) {
-    const move = (by: number, name: 'left' | 'right') => h('button', {
-      class: 'round', type: 'button', 'aria-label': `${by < 0 ? t.moveLeft : t.moveRight}: ${v.title}`,
-      click: () => {
-        const ids = inSection().map((x) => x.id);
-        const at = ids.indexOf(p.id);
-        if (at + by < 0 || at + by >= ids.length) return;
-        [ids[at], ids[at + by]] = [ids[at + by], ids[at]];
-        reorder(ids);
-        save();
-        render();
-        shelf.querySelector<HTMLElement>(`[data-id="${p.id}"] .round:nth-child(${by < 0 ? 1 : 2})`)?.focus();
-      },
-    }, icon(name));
+    const move = (by: number, name: 'left' | 'right') => tool(name, `${by < 0 ? t.moveLeft : t.moveRight}: ${v.title}`, () => {
+      const ids = inSection(p.section).filter(view).map((x) => x.id);
+      const at = ids.indexOf(p.id);
+      if (at + by < 0 || at + by >= ids.length) return;
+      [ids[at], ids[at + by]] = [ids[at + by], ids[at]];
+      reorder(p.section, ids);
+      save();
+      render();
+      shelves.querySelector<HTMLElement>(`[data-id="${p.id}"] .round:nth-child(${by < 0 ? 1 : 2})`)?.focus();
+    });
     li.append(h('div', { class: 'piece-tools' }, move(-1, 'left'), move(1, 'right'),
-      ...(p.own ? [h('button', { class: 'round', type: 'button', 'aria-label': `${t.edit}: ${v.title}`, click: () => ownForm(p) }, icon('edit'))] : []),
-      h('button', { class: 'round', type: 'button', 'aria-label': `${t.remove}: ${v.title}`, click: () => { c.pieces = c.pieces.filter((x) => x !== p); save(); render(); } }, icon('trash'))));
+      tool('move', `${t.moveTo}: ${v.title}`, () => moveForm(p)),
+      p.own ? tool('edit', `${t.edit}: ${v.title}`, () => ownForm(p)) : undefined,
+      tool('trash', `${t.remove}: ${v.title}`, () => { c.pieces = c.pieces.filter((x) => x !== p); save(); render(); })));
   }
   return li;
 }
 
-function render() {
-  if (!c.sections.some((s) => s.id === current)) current = c.sections[0].id;
-  sessionStorage.setItem('retro4u:section', current);
-  $('#sections').replaceChildren(
-    ...c.sections.map((s) => h('button', { class: 'pill', type: 'button', 'aria-pressed': String(s.id === current), click: () => { current = s.id; render(); } },
-      sectionName(s), h('small', {}, String(c.pieces.filter((p) => p.section === s.id).length)))),
-    h('button', { class: 'pill', type: 'button', click: () => nameForm() }, icon('plus'), t.newSection));
+function groupTools(g: Group) {
+  const all = groups(c);
+  const at = all.findIndex((x) => x.key === g.key);
+  const move = (by: number) => {
+    [all[at], all[at + by]] = [all[at + by], all[at]];
+    c.sections = all.flatMap((x) => x.sections);
+    save();
+    render();
+    shelves.querySelector<HTMLElement>(`#s-${CSS.escape(g.key)} .group-tools .round:nth-child(${by < 0 ? 1 : 2})`)?.focus();
+  };
+  return h('span', { class: 'sec-tools group-tools' }, tool('up', `${t.moveUp}: ${g.name}`, () => move(-1), at === 0), tool('down', `${t.moveDown}: ${g.name}`, () => move(1), at === all.length - 1));
+}
+const sectionTools = (_: Group, s: Section) => h('span', { class: 'sec-tools' },
+  tool('edit', `${t.editSection}: ${sectionName(s)}`, () => sectionForm(s)),
+  tool('trash', `${t.deleteSection}: ${sectionName(s)}`, () => {
+    if (inSection(s.id).length && !confirm(t.deleteSectionAsk)) return;
+    c.pieces = c.pieces.filter((p) => p.section !== s.id);
+    c.sections = c.sections.filter((x) => x !== s);
+    save();
+    render();
+  }));
 
-  const pieces = inSection().map((p) => ({ p, v: view(p) })).filter((x): x is { p: Piece; v: PieceView } => !!x.v);
-  const max = Math.max(1, ...pieces.map((x) => x.v.height ?? 0));
-  shelf.replaceChildren(...pieces.map((x) => pieceEl(x.p, x.v, max)));
-  shelf.hidden = !pieces.length;
-  shelf.dataset.style = c.style;
-  shelf.classList.toggle('scaled', c.scale);
-  shelf.classList.toggle('dense', (c.cols ?? 0) >= 6);
-  shelf.classList.toggle('arranging', arranging);
-  if (c.cols) shelf.style.setProperty('--cols', String(c.cols));
-  $('#empty').hidden = pieces.length > 0;
-  $('#sample').hidden = c.pieces.length > 0;
+/** Shows a section after it was added or got a new piece. */
+const reveal = (id: string) => shelves.querySelector(`[data-section="${CSS.escape(id)}"]`)?.closest('.sub')?.scrollIntoView({ block: 'center' });
+
+function render() {
+  const all = groups(c);
+  const views = c.pieces.map(view).filter((v): v is PieceView => !!v);
+  const some = c.sections.length > 0;
+  $('#empty').hidden = some;
+  $('#tools').hidden = !some;
+  const details = $('#stats').querySelector<HTMLDetailsElement>('.stat-more')?.open;
+  $('#stats').replaceChildren(...(views.length ? [statsEl(views)] : []));
+  const more = $('#stats').querySelector<HTMLDetailsElement>('.stat-more');
+  if (more && details !== undefined) more.open = details;
+  $('#sections').hidden = !some;
+  $('#sections').replaceChildren(
+    ...all.map((g) => h('a', { class: 'pill', href: `#s-${g.key}` }, g.name, h('small', {}, String(g.sections.reduce((n, s) => n + inSection(s.id).filter(view).length, 0))))),
+    h('button', { class: 'pill', type: 'button', id: 'new-section', click: () => sectionForm() }, icon('plus'), t.newSection));
+  shelves.replaceChildren(...drawSections(c, items, { piece: pieceEl, groupTools, sectionTools, empty: true }));
+  shelves.classList.toggle('arranging', arranging);
   $('#hint').hidden = !arranging;
-  $('#delete').hidden = c.sections.length < 2;
   $('#arrange').setAttribute('aria-pressed', String(arranging));
   $('#arrange span').textContent = arranging ? t.done : t.arrange;
   $('#arrange').classList.toggle('ghost', !arranging);
   $('#scale').setAttribute('aria-pressed', String(c.scale));
-  const cols = c.cols ?? Number(getComputedStyle(shelf).getPropertyValue('--cols'));
+  const shelf = shelves.querySelector('.shelf');
+  const cols = c.cols ?? (shelf ? Number(getComputedStyle(shelf).getPropertyValue('--cols')) : 0);
   $('#style').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.value === c.style)));
   $('#cols').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.value) === cols)));
 
@@ -122,17 +146,26 @@ $('#share').addEventListener('click', async () => {
 });
 $('#preview').addEventListener('click', async () => { const url = await currentLink(); if (url) location.href = url; });
 
-/* Drag to reorder, for mouse and touch */
-shelf.addEventListener('pointerdown', (e) => {
+/* Drag to reorder, for mouse and touch, also between shelves */
+shelves.addEventListener('pointerdown', (e) => {
   const el = (e.target as Element).closest<HTMLElement>('.piece');
   if (!arranging || !el || e.button !== 0 || (e.target as Element).closest('.piece-tools')) return;
   e.preventDefault();
-  shelf.setPointerCapture(e.pointerId);
+  shelves.setPointerCapture(e.pointerId);
   el.classList.add('drag');
   const onMove = (m: PointerEvent) => {
-    const over = document.elementsFromPoint(m.clientX, m.clientY).map((x) => x.closest<HTMLElement>('.piece')).find((x) => x && x !== el);
-    if (!over) return;
+    const under = document.elementsFromPoint(m.clientX, m.clientY);
+    const over = under.map((x) => x.closest<HTMLElement>('.piece')).find((x) => x && x !== el && shelves.contains(x));
+    if (!over) {
+      const shelf = under.find((x) => x.matches('#shelves .shelf'));
+      if (shelf && shelf !== el.parentElement) shelf.append(el);
+      return;
+    }
     const r = over.getBoundingClientRect();
+    if (over.parentElement !== el.parentElement) {
+      if (m.clientX > r.left + r.width / 2) over.after(el); else over.before(el);
+      return;
+    }
     const after = el.compareDocumentPosition(over) & Node.DOCUMENT_POSITION_FOLLOWING;
     // swap only past the middle, so that pieces do not flicker back and forth
     const sameRow = Math.abs(r.top - el.getBoundingClientRect().top) < 5;
@@ -140,20 +173,20 @@ shelf.addEventListener('pointerdown', (e) => {
     if (after) over.after(el); else over.before(el);
   };
   const onUp = () => {
-    shelf.removeEventListener('pointermove', onMove);
-    shelf.removeEventListener('pointerup', onUp);
-    shelf.removeEventListener('pointercancel', onUp);
-    reorder([...shelf.querySelectorAll<HTMLElement>('.piece')].map((x) => x.dataset.id!));
+    shelves.removeEventListener('pointermove', onMove);
+    shelves.removeEventListener('pointerup', onUp);
+    shelves.removeEventListener('pointercancel', onUp);
+    shelves.querySelectorAll<HTMLElement>('.shelf').forEach((s) => reorder(s.dataset.section!, [...s.querySelectorAll<HTMLElement>('.piece')].map((x) => x.dataset.id!)));
     save();
     render();
   };
-  shelf.addEventListener('pointermove', onMove);
-  shelf.addEventListener('pointerup', onUp);
-  shelf.addEventListener('pointercancel', onUp);
+  shelves.addEventListener('pointermove', onMove);
+  shelves.addEventListener('pointerup', onUp);
+  shelves.addEventListener('pointercancel', onUp);
 });
 
 function openViewer(id: string) {
-  const ids = inSection().map((p) => p.id);
+  const ids = inOrder().map((p) => p.id);
   let at = ids.indexOf(id);
   const meta = h('div', { class: 'meta', 'aria-live': 'polite' });
   const pic = h('div', { class: 'pic' });
@@ -176,7 +209,26 @@ function openViewer(id: string) {
   dialog.showModal();
 }
 
-const sectionField = (value = current) => ({ name: 'section', label: t.section, type: 'select' as const, value, options: c.sections.map((s): [string, string] => [s.id, sectionName(s)]) });
+/* A section picked in a form is one that exists, "new:<category>" to add, or empty for the category of the piece. */
+const sectionField = (value?: string, first: [string, string][] = []) => ({
+  name: 'section', label: t.section, type: 'select' as const, value, options: [...first,
+    ...groups(c).flatMap((g) => g.sections.map((s): [string, string] => [s.id, isMain(g, s) ? g.name : `${g.name} › ${sectionName(s)}`])),
+    ...categories.filter((x) => !c.sections.some((s) => s.category === x.id)).map((x): [string, string] => [`new:${x.id}`, `${t.newOne}: ${categoryPath(x.id)}`])],
+});
+const pickSection = (value: string) => (value.startsWith('new:') ? addSection(c, { category: value.slice(4) }) : value);
+
+function moveForm(p: Piece) {
+  formDialog({
+    title: t.moveTo, submit: t.save, fields: [sectionField(p.section)],
+    onSubmit: async (v) => {
+      const id = pickSection(v.section);
+      reorder(id, [...inSection(id).filter((x) => x !== p).map((x) => x.id), p.id]);
+      await save();
+      render();
+      reveal(id);
+    },
+  });
+}
 
 /** Shrinks a photo so that a whole collection fits into localStorage. */
 async function shrink(file: File): Promise<string> {
@@ -208,30 +260,39 @@ function ownForm(p?: Piece) {
       { name: 'year', label: t.year, type: 'number', min: 1800, max: 2100, value: o?.year },
       { name: 'pattern', label: t.pattern, value: o?.pattern },
       { name: 'height', label: t.heightCm, type: 'number', min: 0.1, value: o?.height },
+      { name: 'country', label: t.origin, type: 'country', value: o?.country },
       sectionField(p?.section),
       { name: 'note', label: t.note, type: 'textarea', value: o?.note },
     ],
     onSubmit: async (v: Values, files) => {
-      const own = { title: v.title, designer: v.designer, manufacturer: v.manufacturer, year: Number(v.year) || undefined, pattern: v.pattern, height: Number(v.height) || undefined, note: v.note, photo: files.photo ? await shrink(files.photo) : o?.photo };
-      const before = c.pieces;
-      const next: Piece = { id: p?.id ?? uid(), section: v.section, own };
+      const own = { title: v.title, designer: v.designer, manufacturer: v.manufacturer, year: Number(v.year) || undefined, pattern: v.pattern, height: Number(v.height) || undefined, note: v.note, country: v.country || undefined, photo: files.photo ? await shrink(files.photo) : o?.photo };
+      const before = c.pieces, sections = [...c.sections];
+      const section = pickSection(v.section);
+      const next: Piece = { id: p?.id ?? uid(), section, own };
       c.pieces = p ? before.map((x) => (x.id === p.id ? next : x)) : [...before, next];
-      if (!(await save())) { c.pieces = before; return false; }
-      current = v.section;
+      if (!(await save())) { c.pieces = before; c.sections = sections; return false; }
       render();
+      reveal(section);
     },
   });
 }
 
-function nameForm(rename = false) {
+function sectionForm(s?: Section) {
+  // one section per category, unless it carries a name of its own
+  const free = categories.filter((x) => x.id === s?.category || !c.sections.some((y) => y.category === x.id));
   formDialog({
-    title: rename ? t.renameSection : t.newSection, submit: t.save,
-    fields: [{ name: 'name', label: t.sectionName, required: true, value: rename ? sectionName(section()) : undefined }],
+    title: s ? t.editSection : t.newSection, submit: t.save,
+    fields: [
+      { name: 'name', label: t.sectionName, value: s?.name, hint: t.sectionHint },
+      { name: 'category', label: t.fromCategory, type: 'select', value: s?.category ?? '', options: [['', `– ${t.ownSection}`], ...free.map((x): [string, string] => [x.id, categoryPath(x.id)])] },
+    ],
     onSubmit: async (v) => {
-      if (rename) section().name = v.name;
-      else { current = uid(); c.sections.push({ id: current, name: v.name }); }
+      if (!v.name && !v.category) { toast(t.sectionNeeds); return false; }
+      const next = { name: v.name || undefined, category: v.category || undefined };
+      const id = s ? Object.assign(s, next).id : addSection(c, next);
       await save();
       render();
+      reveal(id);
     },
   });
 }
@@ -239,26 +300,19 @@ function nameForm(rename = false) {
 $('#add-own').addEventListener('click', () => ownForm());
 $('#add-catalog').addEventListener('click', () => formDialog({
   title: t.fromCatalog, submit: t.add,
-  fields: [{ name: 'product', label: t.title, type: 'select', required: true, options: [['', ''], ...[...items].sort((a, b) => a.name.localeCompare(b.name, lang)).map((i): [string, string] => [i.id, `${i.name}, ${i.designer}`])] }, sectionField()],
+  fields: [{ name: 'product', label: t.title, type: 'select', required: true, options: [['', ''], ...[...items].sort((a, b) => a.name.localeCompare(b.name, lang)).map((i): [string, string] => [i.id, `${i.name}, ${i.designer}`])] }, sectionField('', [['', t.byCategory]])],
   onSubmit: async (v) => {
-    c.pieces.push({ id: uid(), section: v.section, productId: v.product });
-    current = v.section;
+    const section = v.section ? pickSection(v.section) : placeFor(c, items.find((i) => i.id === v.product)!);
+    c.pieces.push({ id: uid(), section, productId: v.product });
     await save();
     render();
+    reveal(section);
   },
 }));
+$('#first-section').addEventListener('click', () => sectionForm());
 $('#sample').addEventListener('click', () => {
-  const known = (id: string) => (c.sections.some((s) => s.id === id) ? id : c.sections[0].id);
-  c.pieces = items.map((i) => ({ id: uid(), section: known(i.section), productId: i.id }));
-  current = known('glass');
-  save();
-  render();
-});
-$('#rename').addEventListener('click', () => nameForm(true));
-$('#delete').addEventListener('click', () => {
-  if (inSection().length && !confirm(t.deleteSectionAsk)) return;
-  c.pieces = c.pieces.filter((p) => p.section !== current);
-  c.sections = c.sections.filter((s) => s.id !== current);
+  c.pieces = items.map((i) => ({ id: uid(), section: placeFor(c, i), productId: i.id }));
+  c.sections.sort((a, b) => categories.findIndex((x) => x.id === a.category) - categories.findIndex((x) => x.id === b.category));
   save();
   render();
 });
@@ -268,9 +322,15 @@ $('#style').addEventListener('click', (e) => { const b = (e.target as Element).c
 $('#cols').addEventListener('click', (e) => { const b = (e.target as Element).closest('button'); if (b) { c.cols = Number(b.value); save(); render(); } });
 $<HTMLSelectElement>('#sort').addEventListener('change', (e) => {
   const by = (e.target as HTMLSelectElement).value;
-  const rows = inSection().map((p) => ({ id: p.id, v: view(p)! })).filter((x) => x.v);
-  rows.sort((a, b) => (by === 'designer' ? a.v.sort.localeCompare(b.v.sort, lang) : by === 'year' ? (a.v.yearNo ?? 9999) - (b.v.yearNo ?? 9999) : (a.v.height ?? 0) - (b.v.height ?? 0)));
-  if (by) { reorder(rows.map((r) => r.id)); save(); render(); }
+  if (by) {
+    for (const s of c.sections) {
+      const rows = inSection(s.id).map((p) => ({ id: p.id, v: view(p)! })).filter((x) => x.v);
+      rows.sort((a, b) => (by === 'designer' ? a.v.sort.localeCompare(b.v.sort, lang) : by === 'year' ? (a.v.yearNo ?? 9999) - (b.v.yearNo ?? 9999) : (a.v.height ?? 0) - (b.v.height ?? 0)));
+      reorder(s.id, rows.map((r) => r.id));
+    }
+    save();
+    render();
+  }
   (e.target as HTMLSelectElement).value = '';
 });
 render();

@@ -1,0 +1,8 @@
+---
+/** Heart that puts a piece on the wishlist. The click is handled in scripts/site.ts. */
+import type { Lang } from '../data/types';
+import { ui } from '../lib/i18n';
+import Icon from './Icon.astro';
+const { lang, id, name } = Astro.props as { lang: Lang; id: string; name: string };
+---
+<button class="round wish" type="button" data-wish={id} aria-pressed="false" aria-label={`${ui[lang].wishlist}: ${name}`}><Icon name="heart" /></button>

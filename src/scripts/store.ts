@@ -19,13 +19,16 @@ export interface Piece {
   id: string;
   section: string;
   productId?: string;
-  own?: { title: string; designer: string; manufacturer: string; year?: number; pattern: string; height?: number; note: string; photo?: string };
+  own?: { title: string; designer: string; manufacturer: string; year?: number; pattern: string; height?: number; note: string; photo?: string; country?: string };
 }
+/** Named by its owner, or taken from a category of the catalogue. */
+export interface Section { id: string; name?: string; category?: string }
+export interface Wish { productId: string; at: string }
 export interface Collection {
   style: 'white' | 'black' | 'line';
   cols?: number;
   scale: boolean;
-  sections: { id: string; name?: string }[];
+  sections: Section[];
   pieces: Piece[];
   /** Private unless the owner decides otherwise. */
   visibility?: 'private' | 'public';
@@ -51,6 +54,9 @@ export interface DataStore {
   removeDemand(id: string): Promise<void>;
   threads(): Promise<Thread[]>;
   send(to: Omit<Thread, 'messages'>, body: string): Promise<void>;
+  /** Newest first. Kept on this device until the visitor signs in, then in the account. */
+  wishes(): Promise<Wish[]>;
+  setWish(productId: string, on: boolean): Promise<void>;
   collection(): Promise<Collection>;
   saveCollection(c: Collection): Promise<void>;
 }
@@ -79,14 +85,15 @@ class LocalStore implements DataStore {
   }
   async lastProfile() { return this.get<Partial<Profile>>('profile', {}); }
   async saveProfile(p: Profile) { this.set('profile', p); }
-  async register(p: Profile) { this.set('profile', { ...p, since: now() }); this.set('signedOut', false); }
+  async register(p: Profile) { this.set('profile', { ...p, since: now() }); this.set('signedOut', false); this.adoptWishes(); }
   async signIn(email: string) {
     if (this.get<Partial<Profile>>('profile', {}).email?.toLowerCase() !== email.trim().toLowerCase()) return false;
     this.set('signedOut', false);
+    this.adoptWishes();
     return true;
   }
   async signOut() { this.set('signedOut', true); }
-  async deleteAccount() { ['profile', 'signedOut', 'offers', 'demands', 'threads', 'collection'].forEach((k) => localStorage.removeItem(`retro4u:v1:${k}`)); }
+  async deleteAccount() { ['profile', 'signedOut', 'offers', 'demands', 'threads', 'collection', 'wishlist-account'].forEach((k) => localStorage.removeItem(`retro4u:v1:${k}`)); }
 
   async offers(productId?: string) { return this.get<MyOffer[]>('offers', []).filter((o) => !productId || o.productId === productId); }
   async addOffer(o: Omit<MyOffer, 'id' | 'createdAt'>) { this.set('offers', [...(await this.offers()), { ...o, id: uid(), createdAt: now() }]); }
@@ -104,11 +111,26 @@ class LocalStore implements DataStore {
     this.set('threads', [thread, ...all.filter((t) => t.id !== to.id)]);
   }
 
+  /** What the visitor saved before signing in moves to the account and nothing gets lost. */
+  private adoptWishes() {
+    const guest = this.get<Wish[]>('wishlist', []), mine = this.get<Wish[]>('wishlist-account', []);
+    if (!guest.length) return;
+    this.set('wishlist-account', [...guest.filter((g) => !mine.some((m) => m.productId === g.productId)), ...mine].sort((a, b) => b.at.localeCompare(a.at)));
+    localStorage.removeItem('retro4u:v1:wishlist');
+  }
+  private async wishKey() { return (await this.profile()) ? 'wishlist-account' : 'wishlist'; }
+  async wishes() { return this.get<Wish[]>(await this.wishKey(), []); }
+  async setWish(productId: string, on: boolean) {
+    const rest = (await this.wishes()).filter((w) => w.productId !== productId);
+    this.set(await this.wishKey(), on ? [{ productId, at: now() }, ...rest] : rest);
+  }
+
   async collection() {
-    return this.get<Collection>('collection', {
-      style: 'white', scale: false, pieces: [],
-      sections: ['glass', 'ceramics', 'seating', 'lighting', 'storage', 'other'].map((id) => ({ id })),
-    });
+    const c = this.get<Collection>('collection', { style: 'white', scale: false, sections: [], pieces: [] });
+    // before 0.3.7 every collection started with six ready-made sections: the unused ones go away, the rest joins the categories
+    for (const s of c.sections) if (!s.name && !s.category && ['seating', 'lighting', 'ceramics'].includes(s.id)) s.category = s.id;
+    c.sections = c.sections.filter((s) => s.name || (s.category && s.category !== s.id) || c.pieces.some((p) => p.section === s.id));
+    return c;
   }
   async saveCollection(c: Collection) { this.set('collection', c); }
 }

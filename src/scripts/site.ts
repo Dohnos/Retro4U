@@ -1,5 +1,5 @@
 /** Runs on every page: the signed-in avatar in the header and the first-visit guide. */
-import { $, avatar, base, flag, h, icon, t } from './dom';
+import { $, avatar, base, flag, h, icon, t, toast } from './dom';
 import { store } from './store';
 
 async function header() {
@@ -9,6 +9,28 @@ async function header() {
 }
 document.addEventListener('retro4u:account', header);
 header();
+
+/* Hearts, anywhere on the page */
+async function hearts() {
+  const ids = new Set((await store.wishes()).map((w) => w.productId));
+  document.querySelectorAll<HTMLElement>('[data-wish]').forEach((b) => b.setAttribute('aria-pressed', String(ids.has(b.dataset.wish!))));
+  $('#wish-count').textContent = String(ids.size);
+  $('#wish-count').hidden = !ids.size;
+}
+const wishesChanged = () => document.dispatchEvent(new Event('retro4u:wishes'));
+document.addEventListener('click', async (e) => {
+  const b = (e.target as Element).closest<HTMLElement>('[data-wish]');
+  if (!b) return;
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  try { await store.setWish(b.dataset.wish!, on); } catch { return toast(t.storageFull); }
+  toast(on ? t.wishAdded : t.wishRemoved);
+  wishesChanged();
+});
+document.addEventListener('retro4u:wishes', hearts);
+document.addEventListener('retro4u:account', hearts);
+// another tab of the same browser
+addEventListener('storage', (e) => { if (!e.key || e.key.startsWith('retro4u:v1:wishlist')) wishesChanged(); });
+hearts();
 
 const SEEN = 'retro4u:v1:tour';
 const seen = () => { try { return !!localStorage.getItem(SEEN); } catch { return true; } };

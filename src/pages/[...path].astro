@@ -14,6 +14,7 @@ import Collection from '../views/Collection.astro';
 import Account from '../views/Account.astro';
 import Collections from '../views/Collections.astro';
 import Collector from '../views/Collector.astro';
+import Wishlist from '../views/Wishlist.astro';
 import Shared from '../views/Shared.astro';
 import Admin from '../views/Admin.astro';
 import { pageMeta } from '../lib/meta';
@@ -24,7 +25,7 @@ const views = {
   home: Home, catalog: Listing, category: Listing, period: Listing, country: Listing, product: Product,
   designers: Makers, manufacturers: Makers, designer: Maker, manufacturer: Maker,
   sellers: Sellers, seller: Seller, wanted: Wanted, collection: Collection, account: Account,
-  collections: Collections, collector: Collector, shared: Shared, admin: Admin,
+  collections: Collections, collector: Collector, shared: Shared, wishlist: Wishlist, admin: Admin,
 };
 const View = views[route.key.view];
 const id = 'id' in route.key ? route.key.id : undefined;

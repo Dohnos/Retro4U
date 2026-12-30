@@ -1,0 +1,9 @@
+---
+/** Category tree for the browser scripts: parents before children, in the order of the catalogue. */
+import type { Lang } from '../data/types';
+import { categories } from '../data/catalog';
+const { lang } = Astro.props as { lang: Lang };
+const walk = (parent: string | null): object[] => categories.filter((c) => c.parent === parent).sort((a, b) => a.order - b.order)
+  .flatMap((c) => [{ id: c.id, parent, name: c.name[lang] }, ...walk(c.id)]);
+---
+<script is:inline type="application/json" id="category-data" set:html={JSON.stringify(walk(null)).replace(/</g, '\\u003c')} />

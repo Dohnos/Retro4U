@@ -19,13 +19,14 @@ const seg = {
   seller: { en: 'seller', cs: 'prodejce' },
   wanted: { en: 'wanted', cs: 'poptavky' },
   collection: { en: 'collection', cs: 'sbirka' },
+  wishlist: { en: 'wishlist', cs: 'wishlist' },
   collections: { en: 'collections', cs: 'sbirky' },
   shared: { en: 'shared-collection', cs: 'sdilena-sbirka' },
   account: { en: 'account', cs: 'ucet' },
   admin: { en: 'admin', cs: 'admin' },
 } as const;
 
-type StaticView = 'home' | 'catalog' | 'designers' | 'manufacturers' | 'sellers' | 'wanted' | 'collections' | 'collection' | 'shared' | 'account' | 'admin';
+type StaticView = 'home' | 'catalog' | 'designers' | 'manufacturers' | 'sellers' | 'wanted' | 'collections' | 'collection' | 'shared' | 'wishlist' | 'account' | 'admin';
 
 export type RouteKey =
   | { view: StaticView }
@@ -78,7 +79,7 @@ export interface Route {
 
 export const routes: Route[] = [
   ...(['home', 'catalog', 'designers', 'manufacturers', 'sellers', 'wanted', 'collections', 'collection'] as const).map((view) => ({ key: { view }, index: true })),
-  ...(['shared', 'account', 'admin'] as const).map((view) => ({ key: { view }, index: false })),
+  ...(['shared', 'wishlist', 'account', 'admin'] as const).map((view) => ({ key: { view }, index: false })),
   ...products.map((p) => ({ key: { view: 'product' as const, id: p.id }, index: true })),
   ...usedDesigners.map((d) => ({ key: { view: 'designer' as const, id: d.id }, index: true })),
   ...usedManufacturers.map((m) => ({ key: { view: 'manufacturer' as const, id: m.id }, index: true })),

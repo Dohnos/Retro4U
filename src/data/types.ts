@@ -122,7 +122,10 @@ export interface Demand {
 /** Catalogue summary for the browser scripts. Becomes GET /api/products later. */
 export interface CatalogItem {
   id: string; url: string; name: string; designer: string; designerSort: string; manufacturer: string;
-  year: number; yearLabel: string; pattern?: string; height: number; src: string; photo: boolean; section: string; offers: number; flag: string;
+  year: number; yearLabel: string; pattern?: string; height: number; src: string; photo: boolean;
+  /** From the main category down. */
+  category: string[];
+  offers: number; price?: number; flag: string; country: string; authors: { name: string; url: string }[]; makerUrl: string;
 }
 
 /** A collection its owner made public. */

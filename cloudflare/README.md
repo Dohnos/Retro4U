@@ -57,6 +57,7 @@ Na co si dát pozor:
 5. Soukromou sbírku nesmí API vydat nikomu jinému než majiteli. Veřejné ukázat ve Sbírkách všem, i s fotkami vlastních kusů.
 6. E-maily uživatelů nikdy neposílat na stránku ani jiným uživatelům.
 7. Nabídnout převod dat, která už má návštěvník v `localStorage`.
+8. Wishlist (tabulka `wishes`): bez přihlášení zůstává v prohlížeči, po přihlášení se sloučí s účtem bez duplicit, jako dnes `adoptWishes` ve `store.ts`. API ho vydá jen jeho majiteli.
 
 ## Krok 3 (0.6): zprávy
 
@@ -67,5 +68,6 @@ Upozornění na zprávu e-mailem, hodnocení prodejců, omezení počtu požadav
 - český text v administraci se přeloží přes Workers AI a bez přihlášení správce adresa nepřekládá,
 - změna v administraci je na webu vidět bez přestavby a bez klíče ke GitHubu,
 - dva různé účty si na dvou zařízeních vymění zprávu a uvidí nabídku toho druhého,
-- cizí účet nedostane soukromou sbírku ani cizí e-mail,
+- cizí účet nedostane soukromou sbírku, cizí wishlist ani cizí e-mail,
+- wishlist je po přihlášení stejný na telefonu i na počítači,
 - sedí adresy stránek, sitemap a strukturovaná data jako ve verzi 0.3.

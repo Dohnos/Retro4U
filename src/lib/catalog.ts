@@ -47,6 +47,14 @@ export const usedCategories = categories.filter((c) => inCategory(c.id).length >
 export const usedCountries = countries.filter((c) => products.some((p) => p.country === c.id));
 export const usedDecades = decades.filter((d) => productsInDecade(d).length > 0);
 
+/** Makers with the most pieces in the catalogue first. */
+const mostPieces = <T extends { id: string }>(rows: T[], has: (p: Product, id: string) => boolean) => {
+  const count = new Map(rows.map((r) => [r.id, products.filter((p) => has(p, r.id)).length]));
+  return [...rows].sort((a, b) => count.get(b.id)! - count.get(a.id)!);
+};
+export const topDesigners = mostPieces(usedDesigners, (p, id) => p.designers.includes(id));
+export const topManufacturers = mostPieces(usedManufacturers, (p, id) => p.manufacturer === id);
+
 export const designerName = (id: string) => {
   const d = designerById(id);
   return [d.first, d.last].filter(Boolean).join(' ');
@@ -61,15 +69,6 @@ export const rating = (id: string) => {
   const r = sellerById(id).reviews;
   return r.length ? r.reduce((sum, x) => sum + x.rating, 0) / r.length : 0;
 };
-
-/** Default shelf in "My collection". */
-export function shelfSection(category: string) {
-  const ids = categoryTrail(category).map((c) => c.id);
-  if (ids.includes('vases')) return 'glass';
-  if (ids.includes('ceramics')) return 'ceramics';
-  if (ids[0] === 'seating' || ids[0] === 'lighting') return ids[0];
-  return ids[0] === 'tables' || ids[0] === 'storage' ? 'storage' : 'other';
-}
 
 export const initials = (name: string) =>
   name.replace(/^Demo /, '').split(/\s+/).map((w) => w[0]).filter((c) => /[\p{L}\d]/u.test(c)).slice(0, 2).join('').toUpperCase();

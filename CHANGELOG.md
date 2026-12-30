@@ -2,6 +2,20 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.7] - 2026-12-30
+
+### Přidáno
+- Wishlist: srdíčko u každého předmětu, vlastní stránka, počet v hlavičce a přehled v účtu. Po přihlášení se seznam z prohlížeče přidá k seznamu v účtu.
+- Statistiky sbírky: počet kusů, autoři, značky, roky podle desetiletí a země s vlajkami.
+- Sekce sbírky lze vybrat z kategorií a podkategorií katalogu, měnit jejich pořadí a přetahovat mezi nimi předměty.
+- Výrobci na hlavní stránce.
+- Země původu u vlastních kusů.
+
+### Změněno
+- Sbírka začíná prázdná, bez předem připravených sekcí. Uložené sbírky zůstaly, zmizely jen prázdné výchozí sekce.
+- Všechny sekce sbírky jsou na jedné stránce pod sebou, i u sdílených a veřejných sbírek.
+- Hlavní stránka: nové pořadí, „Na polici“ se jmenuje „Právě v nabídce“, výrobci a designéři jsou seřazení podle počtu předmětů (nejvýš 10), nejhledanější jsou nejvýš 4.
+
 ## [0.3.6] - 2026-12-30
 
 ### Přidáno

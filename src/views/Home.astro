@@ -3,7 +3,7 @@ import type { Lang } from '../data/types';
 import Card from '../components/Card.astro';
 import Icon from '../components/Icon.astro';
 import { products } from '../data/catalog';
-import { childrenOf, demandsFor, designerNames, inCategory, offersFor, usedDesigners } from '../lib/catalog';
+import { childrenOf, demandsFor, designerNames, inCategory, offersFor, topDesigners, topManufacturers } from '../lib/catalog';
 import { ui } from '../lib/i18n';
 import { picture, pictures } from '../lib/images';
 import { href } from '../lib/routes';
@@ -14,7 +14,7 @@ const featured = products.filter((p) => p.featured);
 /** Rough relative size on the shelf: tall pieces bigger, wide ones lower. */
 const scale = ({ size: { w = 0, h } }: (typeof products)[number]) => Math.min(.88, .5 + h / 210) * (w > h * 1.3 ? .74 : 1);
 const strip = await Promise.all((featured.length ? featured : products).slice(0, 10).map(async (p) => ({ p, pic: (await pictures(p))[0] })));
-const wanted = products.filter((p) => !offersFor(p.id).length && demandsFor(p.id).length).sort((a, b) => demandsFor(b.id).length - demandsFor(a.id).length);
+const wanted = products.filter((p) => !offersFor(p.id).length && demandsFor(p.id).length).sort((a, b) => demandsFor(b.id).length - demandsFor(a.id).length).slice(0, 4);
 const cats = await Promise.all(childrenOf(null).map(async (c) => ({
   url: href(lang, 'category', c.id), title: c.name[lang], pic: (await picture(c.photo)) ?? (await pictures(inCategory(c.id)[0]))[0],
 })));
@@ -45,22 +45,20 @@ const cats = await Promise.all(childrenOf(null).map(async (c) => ({
   </ul>
 </section>
 <section class="wrap section">
-  <div class="head"><h2>{t.onShelf}</h2><a href={href(lang, 'catalog')}>{t.allPieces}</a></div>
+  <div class="head"><h2>{t.forSale}</h2><a href={href(lang, 'catalog')}>{t.allPieces}</a></div>
   <ul class="shelf">{products.filter((p) => offersFor(p.id).length).slice(0, 4).map((p) => <Card lang={lang} p={p} />)}</ul>
 </section>
 <section class="wrap section">
-  <div class="promo">
-    <div><h2>{t.yourShelf}</h2><p>{t.yourShelfText}</p></div>
-    <a class="btn" href={href(lang, 'collection')}><Icon name="shelf" />{t.openCollection}</a>
-  </div>
+  <div class="head"><h2>{t.manufacturers}</h2><a href={href(lang, 'manufacturers')}>{t.all}</a></div>
+  <Discs lang={lang} view="manufacturer" ids={topManufacturers.slice(0, 10).map((m) => m.id)} />
+</section>
+<section class="wrap section">
+  <div class="head"><h2>{t.designers}</h2><a href={href(lang, 'designers')}>{t.all}</a></div>
+  <Discs lang={lang} view="designer" ids={topDesigners.slice(0, 10).map((d) => d.id)} />
 </section>
 <section class="wrap section">
   <div class="head"><div><h2>{t.mostWanted}</h2><p class="mute" style="margin-top:8px">{t.mostWantedText}</p></div><a href={href(lang, 'wanted')}>{t.wanted}</a></div>
   <ul class="shelf">{wanted.map((p) => <Card lang={lang} p={p} />)}</ul>
-</section>
-<section class="wrap section">
-  <div class="head"><h2>{t.designers}</h2><a href={href(lang, 'designers')}>{t.all}</a></div>
-  <Discs lang={lang} view="designer" ids={usedDesigners.slice(0, 8).map((d) => d.id)} />
 </section>
 <section class="wrap section">
   <div class="head"><h2>{t.how}</h2></div>
@@ -69,4 +67,10 @@ const cats = await Promise.all(childrenOf(null).map(async (c) => ({
     <li><h3>{t.how2}</h3><p>{t.how2t}</p></li>
     <li><h3>{t.how3}</h3><p>{t.how3t}</p></li>
   </ol>
+</section>
+<section class="wrap section">
+  <div class="promo">
+    <div><h2>{t.yourShelf}</h2><p>{t.yourShelfText}</p></div>
+    <a class="btn" href={href(lang, 'collection')}><Icon name="shelf" />{t.openCollection}</a>
+  </div>
 </section>

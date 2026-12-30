@@ -2,7 +2,7 @@
 
 Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami a virtuální sbírkou.
 
-**Verze:** 0.3.6 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
+**Verze:** 0.3.7 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Rozhodnutí
 
@@ -17,6 +17,10 @@ Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami 
 | Sdílení sbírky | Sbírka je soukromá, dokud ji majitel nezveřejní. |
 | Vlaječky | Kulaté, všechny evropské země a historické státy. Zdroj circle-flags (MIT). |
 | Sbírka | Kusy z katalogu i vlastní. U vlastních vyplní sběratel vše sám, katalog nic nepředvyplní. |
+| Sekce sbírky | Sbírka začíná prázdná. Sekce má vlastní název, nebo je z kategorií katalogu. Podkategorie stojí na vlastních policích pod společným nadpisem hlavní kategorie. |
+| Statistiky sbírky | Počet kusů, autoři, značky, roky podle desetiletí a země s vlajkami. U veřejné sbírky je vidí všichni. |
+| Wishlist | Soukromý seznam přes srdíčko u předmětu. Bez účtu je v prohlížeči, po přihlášení se přidá k seznamu v účtu. Poptávka je něco jiného, tu vidí prodejci. |
+| Hlavní stránka | Pořadí: kategorie, právě v nabídce (4), výrobci (10), designéři (10), nejhledanější (4), jak to funguje, sbírka. Výrobci a designéři podle počtu předmětů v katalogu. |
 | Období a původ | 1920–1989, území EU a také Británie, Švýcarsko a Norsko. Prodejci jen z EU. |
 | Jazyky | Angličtina (hlavní) a čeština. Později francouzština a němčina. |
 | Vzhled | Galerijní, černobílý, kulaté moderní prvky. Police podle sklo-union.eu. |
@@ -39,6 +43,7 @@ Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami 
 | `src/lib/i18n.ts` | Texty v obou jazycích |
 | `src/views/` | Jednotlivé typy stránek |
 | `src/scripts/store.ts` | Data návštěvníka. Rozhraní `DataStore`, dnes `LocalStore`. |
+| `src/scripts/pieces.ts`, `src/scripts/stats.ts` | Sekce sbírky a její statistiky, společné pro vlastní i cizí sbírky |
 | `src/assets/` | Fotky předmětů, designérů, výrobců a kategorií |
 | `brand/` | Manuál značky, logo, bannery na sítě a texty do bio |
 | `cloudflare/README.md` | Postup přesunu na Cloudflare a Cloudinary |
@@ -72,7 +77,7 @@ Nastavení je popsané v `.env.example`.
 
 ## Omezení ukázky
 
-- Nabídky, poptávky, zprávy a sbírka zůstávají v prohlížeči toho, kdo je zadal. Zprávy se nikomu neodesílají.
+- Nabídky, poptávky, zprávy, wishlist a sbírka zůstávají v prohlížeči toho, kdo je zadal. Zprávy se nikomu neodesílají.
 - Účet je jen v prohlížeči a nemá heslo. Skutečné ověření musí hlídat server.
 - Veřejná sbírka se sdílí odkazem, ve kterém je celá uložená (bez fotek vlastních kusů). Mezi Sbírkami ji zatím vidí jen její majitel.
 - Prodejci, ceny, hodnocení a poptávky jsou smyšlené.

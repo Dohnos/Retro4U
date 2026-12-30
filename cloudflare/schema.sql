@@ -125,6 +125,13 @@ CREATE TABLE reviews (
   UNIQUE (offer_id, author_id)
 );
 
+/* Private list of pieces a member likes. Unlike a demand, nobody else can see it. */
+CREATE TABLE wishes (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, product_id)
+);
+
 /* Collections */
 
 CREATE TABLE collections (
@@ -137,12 +144,14 @@ CREATE TABLE collections (
 CREATE INDEX collections_public ON collections(visibility, updated_at);
 CREATE TABLE collection_sections (
   id TEXT PRIMARY KEY, collection_id TEXT NOT NULL REFERENCES collections(id) ON DELETE CASCADE,
-  name TEXT, position INTEGER NOT NULL
+  -- name chosen by the owner, or a catalogue category, or both
+  name TEXT, category_id TEXT REFERENCES categories(id), position INTEGER NOT NULL,
+  CHECK (name IS NOT NULL OR category_id IS NOT NULL)
 );
 -- Either a catalogue piece, or the owner's own piece with its own details.
 CREATE TABLE collection_pieces (
   id TEXT PRIMARY KEY, section_id TEXT NOT NULL REFERENCES collection_sections(id) ON DELETE CASCADE, position INTEGER NOT NULL,
   product_id TEXT REFERENCES products(id) ON DELETE SET NULL,
-  title TEXT, designer TEXT, manufacturer TEXT, year INTEGER, pattern TEXT, height REAL, note TEXT, photo TEXT
+  title TEXT, designer TEXT, manufacturer TEXT, year INTEGER, pattern TEXT, height REAL, note TEXT, photo TEXT, country TEXT
 );
 CREATE INDEX collection_pieces_section ON collection_pieces(section_id, position);

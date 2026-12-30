@@ -4,6 +4,7 @@ import { categoryTrail, demandsFor, designerNames, offersFor } from '../lib/cata
 import { money, ui } from '../lib/i18n';
 import { pictures } from '../lib/images';
 import { href } from '../lib/routes';
+import Wish from './Wish.astro';
 interface Props { lang: Lang; p: Product; eager?: boolean }
 const { lang, p, eager } = Astro.props;
 const t = ui[lang];
@@ -31,4 +32,5 @@ const demand = demandsFor(p.id).length;
       <p class="state">{offers.length ? `${offers.length > 1 ? `${t.from} ` : ''}${money(offers[0].price, lang)}` : demand ? `${t.people}: ${demand}` : t.noOffer}</p>
     </div>
   </a>
+  <Wish lang={lang} id={p.id} name={p.name[lang]} />
 </li>

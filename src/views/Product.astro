@@ -58,7 +58,7 @@ const similar = products.filter((x) => x.id !== id).sort((a, b) => score(b) - sc
         <dt>{t.materials}</dt><dd>{p.materials[lang]}</dd>
         <dt>{t.dimensions}</dt><dd>{t.approx} {size} cm</dd>
       </dl>
-      <div class="btns"><button class="btn ghost" id="collect" type="button"><Icon name="shelf" />{t.addToCollection}</button></div>
+      <div class="btns"><button class="btn ghost" id="collect" type="button"><Icon name="shelf" />{t.addToCollection}</button><button class="btn ghost wish-btn" type="button" data-wish={id} aria-pressed="false"><Icon name="heart" />{t.wishlist}</button></div>
     </div>
   </article>
   <section class="section market" aria-label={t.offers}>

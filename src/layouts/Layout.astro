@@ -24,7 +24,7 @@ const nav = (['catalog', 'designers', 'manufacturers', 'wanted', 'sellers', 'col
 const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
 ---
 <!doctype html>
-<html lang={lang} data-base={import.meta.env.BASE_URL.replace(/\/$/, '')} data-catalog={href(lang, 'catalog')} data-collection={href(lang, 'collection')} data-shared={href(lang, 'shared')}>
+<html lang={lang} data-base={import.meta.env.BASE_URL.replace(/\/$/, '')} data-catalog={href(lang, 'catalog')} data-collection={href(lang, 'collection')} data-shared={href(lang, 'shared')} data-wishlist={href(lang, 'wishlist')}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -60,6 +60,7 @@ const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
           {nav.map((n) => <a href={n.url} aria-current={key?.view === n.view ? 'page' : undefined}>{n.label}</a>)}
         </nav>
         <a class="round" href={`${href(lang, 'catalog')}#filters`} aria-label={t.search}><Icon name="search" /></a>
+        <a class="round" id="wish-link" href={href(lang, 'wishlist')} aria-label={t.wishlist}><Icon name="heart" /><span class="dot" id="wish-count" hidden></span></a>
         <a class="round" id="account-link" href={href(lang, 'account')} aria-label={t.account}><Icon name="user" /></a>
         <a class="round lang" href={to(other)} hreflang={other} lang={other} aria-label={t.language}>{other.toUpperCase()}</a>
         <button class="round burger" popovertarget="menu" aria-label={t.menu}><Icon name="menu" /></button>
@@ -69,6 +70,7 @@ const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
       <button class="round" popovertarget="menu" popovertargetaction="hide" aria-label={t.close}><Icon name="close" /></button>
       <nav aria-label={t.menu}>
         {nav.map((n) => <a href={n.url}>{n.label}</a>)}
+        <a href={href(lang, 'wishlist')}>{t.wishlist}</a>
         <a href={href(lang, 'account')}>{t.account}</a>
       </nav>
     </div>
@@ -80,7 +82,7 @@ const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
           <p>{t.tagline}. {t.footer}</p>
         </div>
         <ul>{nav.slice(0, 4).map((n) => <li><a href={n.url}>{n.label}</a></li>)}</ul>
-        <ul>{nav.slice(4).map((n) => <li><a href={n.url}>{n.label}</a></li>)}<li><a href={href(lang, 'account')}>{t.account}</a></li><li><button type="button" id="guide">{t.guide}</button></li><li><a href={href(lang, 'admin')} rel="nofollow">{t.admin}</a></li></ul>
+        <ul>{nav.slice(4).map((n) => <li><a href={n.url}>{n.label}</a></li>)}<li><a href={href(lang, 'wishlist')}>{t.wishlist}</a></li><li><a href={href(lang, 'account')}>{t.account}</a></li><li><button type="button" id="guide">{t.guide}</button></li><li><a href={href(lang, 'admin')} rel="nofollow">{t.admin}</a></li></ul>
       </div>
     </footer>
     <script>import '../scripts/site';</script>
