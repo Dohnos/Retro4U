@@ -83,9 +83,8 @@ main { display: block; min-height: 60vh; }
 .foot-end p { flex: 1 1 280px; }
 .foot-admin { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
 @media (max-width: 760px) {
-  .foot { padding-top: 0; }
-  .foot-photo { position: static; width: auto; margin: 0 calc(var(--pad) * -1) -6px; }
-  .foot-photo img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 88% 50%; }
+  .foot-photo { position: static; width: auto; margin: -20px calc(var(--pad) * -1) -28px; }
+  .foot-photo img { aspect-ratio: 9 / 5; object-fit: cover; object-position: 50% 72%; mask-image: radial-gradient(ellipse 34% 58% at 71% 54%, #000 66%, transparent); }
   .foot-quote { max-width: none; }
   .foot-links { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
   .foot-links > :last-child { grid-column: 1 / -1; }

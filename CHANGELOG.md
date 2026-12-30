@@ -2,6 +2,11 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.12] - 2026-12-30
+
+### Změněno
+- Patička na telefonu začíná citátem, fotka křesla je až pod ním, je menší a bez paprsku světla.
+
 ## [0.3.11] - 2026-12-30
 
 ### Přidáno

@@ -82,9 +82,9 @@ const fullTitle = key?.view === 'home' ? title : `${title} | Retro4U`;
     </div>
     <main id="main"><slot /></main>
     <footer class="foot">
-      <div class="foot-photo"><img src={asset('footer.webp')} alt="" width="1400" height="933" loading="lazy" decoding="async" /></div>
       <div class="foot-in">
         <p class="foot-quote">{t.quote}</p>
+        <div class="foot-photo"><img src={asset('footer.webp')} alt="" width="1400" height="933" loading="lazy" decoding="async" /></div>
         <div class="foot-links">
           {groups.map((g) => (
             <div>
