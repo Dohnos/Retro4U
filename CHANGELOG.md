@@ -2,6 +2,12 @@
 
 Formát podle [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/), verze podle [SemVer](https://semver.org/lang/cs/).
 
+## [0.3.10] - 2026-12-30
+
+### Přidáno
+- Vlaječka EU vedle loga v horní liště.
+- Krátká věta s vlaječkou pod nadpisem hlavní stránky: evropští prodejci, designéři a výrobci na jednom místě.
+
 ## [0.3.9] - 2026-12-30
 
 ### Přidáno

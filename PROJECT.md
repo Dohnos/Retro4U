@@ -2,7 +2,7 @@
 
 Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami a virtuální sbírkou.
 
-**Verze:** 0.3.9 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
+**Verze:** 0.3.10 · **Stav:** ukázka s testovacími daty · **Změny:** [CHANGELOG.md](CHANGELOG.md)
 
 ## Rozhodnutí
 
@@ -26,6 +26,7 @@ Webový katalog evropského retro designu 1920–1989 s nabídkami, poptávkami 
 | Jazyky | Angličtina (hlavní) a čeština. Později francouzština a němčina. |
 | Vzhled | Galerijní, černobílý, kulaté moderní prvky. Police podle sklo-union.eu. |
 | Logo | Slovo Retro a černý kruh, kterým prochází 4U jako jedna ohnutá linka podle područky křesla H-269. Linka je průhledná a nahoře vyjíždí z kruhu ven. |
+| Vlaječka EU | Malá vedle loga v horní liště a u věty pod nadpisem hlavní stránky. Obrázek `public/eu.webp` vytvořila AI. Prodejci jsou z EU, designéři a výrobci z celé Evropy, proto věta říká „evropští“. Nesmí působit jako záštita EU a není součástí loga. |
 | Věta značky | Kupujte, prodávejte, sbírejte evropské retro a veďte si svou sbírku. |
 | Fotky | Jen vlastní nebo se svolením či volnou licencí. Barevné, s průhledným pozadím. Práva k fotkám H-269 a U-452 vlastník webu potvrdil. |
 | Doména | retro4u.eu, zatím nekoupená. |
